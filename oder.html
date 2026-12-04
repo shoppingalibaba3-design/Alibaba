@@ -4,311 +4,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alibaba - Orders</title>
-
+<title>Alibaba - Premium Profile</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;padding-bottom:75px}
-.container{max-width:430px;margin:auto;padding:14px}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.logo{font-size:21px;font-weight:900;color:#f3cf69;letter-spacing:1px}
-.back{color:#f3cf69;text-decoration:none;font-size:12px}
-.heading{margin-bottom:16px}
-.heading h2{font-size:19px;margin-bottom:5px}
-.heading p{font-size:11px;color:#9ca6bd}
-.summary{background:linear-gradient(135deg,#e8c45e,#b88a28,#f7dfa0);color:#171717;padding:15px;border-radius:12px;margin-bottom:14px}
-.summary p{font-size:11px;font-weight:bold}
-.summary h2{font-size:25px;margin:7px 0}
-.summary small{font-size:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
-.stat{background:#171f33;border:1px solid #29334b;border-radius:10px;padding:12px}
-.stat p{font-size:10px;color:#9ca6bd;margin-bottom:6px}
-.stat h3{font-size:17px;color:#f3cf69}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
-.section-title h3{font-size:14px}
-.order-card{background:#171f33;border:1px solid #29334b;border-radius:10px;padding:13px;margin-bottom:10px}
-.order-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
-.order-name{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
-.order-id{font-size:9px;color:#9ca6bd;margin-top:4px;overflow-wrap:anywhere}
-.completed{background:#183b30;color:#72d5a8;padding:5px 8px;border-radius:20px;font-size:9px;white-space:nowrap}
-.order-image{width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-bottom:11px}
-.order-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #29334b;padding-top:11px}
-.detail p{font-size:9px;color:#9ca6bd;margin-bottom:5px}
-.detail h4{font-size:13px;color:#f3cf69;overflow-wrap:anywhere}
-.order-rating{font-size:12px;color:#f3cf69;margin-top:10px}
-.order-comment{font-size:11px;color:#c0c8d6;line-height:1.5;margin-top:8px;overflow-wrap:anywhere}
-.order-date{font-size:9px;color:#9ca6bd;margin-top:11px;padding-top:9px;border-top:1px solid #29334b}
-.empty{background:#171f33;border:1px dashed #46516a;border-radius:11px;padding:30px 15px;text-align:center}
-.empty-icon{font-size:30px;margin-bottom:10px}
-.empty h3{font-size:14px;margin-bottom:6px}
-.empty p{font-size:11px;line-height:1.6;color:#9ca6bd}
-.status-message{font-size:11px;color:#9ca6bd;text-align:center;padding:14px 5px;line-height:1.6}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#11182a;border-top:1px solid #29334b;display:flex;justify-content:space-around;padding:9px 3px;z-index:10}
-.bottom-nav a{text-decoration:none;color:#9ca6bd;font-size:9px;text-align:center;flex:1}
-.bottom-nav a span{display:block;font-size:17px;margin-bottom:3px}
-.bottom-nav a.active{color:#f3cf69}
+body{font-family:Arial,sans-serif;background:#080f20;color:#fff;padding-bottom:85px}
+header{height:62px;background:#101b32;border-bottom:1px solid #b99542;display:flex;align-items:center;justify-content:space-between;padding:0 17px}
+.logo{font-size:21px;font-weight:900;color:#e9c66b;letter-spacing:1.5px}
+.back{color:#e9c66b;text-decoration:none;font-size:13px}
+.container{max-width:520px;margin:auto;padding:16px}
+.hero{background:linear-gradient(145deg,#263858,#111a2d 70%);border:1px solid #a88743;border-radius:20px;padding:24px 16px 19px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#e5bd5b12;top:-100px;right:-55px}
+.crown{color:#f5d982;font-size:25px;margin-bottom:12px}
+.avatar-wrap{width:112px;height:112px;margin:0 auto 13px;position:relative}
+.avatar{width:112px;height:112px;border-radius:50%;border:3px solid #e9c66b;padding:4px;background:#182743;object-fit:cover}
+.camera{position:absolute;bottom:2px;right:0;width:33px;height:33px;border-radius:50%;background:#e9c66b;color:#111;display:flex;align-items:center;justify-content:center;border:3px solid #17243a;font-size:16px;cursor:pointer}
+#photoInput{display:none}
+.name{font-size:21px;font-weight:bold;margin-top:5px}
+.email{font-size:12px;color:#aebbd0;margin-top:7px}
+.level-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f5df9a,#b88c36);color:#18130a;padding:8px 18px;border-radius:30px;font-size:12px;font-weight:900;margin-top:15px;box-shadow:0 4px 15px #d6ad4a30}
+.level-card{margin-top:18px;background:#0d172b;border:1px solid #66542e;border-radius:12px;padding:13px;text-align:left}
+.level-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.level-top strong{color:#f1d17c}
+.progress{height:8px;background:#2a3850;border-radius:20px;margin-top:12px;overflow:hidden}
+.progress-fill{width:0%;height:100%;background:linear-gradient(90deg,#b88c36,#ffe49a);border-radius:20px}
+.level-caption{font-size:10px;color:#9eabc0;margin-top:8px}
+.section{background:#111d33;border:1px solid #2b3b57;border-radius:15px;padding:16px;margin-top:15px}
+.section-title{font-size:14px;color:#e9c66b;font-weight:bold;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.info{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #283650;font-size:12px}
+.info:last-child{border:0}
+.info span:first-child{color:#aebbd0}
+.info span:last-child{font-weight:bold;text-align:right;overflow-wrap:anywhere}
+.field{margin-bottom:13px}
+label{display:block;font-size:11px;color:#b9c5d7;margin-bottom:7px}
+input[type=text]{width:100%;padding:12px;background:#091326;border:1px solid #35445f;border-radius:9px;color:white;font-size:13px;outline:none}
+.btn{width:100%;padding:12px;border:0;border-radius:9px;background:linear-gradient(135deg,#f3d98c,#b98c36);color:#111;font-weight:bold;font-size:13px;cursor:pointer}
+.menu a{display:flex;align-items:center;justify-content:space-between;padding:14px 3px;border-bottom:1px solid #293650;text-decoration:none;color:#fff;font-size:12px}
+.menu a:last-child{border:0}
+.menu a span:last-child{color:#e9c66b;font-size:17px}
+.logout{width:100%;margin-top:16px;padding:13px;background:#2b1720;border:1px solid #713443;border-radius:10px;color:#ff9ca8;font-weight:bold}
+.note{font-size:10px;color:#8999b2;margin-top:10px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#101a2e;border-top:1px solid #806a39;display:flex;justify-content:space-around;padding:11px 3px;z-index:5}
+nav a{text-decoration:none;color:#aab4c7;font-size:10px;text-align:center}
+nav a b{display:block;font-size:18px;margin-bottom:4px}
+nav a.active{color:#e9c66b}
 </style>
 </head>
-
 <body>
+
+<header>
+<div class="logo">ALIBABA</div>
+<a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
 <div class="container">
 
-<div class="header">
-<div class="logo">ALIBABA</div>
-<a href="dashboard.html" class="back">← Dashboard</a>
+<div class="hero">
+<div class="crown">♛</div>
+
+<div class="avatar-wrap">
+<img class="avatar" id="profilePhoto"
+src="https://placehold.co/200x200/182743/e9c66b?text=DP"
+alt="Profile Picture">
+<label class="camera" for="photoInput">📷</label>
+<input type="file" id="photoInput" accept="image/*">
 </div>
 
-<div class="heading">
-<h2>My Orders</h2>
-<p>Your completed task history</p>
-</div>
+<div class="name" id="displayName">Loading...</div>
+<div class="email" id="displayEmail">Loading...</div>
 
-<div class="summary">
-<p>TOTAL COMPLETED ORDERS</p>
-<h2 id="totalOrders">0</h2>
-<small>All successfully completed tasks</small>
-</div>
+<div class="level-badge">★ VIP LEVEL 1</div>
 
-<div class="stats">
-<div class="stat">
-<p>Total Task Earnings</p>
-<h3 id="totalEarnings">$0.00</h3>
+<div class="level-card">
+<div class="level-top">
+<strong>VIP 1 Progress</strong>
+<span id="progressText">0 / 10 Tasks</span>
 </div>
-<div class="stat">
-<p>Today's Orders</p>
-<h3 id="todayOrders">0</h3>
+<div class="progress">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<div class="level-caption">Complete 10 tasks to reach VIP Level 2</div>
 </div>
 </div>
 
-<div class="section-title">
-<h3>Order History</h3>
+<div class="section">
+<div class="section-title">✦ Personal Information</div>
+<div class="info"><span>Full Name</span><span id="infoName">Loading...</span></div>
+<div class="info"><span>Email Address</span><span id="infoEmail">Loading...</span></div>
+<div class="info"><span>Account Status</span><span style="color:#63d69a">Active</span></div>
+<div class="info"><span>Membership</span><span style="color:#e9c66b">VIP 1</span></div>
 </div>
 
-<div id="ordersList">
-<div class="status-message">Loading your orders...</div>
+<div class="section">
+<div class="section-title">✎ Edit Profile</div>
+<div class="field">
+<label>Full Name</label>
+<input type="text" id="nameInput" placeholder="Enter your full name">
 </div>
+<button class="btn" id="saveBtn" onclick="saveProfile()">SAVE CHANGES</button>
+<p class="note" id="profileNote">Your profile changes will be saved to your account.</p>
+</div>
+
+<div class="section">
+<div class="section-title">⚙ Account Settings</div>
+<div class="menu">
+<a href="oder.html"><span>Order History</span><span>›</span></a>
+<a href="earning-history.html"><span>Lifetime Earning History</span><span>›</span></a>
+<a href="withdraw.html"><span>Withdrawal Settings</span><span>›</span></a>
+<a href="recharge.html"><span>Recharge Account</span><span>›</span></a>
+<a href="support.html"><span>Customer Support</span><span>›</span></a>
+<a href="forgot-password.html"><span>Reset Password</span><span>›</span></a>
+</div>
+</div>
+
+<button class="logout" onclick="logout()">LOG OUT</button>
 
 </div>
 
-<div class="bottom-nav">
-<a href="dashboard.html"><span>⌂</span>Home</a>
-<a href="recharge.html"><span>＋</span>Recharge</a>
-<a href="orders.html" class="active"><span>▤</span>Orders</a>
-<a href="withdraw.html"><span>↗</span>Withdraw</a>
-<a href="profile.html"><span>♙</span>Profile</a>
-</div>
+<nav>
+<a href="dashboard.html"><b>⌂</b>Home</a>
+<a href="recharge.html"><b>＋</b>Recharge</a>
+<a href="oder.html"><b>▤</b>Orders</a>
+<a href="withdraw.html"><b>⇧</b>Withdraw</a>
+<a href="profile.html" class="active"><b>◉</b>Profile</a>
+</nav>
 
 <script type="module">
-import {auth,db} from "./firebase.js";
-
+import { auth, db } from "./firebase.js";
 import {
- onAuthStateChanged
+  onAuthStateChanged,
+  updateProfile,
+  signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
- collection,query,where,onSnapshot
+  doc,
+  getDoc,
+  setDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const $=id=>document.getElementById(id);
+let currentUser = null;
 
-let stopOrders=null;
-let stopAuth=null;
+const displayName = document.getElementById("displayName");
+const displayEmail = document.getElementById("displayEmail");
+const infoName = document.getElementById("infoName");
+const infoEmail = document.getElementById("infoEmail");
+const nameInput = document.getElementById("nameInput");
+const profileNote = document.getElementById("profileNote");
 
-function money(value){
- const amount=Number(value);
- return "$"+(Number.isFinite(amount)?amount:0).toLocaleString("en-US",{
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
- });
-}
-
-function getDate(value){
- if(!value)return null;
- if(typeof value.toDate==="function")return value.toDate();
- const date=new Date(value);
- return Number.isNaN(date.getTime())?null:date;
-}
-
-function getOrderDate(data){
- return getDate(data.completedAt||data.createdAt||data.date);
-}
-
-function safeImageUrl(value){
- try{
-  const url=new URL(value);
-  return ["http:","https:"].includes(url.protocol)?url.href:"";
- }catch{return "";}
-}
-
-function showEmpty(){
- $("ordersList").innerHTML=`
- <div class="empty">
-  <div class="empty-icon">📦</div>
-  <h3>No Completed Orders Yet</h3>
-  <p>Your approved and completed tasks will appear here with their price, profit, rating and completion date.</p>
- </div>`;
-}
-
-function renderOrders(snapshot){
- const allOrders=[];
-
- snapshot.forEach(item=>{
-  const data=item.data();
-  const status=String(data.status||"").toLowerCase();
-
-  if(status==="completed"||data.completed===true){
-   allOrders.push({id:item.id,...data});
-  }
- });
-
- allOrders.sort((a,b)=>
-  (getOrderDate(b)?.getTime()||0)-(getOrderDate(a)?.getTime()||0)
- );
-
- const today=new Date();
-
- const todaysOrders=allOrders.filter(order=>{
-  const date=getOrderDate(order);
-  return date&&
-   date.getFullYear()===today.getFullYear()&&
-   date.getMonth()===today.getMonth()&&
-   date.getDate()===today.getDate();
- });
-
- const totalEarnings=allOrders.reduce((sum,order)=>{
-  const profit=Number(order.profit??order.commission??0);
-  return sum+(Number.isFinite(profit)?profit:0);
- },0);
-
- $("totalOrders").textContent=allOrders.length;
- $("todayOrders").textContent=todaysOrders.length;
- $("totalEarnings").textContent=money(totalEarnings);
-
- if(!allOrders.length){
-  showEmpty();
-  return;
- }
-
- const list=$("ordersList");
- list.replaceChildren();
-
- allOrders.forEach(order=>{
-  const card=document.createElement("div");
-  card.className="order-card";
-
-  const top=document.createElement("div");
-  top.className="order-top";
-
-  const info=document.createElement("div");
-
-  const name=document.createElement("div");
-  name.className="order-name";
-  name.textContent=order.taskName||order.name||order.title||"Completed Task";
-
-  const id=document.createElement("div");
-  id.className="order-id";
-  id.textContent="Order ID: "+order.id;
-
-  info.append(name,id);
-
-  const badge=document.createElement("span");
-  badge.className="completed";
-  badge.textContent="Completed";
-
-  top.append(info,badge);
-  card.append(top);
-
-  const image=safeImageUrl(order.imageUrl);
-  if(image){
-   const img=document.createElement("img");
-   img.className="order-image";
-   img.src=image;
-   img.alt=order.taskName||"Task image";
-   img.onerror=()=>img.remove();
-   card.append(img);
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = "login.html";
+    return;
   }
 
-  const details=document.createElement("div");
-  details.className="order-details";
+  currentUser = user;
 
-  const items=[
-   ["Task Price",money(order.price??order.taskPrice??0)],
-   ["Your Profit",money(order.profit??order.commission??0)]
-  ];
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
 
-  items.forEach(item=>{
-   const wrapper=document.createElement("div");
-   wrapper.className="detail";
+    let savedName = user.displayName || "";
 
-   const label=document.createElement("p");
-   label.textContent=item[0];
+    if (userSnap.exists()) {
+      const userData = userSnap.data();
+      savedName = userData.name || savedName;
 
-   const value=document.createElement("h4");
-   value.textContent=item[1];
+      const completed = Number(userData.completedTasks || 0);
+      document.getElementById("progressText").textContent =
+        completed + " / 10 Tasks";
 
-   wrapper.append(label,value);
-   details.append(wrapper);
-  });
+      const progress = Math.min((completed / 10) * 100, 100);
+      document.getElementById("progressFill").style.width =
+        progress + "%";
+    }
 
-  card.append(details);
+    if (!savedName) {
+      savedName = user.email ? user.email.split("@")[0] : "User";
+    }
 
-  if(Number(order.rating)>0){
-   const rating=document.createElement("div");
-   rating.className="order-rating";
-   rating.textContent="Your Rating: "+"★".repeat(Math.min(5,Number(order.rating)))+"☆".repeat(Math.max(0,5-Math.min(5,Number(order.rating))));
-   card.append(rating);
+    displayName.textContent = savedName;
+    infoName.textContent = savedName;
+    nameInput.value = savedName;
+
+    displayEmail.textContent = user.email || "";
+    infoEmail.textContent = user.email || "";
+
+  } catch (error) {
+    console.error("Profile loading error:", error);
+    profileNote.textContent =
+      "Profile could not load from Firestore. Please check Firebase rules.";
+    displayName.textContent = user.displayName || "User";
+    infoName.textContent = user.displayName || "User";
+    displayEmail.textContent = user.email || "";
+    infoEmail.textContent = user.email || "";
+    nameInput.value = user.displayName || "";
   }
-
-  if(order.comment){
-   const comment=document.createElement("div");
-   comment.className="order-comment";
-   comment.textContent="Your Comment: "+order.comment;
-   card.append(comment);
-  }
-
-  const date=document.createElement("div");
-  date.className="order-date";
-
-  const completedDate=getOrderDate(order);
-  date.textContent=completedDate?
-   "Completed: "+completedDate.toLocaleString():
-   "Completion date unavailable";
-
-  card.append(date);
-  list.append(card);
- });
-}
-
-stopAuth=onAuthStateChanged(auth,user=>{
- if(stopOrders){
-  stopOrders();
-  stopOrders=null;
- }
-
- if(!user){
-  window.location.replace("login.html");
-  return;
- }
-
- const ordersQuery=query(
-  collection(db,"orders"),
-  where("userId","==",user.uid)
- );
-
- stopOrders=onSnapshot(ordersQuery,snapshot=>{
-  renderOrders(snapshot);
- },error=>{
-  console.error("Orders error:",error);
-  $("ordersList").innerHTML=`
-   <div class="status-message">
-    Orders could not load. Please check your Firebase connection and Firestore rules.
-   </div>`;
- });
 });
 
-window.addEventListener("pagehide",()=>{
- if(stopOrders)stopOrders();
- if(stopAuth)stopAuth();
+window.saveProfile = async function () {
+  if (!currentUser) {
+    alert("Please login first.");
+    return;
+  }
+
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    alert("Please enter your name.");
+    return;
+  }
+
+  const saveBtn = document.getElementById("saveBtn");
+  saveBtn.disabled = true;
+  saveBtn.textContent = "SAVING...";
+
+  try {
+    await updateProfile(currentUser, {
+      displayName: name
+    });
+
+    await setDoc(
+      doc(db, "users", currentUser.uid),
+      {
+        uid: currentUser.uid,
+        name: name,
+        email: currentUser.email || ""
+      },
+      { merge: true }
+    );
+
+    displayName.textContent = name;
+    infoName.textContent = name;
+    profileNote.textContent = "Profile saved successfully.";
+
+    alert("Profile updated successfully!");
+
+  } catch (error) {
+    console.error("Profile save error:", error);
+    alert("Profile save failed: " + error.message);
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "SAVE CHANGES";
+  }
+};
+
+window.logout = async function () {
+  if (!confirm("Are you sure you want to log out?")) return;
+
+  try {
+    await signOut(auth);
+    window.location.href = "login.html";
+  } catch (error) {
+    alert("Logout failed: " + error.message);
+  }
+};
+
+const photoInput = document.getElementById("photoInput");
+
+photoInput.addEventListener("change", function () {
+  const file = this.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function (e) {
+    document.getElementById("profilePhoto").src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
 });
 </script>
 
