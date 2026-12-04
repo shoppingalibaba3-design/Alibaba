@@ -69,8 +69,8 @@ alt="Profile Picture">
 <input type="file" id="photoInput" accept="image/*">
 </div>
 
-<div class="name" id="displayName">Demo User</div>
-<div class="email" id="displayEmail">user@example.com</div>
+<div class="name" id="displayName">Loading...</div>
+<div class="email" id="displayEmail">Loading...</div>
 
 <div class="level-badge">★ VIP LEVEL 1</div>
 
@@ -88,8 +88,8 @@ alt="Profile Picture">
 
 <div class="section">
 <div class="section-title">✦ Personal Information</div>
-<div class="info"><span>Full Name</span><span id="infoName">Demo User</span></div>
-<div class="info"><span>Email Address</span><span id="infoEmail">user@example.com</span></div>
+<div class="info"><span>Full Name</span><span id="infoName">Loading...</span></div>
+<div class="info"><span>Email Address</span><span id="infoEmail">Loading...</span></div>
 <div class="info"><span>Account Status</span><span style="color:#63d69a">Active</span></div>
 <div class="info"><span>Membership</span><span style="color:#e9c66b">VIP 1</span></div>
 </div>
@@ -100,8 +100,8 @@ alt="Profile Picture">
 <label>Full Name</label>
 <input type="text" id="nameInput" placeholder="Enter your full name">
 </div>
-<button class="btn" onclick="saveProfile()">SAVE CHANGES</button>
-<p class="note">Demo mode: Profile changes are temporary until account integration.</p>
+<button class="btn" id="saveBtn" onclick="saveProfile()">SAVE CHANGES</button>
+<p class="note" id="profileNote">Your profile changes will be saved to your account.</p>
 </div>
 
 <div class="section">
@@ -128,43 +128,156 @@ alt="Profile Picture">
 <a href="profile.html" class="active"><b>◉</b>Profile</a>
 </nav>
 
-<script>
-const photoInput=document.getElementById("photoInput");
+<script type="module">
+import { auth, db } from "./firebase.js";
+import {
+  onAuthStateChanged,
+  updateProfile,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-photoInput.addEventListener("change",function(){
-const file=this.files[0];
-if(!file)return;
+import {
+  doc,
+  getDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-if(!file.type.startsWith("image/")){
-alert("Please select an image.");
-return;
-}
+let currentUser = null;
 
-const reader=new FileReader();
-reader.onload=function(e){
-document.getElementById("profilePhoto").src=e.target.result;
-};
-reader.readAsDataURL(file);
+const displayName = document.getElementById("displayName");
+const displayEmail = document.getElementById("displayEmail");
+const infoName = document.getElementById("infoName");
+const infoEmail = document.getElementById("infoEmail");
+const nameInput = document.getElementById("nameInput");
+const profileNote = document.getElementById("profileNote");
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  currentUser = user;
+
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+
+    let savedName = user.displayName || "";
+
+    if (userSnap.exists()) {
+      const userData = userSnap.data();
+      savedName = userData.name || savedName;
+
+      const completed = Number(userData.completedTasks || 0);
+      document.getElementById("progressText").textContent =
+        completed + " / 10 Tasks";
+
+      const progress = Math.min((completed / 10) * 100, 100);
+      document.getElementById("progressFill").style.width =
+        progress + "%";
+    }
+
+    if (!savedName) {
+      savedName = user.email ? user.email.split("@")[0] : "User";
+    }
+
+    displayName.textContent = savedName;
+    infoName.textContent = savedName;
+    nameInput.value = savedName;
+
+    displayEmail.textContent = user.email || "";
+    infoEmail.textContent = user.email || "";
+
+  } catch (error) {
+    console.error("Profile loading error:", error);
+    profileNote.textContent =
+      "Profile could not load from Firestore. Please check Firebase rules.";
+    displayName.textContent = user.displayName || "User";
+    infoName.textContent = user.displayName || "User";
+    displayEmail.textContent = user.email || "";
+    infoEmail.textContent = user.email || "";
+    nameInput.value = user.displayName || "";
+  }
 });
 
-function saveProfile(){
-const name=document.getElementById("nameInput").value.trim();
+window.saveProfile = async function () {
+  if (!currentUser) {
+    alert("Please login first.");
+    return;
+  }
 
-if(!name){
-alert("Please enter your name.");
-return;
-}
+  const name = nameInput.value.trim();
 
-document.getElementById("displayName").innerText=name;
-document.getElementById("infoName").innerText=name;
-alert("Profile updated (Demo only).");
-}
+  if (!name) {
+    alert("Please enter your name.");
+    return;
+  }
 
-function logout(){
-if(confirm("Are you sure you want to log out?")){
-alert("Logout will be connected with Firebase later.");
-}
-}
+  const saveBtn = document.getElementById("saveBtn");
+  saveBtn.disabled = true;
+  saveBtn.textContent = "SAVING...";
+
+  try {
+    await updateProfile(currentUser, {
+      displayName: name
+    });
+
+    await setDoc(
+      doc(db, "users", currentUser.uid),
+      {
+        uid: currentUser.uid,
+        name: name,
+        email: currentUser.email || ""
+      },
+      { merge: true }
+    );
+
+    displayName.textContent = name;
+    infoName.textContent = name;
+    profileNote.textContent = "Profile saved successfully.";
+
+    alert("Profile updated successfully!");
+
+  } catch (error) {
+    console.error("Profile save error:", error);
+    alert("Profile save failed: " + error.message);
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "SAVE CHANGES";
+  }
+};
+
+window.logout = async function () {
+  if (!confirm("Are you sure you want to log out?")) return;
+
+  try {
+    await signOut(auth);
+    window.location.href = "login.html";
+  } catch (error) {
+    alert("Logout failed: " + error.message);
+  }
+};
+
+const photoInput = document.getElementById("photoInput");
+
+photoInput.addEventListener("change", function () {
+  const file = this.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function (e) {
+    document.getElementById("profilePhoto").src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
 </script>
 
 </body>
