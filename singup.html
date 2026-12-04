@@ -171,7 +171,7 @@ Welcome to Your Premium Platform
 
 <p class="desc">Register to get started</p>
 
-<form id="signupForm">
+<form id="signupForm" onsubmit="return false;">
 
 <div class="field">
 <label>Full Name</label>
@@ -246,9 +246,11 @@ const statusBox = document.getElementById("status");
 function showStatus(message,type){
   statusBox.textContent = message;
   statusBox.className = type;
+  statusBox.style.display = "block";
 }
 
 function getErrorMessage(error){
+
   const code = error.code || "";
 
   if(code === "auth/email-already-in-use")
@@ -268,6 +270,10 @@ function getErrorMessage(error){
 
   if(code === "auth/operation-not-allowed")
     return "Email and Password signup is not enabled.";
+
+  if(code === "permission-denied" ||
+     code === "firestore/permission-denied")
+    return "Account created, but profile saving failed. Database rules need attention.";
 
   return "Something went wrong. Please try again.";
 }
@@ -304,7 +310,6 @@ form.addEventListener("submit", async function(e){
 
   try{
 
-    // Create Firebase Authentication account
     userCredential = await createUserWithEmailAndPassword(
       auth,
       email,
@@ -313,12 +318,10 @@ form.addEventListener("submit", async function(e){
 
     const user = userCredential.user;
 
-    // Save user's display name
     await updateProfile(user,{
       displayName: name
     });
 
-    // Create user's Firestore profile
     await setDoc(doc(db,"users",user.uid),{
       uid: user.uid,
       name: name,
@@ -329,30 +332,32 @@ form.addEventListener("submit", async function(e){
       createdAt: serverTimestamp()
     });
 
-    showStatus("Account created successfully! Opening your dashboard...","success");
+    showStatus(
+      "Account created successfully! Opening your dashboard...",
+      "success"
+    );
 
     button.textContent = "ACCOUNT CREATED";
 
     setTimeout(()=>{
-      window.location.href = "dashboard.html";
+      window.location.replace("dashboard.html");
     },1200);
 
   }catch(error){
 
     console.error("Signup error:",error);
 
-    if(userCredential && error.code === "permission-denied"){
+    if(userCredential){
+
       showStatus(
-        "Your login account was created, but the profile could not be saved. Database security rules need to be configured. Do not create another account with this email.",
+        "Your login account was created, but profile setup failed. Do not register again with this email. Database rules may need fixing.",
         "error"
       );
-    }else if(userCredential){
-      showStatus(
-        "Your login account was created, but profile setup failed. Please contact support before trying again.",
-        "error"
-      );
+
     }else{
+
       showStatus(getErrorMessage(error),"error");
+
     }
 
     button.disabled = false;
