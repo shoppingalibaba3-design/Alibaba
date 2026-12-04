@@ -61,7 +61,7 @@ button:disabled{opacity:.65;cursor:not-allowed}
 <h2>Welcome Back!</h2>
 <p class="desc">Login to access your account</p>
 
-<form id="loginForm">
+<form id="loginForm" onsubmit="return false;">
 <div class="field">
 <label>Email Address</label>
 <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required>
@@ -91,10 +91,7 @@ Don't have an account?
 
 <script type="module">
 import {auth} from "./firebase.js";
-
-import {
- signInWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const form=document.getElementById("loginForm");
 const button=document.getElementById("loginBtn");
@@ -110,6 +107,11 @@ form.addEventListener("submit",async function(e){
 
  const email=document.getElementById("email").value.trim().toLowerCase();
  const password=document.getElementById("password").value;
+
+ if(!email || !password){
+  showStatus("Please enter email and password.","error");
+  return;
+ }
 
  button.disabled=true;
  button.textContent="LOGGING IN...";
@@ -127,8 +129,8 @@ form.addEventListener("submit",async function(e){
 
   let message="Login failed. Please try again.";
 
-  if(error.code==="auth/invalid-credential"||
-     error.code==="auth/wrong-password"||
+  if(error.code==="auth/invalid-credential" ||
+     error.code==="auth/wrong-password" ||
      error.code==="auth/user-not-found"){
    message="Incorrect email or password.";
   }else if(error.code==="auth/invalid-email"){
