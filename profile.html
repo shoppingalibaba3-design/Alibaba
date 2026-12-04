@@ -4,55 +4,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alibaba - Premium Profile</title>
+<meta name="theme-color" content="#030711">
+<title>Alibaba - 9D Premium Profile</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#080f20;color:#fff;padding-bottom:85px}
-header{height:62px;background:#101b32;border-bottom:1px solid #b99542;display:flex;align-items:center;justify-content:space-between;padding:0 17px}
-.logo{font-size:21px;font-weight:900;color:#e9c66b;letter-spacing:1.5px}
-.back{color:#e9c66b;text-decoration:none;font-size:13px}
-.container{max-width:520px;margin:auto;padding:16px}
-.hero{background:linear-gradient(145deg,#263858,#111a2d 70%);border:1px solid #a88743;border-radius:20px;padding:24px 16px 19px;text-align:center;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#e5bd5b12;top:-100px;right:-55px}
-.crown{color:#f5d982;font-size:25px;margin-bottom:12px}
-.avatar-wrap{width:112px;height:112px;margin:0 auto 13px;position:relative}
-.avatar{width:112px;height:112px;border-radius:50%;border:3px solid #e9c66b;padding:4px;background:#182743;object-fit:cover}
-.camera{position:absolute;bottom:2px;right:0;width:33px;height:33px;border-radius:50%;background:#e9c66b;color:#111;display:flex;align-items:center;justify-content:center;border:3px solid #17243a;font-size:16px;cursor:pointer}
+body{
+font-family:Arial,sans-serif;
+background:#030711;
+color:#fff;
+padding-bottom:90px;
+overflow-x:hidden;
+}
+body:before{
+content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(circle at 50% 10%,#1b477433,transparent 38%),
+radial-gradient(circle at 90% 80%,#c58a2220,transparent 35%),#030711;
+}
+header{
+height:65px;
+background:linear-gradient(90deg,#030916,#14223c,#030916);
+border-bottom:1px solid #d9ad4b80;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 18px;
+box-shadow:0 5px 25px #0008;
+}
+.logo{
+font-size:22px;font-weight:1000;letter-spacing:2px;
+color:#ffe08a;text-shadow:0 0 12px #e9b94b;
+}
+.back{color:#ffe08a;text-decoration:none;font-size:12px}
+.container{max-width:520px;margin:auto;padding:17px}
+.hero{
+position:relative;overflow:hidden;
+background:radial-gradient(circle at 50% 0%,#d6a43b27,transparent 55%),
+linear-gradient(145deg,#203653,#0b1427 70%,#080e1c);
+border:1px solid #d6ae59;
+border-radius:23px;
+padding:25px 17px 20px;
+text-align:center;
+box-shadow:0 15px 35px #0009,0 0 22px #d6a43b18,inset 0 1px 5px #fff2;
+}
+.hero:before{
+content:"";position:absolute;width:220px;height:220px;
+border:1px solid #f5d57b30;border-radius:50%;
+top:-140px;right:-70px;
+box-shadow:0 0 0 18px #f5d57b08,0 0 0 38px #f5d57b06;
+}
+.crown{
+position:relative;color:#ffe08a;font-size:29px;margin-bottom:14px;
+text-shadow:0 0 10px #ffe08a,0 0 25px #d89d2d;
+}
+.avatar-wrap{
+width:116px;height:116px;margin:0 auto 14px;position:relative;
+padding:5px;border-radius:50%;
+background:linear-gradient(145deg,#fff4b5,#c18a25,#fff0a0);
+box-shadow:0 0 18px #f3c75d80,0 0 38px #d49a3040;
+}
+.avatar{
+width:100%;height:100%;border-radius:50%;
+border:3px solid #0d1930;background:#172a46;
+object-fit:cover;
+}
+.camera{
+position:absolute;bottom:0;right:-2px;
+width:35px;height:35px;border-radius:50%;
+background:linear-gradient(145deg,#fff0ad,#c58a22);
+color:#17120a;display:flex;align-items:center;justify-content:center;
+border:3px solid #13213a;font-size:16px;cursor:pointer;
+box-shadow:0 0 12px #e6b84e80;
+}
 #photoInput{display:none}
-.name{font-size:21px;font-weight:bold;margin-top:5px}
-.email{font-size:12px;color:#aebbd0;margin-top:7px}
-.level-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f5df9a,#b88c36);color:#18130a;padding:8px 18px;border-radius:30px;font-size:12px;font-weight:900;margin-top:15px;box-shadow:0 4px 15px #d6ad4a30}
-.level-card{margin-top:18px;background:#0d172b;border:1px solid #66542e;border-radius:12px;padding:13px;text-align:left}
+.name{font-size:22px;font-weight:900;margin-top:7px;color:#fff3d0}
+.email{font-size:12px;color:#b8c6db;margin-top:7px;overflow-wrap:anywhere}
+.level-badge{
+display:inline-flex;align-items:center;gap:7px;
+background:linear-gradient(120deg,#fff0b1,#d9a638,#fff0a6);
+color:#17120a;padding:9px 20px;border-radius:30px;
+font-size:12px;font-weight:1000;margin-top:16px;
+box-shadow:0 5px 18px #d8a63855,inset 0 1px 3px #fff;
+}
+.level-card{
+margin-top:19px;background:#081326;border:1px solid #806832;
+border-radius:14px;padding:14px;text-align:left;
+box-shadow:inset 0 1px 5px #fff1;
+}
 .level-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.level-top strong{color:#f1d17c}
-.progress{height:8px;background:#2a3850;border-radius:20px;margin-top:12px;overflow:hidden}
-.progress-fill{width:0%;height:100%;background:linear-gradient(90deg,#b88c36,#ffe49a);border-radius:20px}
-.level-caption{font-size:10px;color:#9eabc0;margin-top:8px}
-.section{background:#111d33;border:1px solid #2b3b57;border-radius:15px;padding:16px;margin-top:15px}
-.section-title{font-size:14px;color:#e9c66b;font-weight:bold;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.info{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #283650;font-size:12px}
+.level-top strong{color:#ffe08a}
+.progress{
+height:9px;background:#263650;border-radius:20px;
+margin-top:12px;overflow:hidden;
+box-shadow:inset 0 2px 5px #000b;
+}
+.progress-fill{
+width:0%;height:100%;
+background:linear-gradient(90deg,#a96e17,#ffe08a,#fff6c8);
+border-radius:20px;box-shadow:0 0 12px #ffe08a;
+transition:width .5s;
+}
+.level-caption{font-size:10px;color:#aebbd1;margin-top:9px}
+.section{
+position:relative;overflow:hidden;
+background:linear-gradient(145deg,#192c49,#091326 75%);
+border:1px solid #667b9c70;border-radius:17px;
+padding:17px;margin-top:15px;
+box-shadow:0 10px 25px #0007,inset 0 1px 4px #fff2;
+}
+.section:before{
+content:"";position:absolute;width:100px;height:100px;
+right:-65px;top:-65px;border-radius:50%;
+background:#e9bb5220;filter:blur(12px);
+}
+.section-title{
+position:relative;font-size:14px;color:#ffe08a;
+font-weight:900;margin-bottom:13px;
+display:flex;align-items:center;gap:9px;
+}
+.info{
+position:relative;display:flex;justify-content:space-between;gap:12px;
+padding:13px 0;border-bottom:1px solid #34435d;
+font-size:12px;
+}
 .info:last-child{border:0}
-.info span:first-child{color:#aebbd0}
-.info span:last-child{font-weight:bold;text-align:right;overflow-wrap:anywhere}
-.field{margin-bottom:13px}
-label{display:block;font-size:11px;color:#b9c5d7;margin-bottom:7px}
-input[type=text]{width:100%;padding:12px;background:#091326;border:1px solid #35445f;border-radius:9px;color:white;font-size:13px;outline:none}
-.btn{width:100%;padding:12px;border:0;border-radius:9px;background:linear-gradient(135deg,#f3d98c,#b98c36);color:#111;font-weight:bold;font-size:13px;cursor:pointer}
-.menu a{display:flex;align-items:center;justify-content:space-between;padding:14px 3px;border-bottom:1px solid #293650;text-decoration:none;color:#fff;font-size:12px}
+.info span:first-child{color:#aebbd1}
+.info span:last-child{
+font-weight:bold;text-align:right;overflow-wrap:anywhere;
+}
+.field{margin-bottom:14px}
+label{display:block;font-size:11px;color:#c2cde0;margin-bottom:8px}
+input[type=text]{
+width:100%;padding:13px;background:#071124;
+border:1px solid #657b9c;border-radius:10px;
+color:white;font-size:13px;outline:none;
+}
+input[type=text]:focus{
+border-color:#ffe08a;box-shadow:0 0 13px #e8b94b35;
+}
+.btn{
+width:100%;padding:13px;border:1px solid #fff0a9;
+border-radius:10px;
+background:linear-gradient(120deg,#fff1b4,#e3b342,#b87918);
+color:#17120a;font-weight:1000;font-size:13px;cursor:pointer;
+box-shadow:0 6px 18px #dba52d45,inset 0 1px 4px #fff;
+transition:.25s;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.menu a{
+position:relative;display:flex;align-items:center;
+justify-content:space-between;gap:10px;
+padding:15px 3px;border-bottom:1px solid #34435d;
+text-decoration:none;color:#e5ebf5;font-size:12px;
+transition:.2s;
+}
+.menu a:hover{color:#ffe08a;padding-left:7px}
 .menu a:last-child{border:0}
-.menu a span:last-child{color:#e9c66b;font-size:17px}
-.logout{width:100%;margin-top:16px;padding:13px;background:#2b1720;border:1px solid #713443;border-radius:10px;color:#ff9ca8;font-weight:bold}
-.note{font-size:10px;color:#8999b2;margin-top:10px;line-height:1.5}
-nav{position:fixed;bottom:0;left:0;width:100%;background:#101a2e;border-top:1px solid #806a39;display:flex;justify-content:space-around;padding:11px 3px;z-index:5}
-nav a{text-decoration:none;color:#aab4c7;font-size:10px;text-align:center}
-nav a b{display:block;font-size:18px;margin-bottom:4px}
-nav a.active{color:#e9c66b}
+.menu a span:last-child{color:#ffe08a;font-size:19px}
+.logout{
+width:100%;margin-top:17px;padding:14px;
+background:linear-gradient(145deg,#321b29,#1a101b);
+border:1px solid #a34b61;border-radius:11px;
+color:#ff9eaa;font-weight:1000;cursor:pointer;
+box-shadow:0 7px 20px #0007,inset 0 1px 4px #fff1;
+}
+.note{font-size:10px;color:#9eabc0;margin-top:10px;line-height:1.6}
+nav{
+position:fixed;bottom:0;left:0;width:100%;
+background:linear-gradient(90deg,#030916f7,#14223cf7,#030916f7);
+border-top:1px solid #d9ad4b80;
+display:flex;justify-content:space-around;
+padding:11px 3px max(10px,env(safe-area-inset-bottom));
+z-index:5;backdrop-filter:blur(15px);
+box-shadow:0 -7px 25px #0009;
+}
+nav a{text-decoration:none;color:#9eabc0;font-size:10px;text-align:center;flex:1}
+nav a b{display:block;font-size:19px;margin-bottom:4px}
+nav a.active{color:#ffe08a;text-shadow:0 0 12px #e9b94b}
+@media(max-width:370px){
+.container{padding:12px}
+.logo{font-size:19px}
+.hero{padding:21px 13px}
+.name{font-size:19px}
+.info{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{transition:none!important}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">ALIBABA</div>
+<div class="logo">♛ ALIBABA</div>
 <a class="back" href="dashboard.html">← Dashboard</a>
 </header>
 
@@ -91,7 +235,7 @@ alt="Profile Picture">
 <div class="info"><span>Full Name</span><span id="infoName">Loading...</span></div>
 <div class="info"><span>Email Address</span><span id="infoEmail">Loading...</span></div>
 <div class="info"><span>Account Status</span><span style="color:#63d69a">Active</span></div>
-<div class="info"><span>Membership</span><span style="color:#e9c66b">VIP 1</span></div>
+<div class="info"><span>Membership</span><span style="color:#ffe08a">VIP 1</span></div>
 </div>
 
 <div class="section">
@@ -107,7 +251,7 @@ alt="Profile Picture">
 <div class="section">
 <div class="section-title">⚙ Account Settings</div>
 <div class="menu">
-<a href="orders.html"><span>Order History</span><span>›</span></a>
+<a href="oder.html"><span>Order History</span><span>›</span></a>
 <a href="earning-history.html"><span>Lifetime Earning History</span><span>›</span></a>
 <a href="withdraw.html"><span>Withdrawal Settings</span><span>›</span></a>
 <a href="recharge.html"><span>Recharge Account</span><span>›</span></a>
@@ -123,7 +267,7 @@ alt="Profile Picture">
 <nav>
 <a href="dashboard.html"><b>⌂</b>Home</a>
 <a href="recharge.html"><b>＋</b>Recharge</a>
-<a href="orders.html"><b>▤</b>Orders</a>
+<a href="oder.html"><b>▤</b>Orders</a>
 <a href="withdraw.html"><b>⇧</b>Withdraw</a>
 <a href="profile.html" class="active"><b>◉</b>Profile</a>
 </nav>
