@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transaction History - Alibaba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080d1c;color:#fff}
+header{padding:16px 18px;background:#101a30;border-bottom:1px solid #b99a4a;display:flex;align-items:center;gap:12px}
+.back{color:#e9c76b;text-decoration:none;font-size:24px}
+.logo{font-size:21px;font-weight:bold;color:#f2d47d;letter-spacing:1px}
+.container{max-width:750px;margin:auto;padding:20px 15px 40px}
+.heading{margin-bottom:18px}
+.heading h1{font-size:23px;color:#f1d27b;margin-bottom:7px}
+.heading p{font-size:12px;color:#aebbd0}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}
+.stat{background:#111a2d;border:1px solid #293750;border-radius:13px;padding:15px;display:flex;align-items:center;gap:12px}
+.stat-icon{width:43px;height:43px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.gold{background:#493d20}
+.green{background:#153e32}
+.stat small{font-size:11px;color:#aebbd0}
+.stat h2{font-size:21px;color:#f1d27b;margin-top:7px}
+.filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.filter{border:1px solid #394862;background:#111a2d;color:#bdc8d9;padding:10px 15px;border-radius:20px;white-space:nowrap;font-size:12px}
+.filter.active{background:#d8b75f;color:#101a30;border-color:#d8b75f;font-weight:bold}
+.list{background:#111a2d;border:1px solid #293750;border-radius:13px;padding:18px;min-height:190px}
+.list h2{font-size:16px;color:#f1d27b;margin-bottom:15px}
+.list-title{display:flex;align-items:center;gap:9px}
+.title-icon{font-size:21px}
+.empty{text-align:center;padding:28px 10px}
+.empty-icon{font-size:42px;margin-bottom:12px}
+.empty strong{display:block;font-size:14px;margin-bottom:7px}
+.empty p{font-size:12px;color:#9eacc1;line-height:1.6}
+.transaction{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #293750}
+.transaction:last-child{border:0}
+.transaction-left{display:flex;gap:11px;align-items:center}
+.trans-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.trans-info strong{font-size:13px;display:block;margin-bottom:5px}
+.trans-info small{font-size:10px;color:#9eacc1}
+.amount{text-align:right;font-size:14px;font-weight:bold;white-space:nowrap}
+.credit{color:#65d6a0}
+.debit{color:#ef9999}
+.status{font-size:10px;margin-top:5px}
+.success{color:#65d6a0}
+.pending{color:#eac66e}
+.rejected{color:#ef9999}
+.footer{text-align:center;color:#8996aa;font-size:12px;padding:20px}
+@media(max-width:370px){.stat{padding:11px;gap:8px}.stat-icon{width:35px;height:35px;font-size:19px}.stat h2{font-size:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="dashboard.html">‹</a>
+<div class="logo">ALIBABA</div>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h1>📊 Transaction History</h1>
+<p>💳 Review your account transactions and activity.</p>
+</div>
+
+<div class="summary">
+<div class="stat">
+<div class="stat-icon gold">💰</div>
+<div>
+<small>Total Transactions</small>
+<h2 id="totalCount">0</h2>
+</div>
+</div>
+
+<div class="stat">
+<div class="stat-icon green">✅</div>
+<div>
+<small>Successful</small>
+<h2 id="successCount">0</h2>
+</div>
+</div>
+</div>
+
+<div class="filters">
+<button class="filter active" data-type="all">📋 All</button>
+<button class="filter" data-type="recharge">💳 Recharge</button>
+<button class="filter" data-type="withdraw">💸 Withdraw</button>
+<button class="filter" data-type="earning">🏆 Task Earning</button>
+</div>
+
+<section class="list">
+<h2 class="list-title">
+<span class="title-icon">📑</span>
+Transaction Records
+</h2>
+<div id="transactionList"></div>
+</section>
+
+<div class="footer">© 2026 Alibaba. All rights reserved.</div>
+</main>
+
+<script>
+const transactions = [];
+
+const list = document.getElementById("transactionList");
+const buttons = document.querySelectorAll(".filter");
+
+const icons = {
+recharge: "💳",
+withdraw: "💸",
+earning: "🏆"
+};
+
+function render(type){
+const filtered = type === "all"
+? transactions
+: transactions.filter(item => item.type === type);
+
+document.getElementById("totalCount").textContent = transactions.length;
+document.getElementById("successCount").textContent =
+transactions.filter(item => item.status === "Successful").length;
+
+if(filtered.length === 0){
+list.innerHTML = `
+<div class="empty">
+<div class="empty-icon">📂</div>
+<strong>No Transactions Found</strong>
+<p>🕒 Your transaction records will appear here when available.</p>
+</div>`;
+return;
+}
+
+list.innerHTML = filtered.map(item => `
+<div class="transaction">
+<div class="transaction-left">
+<div class="trans-icon gold">${icons[item.type] || "📄"}</div>
+<div class="trans-info">
+<strong>${item.title}</strong>
+<small>🕒 ${item.date}</small>
+<div class="status ${
+item.status === "Successful" ? "success" :
+item.status === "Pending" ? "pending" : "rejected"
+}">
+${item.status === "Successful" ? "🟢" :
+item.status === "Pending" ? "🟡" : "🔴"} ${item.status}
+</div>
+</div>
+</div>
+<div class="amount ${item.direction === "credit" ? "credit" : "debit"}">
+${item.direction === "credit" ? "+" : "-"}$${Number(item.amount).toFixed(2)}
+</div>
+</div>
+`).join("");
+}
+
+buttons.forEach(button => {
+button.addEventListener("click", () => {
+buttons.forEach(b => b.classList.remove("active"));
+button.classList.add("active");
+render(button.dataset.type);
+});
+});
+
+render("all");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language - Alibaba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080e20;color:white}
+header{padding:16px;background:#111c34;border-bottom:1px solid #b99543;display:flex;align-items:center;gap:12px}
+.back{color:#f1ce70;text-decoration:none;font-size:25px}
+.logo{font-size:21px;font-weight:bold;letter-spacing:2px;color:#f1ce70}
+.container{max-width:600px;margin:auto;padding:20px 14px 40px}
+.hero{text-align:center;padding:25px 15px;border:1px solid #b99543;border-radius:17px;background:linear-gradient(135deg,#253e69,#182541,#57421e)}
+.globe{font-size:58px;margin-bottom:12px}
+.hero h1{font-size:24px;color:#ffdc83}
+.hero p{font-size:12px;color:#d5deef;line-height:1.7;margin-top:10px}
+.current{background:#111d34;border:1px solid #b99543;border-radius:12px;padding:15px;margin-top:18px}
+.current small{font-size:10px;color:#aebbd0}
+.current strong{display:block;color:#f2d27a;font-size:15px;margin-top:7px}
+.heading{font-size:16px;color:#f1d27b;margin:23px 0 12px}
+.language{display:flex;align-items:center;gap:12px;background:#111d34;border:1px solid #2e3d58;border-radius:12px;padding:14px;margin-bottom:9px;cursor:pointer}
+.language.selected{border-color:#d9b65c;background:#1b2a43}
+.flag{font-size:26px;width:38px;text-align:center}
+.name{flex:1}
+.name strong{font-size:13px;display:block}
+.name small{font-size:10px;color:#9eacc1;display:block;margin-top:5px}
+.check{color:#f2d27a;font-size:19px}
+button{width:100%;border:0;border-radius:10px;background:linear-gradient(100deg,#edcf79,#b28a35);color:#111a2d;padding:15px;font-size:14px;font-weight:bold;margin-top:15px;cursor:pointer}
+.note{font-size:11px;color:#aebbd0;text-align:center;line-height:1.7;margin-top:16px}
+.footer{text-align:center;color:#77869c;font-size:10px;margin-top:25px}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="dashboard.html">‹</a>
+<div class="logo">ALIBABA</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="globe">🌐</div>
+<h1>Choose Your Language</h1>
+<p>Select your preferred language for a comfortable browsing experience.</p>
+</section>
+
+<div class="current">
+<small>YOUR SELECTED LANGUAGE</small>
+<strong id="currentLanguage">🇬🇧 English</strong>
+</div>
+
+<h2 class="heading">Available Languages</h2>
+
+<div id="languages"></div>
+
+<button onclick="saveLanguage()">Save Language</button>
+
+<p class="note">Language selection is currently a demo preference. Website translations will be added separately.</p>
+
+<div class="footer">© 2026 Alibaba. All rights reserved.</div>
+</main>
+
+<script>
+const options=[
+{flag:"🇬🇧",name:"English",native:"English"},
+{flag:"🇵🇰",name:"Urdu",native:"اردو"},
+{flag:"🇮🇳",name:"Hindi",native:"हिन्दी"},
+{flag:"🇸🇦",name:"Arabic",native:"العربية"},
+{flag:"🇪🇸",name:"Spanish",native:"Español"},
+{flag:"🇫🇷",name:"French",native:"Français"},
+{flag:"🇩🇪",name:"German",native:"Deutsch"},
+{flag:"🇨🇳",name:"Chinese",native:"中文"},
+{flag:"🇹🇷",name:"Turkish",native:"Türkçe"},
+{flag:"🇧🇩",name:"Bengali",native:"বাংলা"}
+];
+
+let selected="English";
+
+const saved=localStorage.getItem("alibabaLanguage");
+if(options.some(x=>x.name===saved)) selected=saved;
+
+function render(){
+const box=document.getElementById("languages");
+box.innerHTML="";
+options.forEach(item=>{
+const active=selected===item.name;
+box.innerHTML+=`
+<div class="language ${active?"selected":""}" onclick="selectLanguage('${item.name}')">
+<div class="flag">${item.flag}</div>
+<div class="name">
+<strong>${item.name}</strong>
+<small>${item.native}</small>
+</div>
+<div class="check">${active?"✓":"○"}</div>
+</div>`;
+});
+const current=options.find(x=>x.name===selected);
+document.getElementById("currentLanguage").textContent=current.flag+" "+current.name;
+}
+
+function selectLanguage(name){
+selected=name;
+render();
+}
+
+function saveLanguage(){
+localStorage.setItem("alibabaLanguage",selected);
+alert("Language preference saved: "+selected);
+}
+
+render();
+</script>
+</body>
+</html>
+</box>
+
+**Note:** Abhi language select aur save hogi, lekin poori website ka text translate nahi hoga. Translation baad mein connect karenge.

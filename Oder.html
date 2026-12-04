@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Orders</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;padding-bottom:75px}
+.container{max-width:430px;margin:auto;padding:14px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-size:21px;font-weight:900;color:#f3cf69;letter-spacing:1px}
+.back{color:#f3cf69;text-decoration:none;font-size:12px}
+.heading{margin-bottom:16px}
+.heading h2{font-size:19px;margin-bottom:5px}
+.heading p{font-size:11px;color:#9ca6bd}
+.summary{background:linear-gradient(135deg,#e8c45e,#b88a28,#f7dfa0);color:#171717;padding:15px;border-radius:12px;margin-bottom:14px}
+.summary p{font-size:11px;font-weight:bold}
+.summary h2{font-size:25px;margin:7px 0}
+.summary small{font-size:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+.stat{background:#171f33;border:1px solid #29334b;border-radius:10px;padding:12px}
+.stat p{font-size:10px;color:#9ca6bd;margin-bottom:6px}
+.stat h3{font-size:17px;color:#f3cf69}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.section-title h3{font-size:14px}
+.order-card{background:#171f33;border:1px solid #29334b;border-radius:10px;padding:13px;margin-bottom:10px}
+.order-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
+.order-name{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
+.order-id{font-size:9px;color:#9ca6bd;margin-top:4px;overflow-wrap:anywhere}
+.completed{background:#183b30;color:#72d5a8;padding:5px 8px;border-radius:20px;font-size:9px;white-space:nowrap}
+.order-image{width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-bottom:11px}
+.order-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #29334b;padding-top:11px}
+.detail p{font-size:9px;color:#9ca6bd;margin-bottom:5px}
+.detail h4{font-size:13px;color:#f3cf69;overflow-wrap:anywhere}
+.order-rating{font-size:12px;color:#f3cf69;margin-top:10px}
+.order-comment{font-size:11px;color:#c0c8d6;line-height:1.5;margin-top:8px;overflow-wrap:anywhere}
+.order-date{font-size:9px;color:#9ca6bd;margin-top:11px;padding-top:9px;border-top:1px solid #29334b}
+.empty{background:#171f33;border:1px dashed #46516a;border-radius:11px;padding:30px 15px;text-align:center}
+.empty-icon{font-size:30px;margin-bottom:10px}
+.empty h3{font-size:14px;margin-bottom:6px}
+.empty p{font-size:11px;line-height:1.6;color:#9ca6bd}
+.status-message{font-size:11px;color:#9ca6bd;text-align:center;padding:14px 5px;line-height:1.6}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#11182a;border-top:1px solid #29334b;display:flex;justify-content:space-around;padding:9px 3px;z-index:10}
+.bottom-nav a{text-decoration:none;color:#9ca6bd;font-size:9px;text-align:center;flex:1}
+.bottom-nav a span{display:block;font-size:17px;margin-bottom:3px}
+.bottom-nav a.active{color:#f3cf69}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+<div class="logo">ALIBABA</div>
+<a href="dashboard.html" class="back">← Dashboard</a>
+</div>
+
+<div class="heading">
+<h2>My Orders</h2>
+<p>Your completed task history</p>
+</div>
+
+<div class="summary">
+<p>TOTAL COMPLETED ORDERS</p>
+<h2 id="totalOrders">0</h2>
+<small>All successfully completed tasks</small>
+</div>
+
+<div class="stats">
+<div class="stat">
+<p>Total Task Earnings</p>
+<h3 id="totalEarnings">$0.00</h3>
+</div>
+<div class="stat">
+<p>Today's Orders</p>
+<h3 id="todayOrders">0</h3>
+</div>
+</div>
+
+<div class="section-title">
+<h3>Order History</h3>
+</div>
+
+<div id="ordersList">
+<div class="status-message">Loading your orders...</div>
+</div>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html"><span>⌂</span>Home</a>
+<a href="recharge.html"><span>＋</span>Recharge</a>
+<a href="orders.html" class="active"><span>▤</span>Orders</a>
+<a href="withdraw.html"><span>↗</span>Withdraw</a>
+<a href="profile.html"><span>♙</span>Profile</a>
+</div>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+
+import {
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ collection,query,where,onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+
+let stopOrders=null;
+let stopAuth=null;
+
+function money(value){
+ const amount=Number(value);
+ return "$"+(Number.isFinite(amount)?amount:0).toLocaleString("en-US",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function getDate(value){
+ if(!value)return null;
+ if(typeof value.toDate==="function")return value.toDate();
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?null:date;
+}
+
+function getOrderDate(data){
+ return getDate(data.completedAt||data.createdAt||data.date);
+}
+
+function safeImageUrl(value){
+ try{
+  const url=new URL(value);
+  return ["http:","https:"].includes(url.protocol)?url.href:"";
+ }catch{return "";}
+}
+
+function showEmpty(){
+ $("ordersList").innerHTML=`
+ <div class="empty">
+  <div class="empty-icon">📦</div>
+  <h3>No Completed Orders Yet</h3>
+  <p>Your approved and completed tasks will appear here with their price, profit, rating and completion date.</p>
+ </div>`;
+}
+
+function renderOrders(snapshot){
+ const allOrders=[];
+
+ snapshot.forEach(item=>{
+  const data=item.data();
+  const status=String(data.status||"").toLowerCase();
+
+  if(status==="completed"||data.completed===true){
+   allOrders.push({id:item.id,...data});
+  }
+ });
+
+ allOrders.sort((a,b)=>
+  (getOrderDate(b)?.getTime()||0)-(getOrderDate(a)?.getTime()||0)
+ );
+
+ const today=new Date();
+
+ const todaysOrders=allOrders.filter(order=>{
+  const date=getOrderDate(order);
+  return date&&
+   date.getFullYear()===today.getFullYear()&&
+   date.getMonth()===today.getMonth()&&
+   date.getDate()===today.getDate();
+ });
+
+ const totalEarnings=allOrders.reduce((sum,order)=>{
+  const profit=Number(order.profit??order.commission??0);
+  return sum+(Number.isFinite(profit)?profit:0);
+ },0);
+
+ $("totalOrders").textContent=allOrders.length;
+ $("todayOrders").textContent=todaysOrders.length;
+ $("totalEarnings").textContent=money(totalEarnings);
+
+ if(!allOrders.length){
+  showEmpty();
+  return;
+ }
+
+ const list=$("ordersList");
+ list.replaceChildren();
+
+ allOrders.forEach(order=>{
+  const card=document.createElement("div");
+  card.className="order-card";
+
+  const top=document.createElement("div");
+  top.className="order-top";
+
+  const info=document.createElement("div");
+
+  const name=document.createElement("div");
+  name.className="order-name";
+  name.textContent=order.taskName||order.name||order.title||"Completed Task";
+
+  const id=document.createElement("div");
+  id.className="order-id";
+  id.textContent="Order ID: "+order.id;
+
+  info.append(name,id);
+
+  const badge=document.createElement("span");
+  badge.className="completed";
+  badge.textContent="Completed";
+
+  top.append(info,badge);
+  card.append(top);
+
+  const image=safeImageUrl(order.imageUrl);
+  if(image){
+   const img=document.createElement("img");
+   img.className="order-image";
+   img.src=image;
+   img.alt=order.taskName||"Task image";
+   img.onerror=()=>img.remove();
+   card.append(img);
+  }
+
+  const details=document.createElement("div");
+  details.className="order-details";
+
+  const items=[
+   ["Task Price",money(order.price??order.taskPrice??0)],
+   ["Your Profit",money(order.profit??order.commission??0)]
+  ];
+
+  items.forEach(item=>{
+   const wrapper=document.createElement("div");
+   wrapper.className="detail";
+
+   const label=document.createElement("p");
+   label.textContent=item[0];
+
+   const value=document.createElement("h4");
+   value.textContent=item[1];
+
+   wrapper.append(label,value);
+   details.append(wrapper);
+  });
+
+  card.append(details);
+
+  if(Number(order.rating)>0){
+   const rating=document.createElement("div");
+   rating.className="order-rating";
+   rating.textContent="Your Rating: "+"★".repeat(Math.min(5,Number(order.rating)))+"☆".repeat(Math.max(0,5-Math.min(5,Number(order.rating))));
+   card.append(rating);
+  }
+
+  if(order.comment){
+   const comment=document.createElement("div");
+   comment.className="order-comment";
+   comment.textContent="Your Comment: "+order.comment;
+   card.append(comment);
+  }
+
+  const date=document.createElement("div");
+  date.className="order-date";
+
+  const completedDate=getOrderDate(order);
+  date.textContent=completedDate?
+   "Completed: "+completedDate.toLocaleString():
+   "Completion date unavailable";
+
+  card.append(date);
+  list.append(card);
+ });
+}
+
+stopAuth=onAuthStateChanged(auth,user=>{
+ if(stopOrders){
+  stopOrders();
+  stopOrders=null;
+ }
+
+ if(!user){
+  window.location.replace("login.html");
+  return;
+ }
+
+ const ordersQuery=query(
+  collection(db,"orders"),
+  where("userId","==",user.uid)
+ );
+
+ stopOrders=onSnapshot(ordersQuery,snapshot=>{
+  renderOrders(snapshot);
+ },error=>{
+  console.error("Orders error:",error);
+  $("ordersList").innerHTML=`
+   <div class="status-message">
+    Orders could not load. Please check your Firebase connection and Firestore rules.
+   </div>`;
+ });
+});
+
+window.addEventListener("pagehide",()=>{
+ if(stopOrders)stopOrders();
+ if(stopAuth)stopAuth();
+});
+</script>
+
+</body>
+</html>

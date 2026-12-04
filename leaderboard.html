@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard - Alibaba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080e20;color:white}
+header{padding:16px;background:#111c34;border-bottom:1px solid #b99543;display:flex;align-items:center;gap:12px}
+.back{color:#f1ce70;text-decoration:none;font-size:25px}
+.logo{font-size:21px;font-weight:bold;color:#f1ce70;letter-spacing:2px}
+.container{max-width:650px;margin:auto;padding:18px 14px 35px}
+.hero{background:linear-gradient(135deg,#243c68,#172544,#59421c);border:1px solid #c8a64f;border-radius:18px;padding:24px 15px;text-align:center;margin-bottom:17px}
+.hero-icon{font-size:55px;margin-bottom:10px}
+.hero h1{font-size:25px;color:#ffdf83}
+.hero p{font-size:12px;color:#d4dcef;margin-top:9px;line-height:1.6}
+.demo{display:inline-block;background:#493b1c;color:#ffdc79;border:1px solid #a8893e;padding:6px 13px;border-radius:20px;font-size:10px;font-weight:bold;margin-top:13px}
+.top-three{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:22px 0}
+.podium{background:#15233e;border:1px solid #44516b;border-radius:13px;text-align:center;padding:15px 5px;min-width:0}
+.podium.first{background:linear-gradient(150deg,#655020,#26324d);border-color:#e4c36b;padding-top:23px}
+.avatar{width:43px;height:43px;border-radius:50%;background:#344c70;display:flex;align-items:center;justify-content:center;margin:0 auto 9px;font-size:21px}
+.first .avatar{width:52px;height:52px;background:#9a7832}
+.medal{font-size:23px;margin-bottom:7px}
+.podium strong{font-size:11px;display:block;overflow-wrap:anywhere}
+.podium small{font-size:10px;color:#b7c3d8;display:block;margin-top:7px}
+.podium .money{color:#ffdc79;font-weight:bold;font-size:12px}
+.section-title{font-size:16px;color:#f3d27b;margin:22px 0 12px}
+.rank{display:flex;align-items:center;gap:10px;background:#111d34;border:1px solid #2c3b56;border-radius:12px;padding:12px;margin-bottom:9px}
+.position{width:28px;text-align:center;color:#e6c46b;font-size:14px;font-weight:bold}
+.person{width:40px;height:40px;border-radius:50%;background:#263b5e;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.details{flex:1;min-width:0}
+.details strong{font-size:12px;display:block;overflow-wrap:anywhere}
+.details small{font-size:10px;color:#9eacc3;display:block;margin-top:5px}
+.earning{text-align:right;color:#f4d278;font-weight:bold;font-size:12px;white-space:nowrap}
+.earning small{display:block;color:#aab7cc;font-size:9px;margin-top:5px;font-weight:normal}
+.note{background:#111d34;border:1px solid #35435c;border-radius:12px;padding:13px;margin-top:18px;font-size:11px;color:#aebbd0;line-height:1.7;text-align:center}
+.footer{text-align:center;color:#77869c;font-size:10px;margin-top:23px}
+@media(max-width:360px){.details strong{font-size:11px}.earning{font-size:10px}.rank{gap:7px;padding:10px}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="dashboard.html">‹</a>
+<div class="logo">ALIBABA</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="hero-icon">🏆</div>
+<h1>Top Earners</h1>
+<p>Explore the sample leaderboard and see how the ranking display works.</p>
+<span class="demo">★ DEMO LEADERBOARD</span>
+</section>
+
+<div class="top-three" id="topThree"></div>
+
+<h2 class="section-title">🌟 Top 10 Rankings</h2>
+<div id="rankList"></div>
+
+<div class="note">
+⚠️ Demo data only. Names, countries and dollar amounts are illustrative examples, not real users or verified earnings.
+</div>
+
+<div class="footer">© 2026 Alibaba. All rights reserved.</div>
+</main>
+
+<script>
+const users = [
+{name:"Rahul Sharma",country:"India 🇮🇳",vip:"VIP 10",amount:250000,icon:"👑"},
+{name:"James Wilson",country:"United Kingdom 🇬🇧",vip:"VIP 9",amount:185000,icon:"🦁"},
+{name:"Muhammad Ahmed",country:"Pakistan 🇵🇰",vip:"VIP 9",amount:142500,icon:"💎"},
+{name:"Aarav Patel",country:"India 🇮🇳",vip:"VIP 8",amount:98500,icon:"🚀"},
+{name:"Oliver Smith",country:"United States 🇺🇸",vip:"VIP 8",amount:87300,icon:"⭐"},
+{name:"Usman Ali",country:"Pakistan 🇵🇰",vip:"VIP 7",amount:76500,icon:"🔥"},
+{name:"Priya Verma",country:"India 🇮🇳",vip:"VIP 7",amount:62400,icon:"🌸"},
+{name:"William Brown",country:"United Kingdom 🇬🇧",vip:"VIP 6",amount:51800,icon:"🦅"},
+{name:"Hassan Raza",country:"Pakistan 🇵🇰",vip:"VIP 6",amount:42300,icon:"⚡"},
+{name:"Emma Johnson",country:"United States 🇺🇸",vip:"VIP 5",amount:31500,icon:"🌟"}
+];
+
+function money(value){
+return "$" + value.toLocaleString("en-US");
+}
+
+const medals=["🥇","🥈","🥉"];
+const topThree=document.getElementById("topThree");
+
+[1,0,2].forEach((index)=>{
+const user=users[index];
+const first=index===0;
+topThree.innerHTML += `
+<div class="podium ${first?"first":""}">
+<div class="medal">${medals[index]}</div>
+<div class="avatar">${user.icon}</div>
+<strong>${user.name}</strong>
+<small>${user.country}</small>
+<small>${user.vip}</small>
+<div class="money">${money(user.amount)}</div>
+</div>`;
+});
+
+const rankList=document.getElementById("rankList");
+
+users.slice(3).forEach((user,index)=>{
+rankList.innerHTML += `
+<div class="rank">
+<div class="position">#${index+4}</div>
+<div class="person">${user.icon}</div>
+<div class="details">
+<strong>${user.name}</strong>
+<small>${user.country} · ${user.vip}</small>
+</div>
+<div class="earning">
+${money(user.amount)}
+<small>Demo amount</small>
+</div>
+</div>`;
+});
+</script>
+</body>
+</html>

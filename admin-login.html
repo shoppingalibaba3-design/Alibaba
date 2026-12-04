@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba Admin Login</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:linear-gradient(135deg,#061326,#142d4a,#071426);
+ font-family:Arial,sans-serif;
+ color:white;
+}
+.login{
+ width:100%;
+ max-width:390px;
+ background:#10243c;
+ border:1px solid #d6ad45;
+ border-radius:18px;
+ padding:28px;
+ box-shadow:0 10px 35px #0008;
+}
+h1{text-align:center;color:#f0cc69;font-size:27px;margin:5px 0}
+.sub{text-align:center;color:#aebdd0;margin-bottom:25px}
+label{display:block;color:#e9c96e;margin:12px 0 6px;font-size:14px}
+input{
+ width:100%;padding:14px;border-radius:8px;
+ border:1px solid #52647b;background:#07182b;
+ color:white;font-size:15px;
+}
+button{
+ width:100%;padding:14px;border:0;border-radius:8px;
+ margin-top:20px;
+ background:linear-gradient(135deg,#f9df83,#c39227);
+ color:#101827;font-weight:bold;font-size:16px;
+}
+button:disabled{opacity:.6}
+#message{
+ text-align:center;color:#f5d77e;
+ margin-top:15px;font-size:13px;overflow-wrap:anywhere;
+}
+</style>
+</head>
+
+<body>
+<div class="login">
+ <h1>👑 ALIBABA</h1>
+ <div class="sub">Administrator Login</div>
+
+ <form id="loginForm">
+  <label>Admin Gmail</label>
+  <input id="email" type="email"
+   placeholder="Enter admin email" required>
+
+  <label>Password</label>
+  <input id="password" type="password"
+   placeholder="Enter password" required>
+
+  <button id="loginBtn" type="submit">LOGIN</button>
+ </form>
+
+ <div id="message"></div>
+</div>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+
+import {
+ signInWithEmailAndPassword,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ doc,getDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const form=document.getElementById("loginForm");
+const message=document.getElementById("message");
+const button=document.getElementById("loginBtn");
+
+form.addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!email||!password){
+  message.textContent="Enter Gmail and password.";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="PLEASE WAIT...";
+ message.textContent="Checking account...";
+
+ try{
+  // Sign in only after pressing LOGIN
+  const result=await signInWithEmailAndPassword(
+   auth,email,password
+  );
+
+  const user=result.user;
+
+  // Verify admin using the admins collection
+  const adminRef=doc(db,"admins",user.uid);
+  const adminSnap=await getDoc(adminRef);
+
+  if(!adminSnap.exists()){
+   await signOut(auth);
+   throw new Error("This account is not an admin.");
+  }
+
+  const adminData=adminSnap.data();
+
+  if(adminData.uid!==user.uid ||
+     adminData.role!=="admin"){
+   await signOut(auth);
+   throw new Error("Admin verification failed.");
+  }
+
+  message.textContent="Login successful. Opening Dashboard...";
+  button.textContent="SUCCESS";
+
+  location.href="./admin.html";
+
+ }catch(error){
+  console.error(error);
+  message.textContent="Login Error: "+error.message;
+  button.disabled=false;
+  button.textContent="LOGIN";
+ }
+});
+</script>
+</body>
+</html>

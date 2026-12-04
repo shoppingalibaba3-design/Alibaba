@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Levels - Alibaba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080e20;color:white}
+header{padding:16px;background:#111c34;border-bottom:1px solid #b99543;display:flex;align-items:center;gap:12px}
+.back{color:#f1ce70;text-decoration:none;font-size:25px}
+.logo{font-size:21px;font-weight:bold;letter-spacing:2px;color:#f1ce70}
+.container{max-width:720px;margin:auto;padding:18px 14px 40px}
+.hero{padding:24px 15px;text-align:center;border:1px solid #c09b49;border-radius:17px;background:linear-gradient(135deg,#243c68,#182642,#59431e)}
+.hero h1{font-size:25px;color:#ffdc83;margin:12px 0}
+.hero p{font-size:12px;line-height:1.7;color:#d5deef}
+.hero-badge{width:150px;margin:auto}
+.demo{display:inline-block;background:#493b1c;color:#ffdc79;padding:7px 13px;border-radius:20px;font-size:10px;margin-top:12px}
+.progress{background:#111d34;border:1px solid #34435e;padding:16px;border-radius:13px;margin-top:16px}
+.progress h3{font-size:14px;color:#f1d27b}
+.progress p{font-size:11px;color:#aebbd0;margin-top:7px}
+.bar{height:8px;background:#293852;border-radius:20px;margin-top:13px;overflow:hidden}
+.fill{width:0%;height:100%;background:linear-gradient(90deg,#b58b35,#ffe18b);border-radius:20px}
+.heading{font-size:17px;color:#f1d27b;margin:23px 0 12px}
+.level{display:flex;align-items:center;gap:12px;padding:13px;background:#111d34;border:1px solid #2d3c56;border-radius:13px;margin-bottom:10px}
+.badge-art{width:78px;flex-shrink:0}
+.badge-art svg{display:block;width:100%;height:auto}
+.details{flex:1;min-width:0}
+.details h3{font-size:13px;margin-bottom:6px}
+.details p{font-size:10px;color:#aebbd0;line-height:1.6}
+.task{font-size:10px;color:#f0ce74;margin-top:5px}
+.level-status{font-size:9px;padding:6px 8px;border-radius:15px;background:#253650;color:#c6d2e5;white-space:nowrap}
+.benefits{background:#111d34;border:1px solid #34435e;border-radius:13px;padding:16px;margin-top:18px}
+.benefits h3{color:#f1d27b;font-size:14px;margin-bottom:12px}
+.benefits p{font-size:11px;color:#bdc9da;line-height:1.8;margin-bottom:8px}
+.notice{background:#282619;border:1px solid #81703d;border-radius:12px;padding:14px;margin-top:15px}
+.notice strong{font-size:12px;color:#f1d27b}
+.notice p{font-size:11px;color:#d1d0bf;line-height:1.8;margin-top:7px}
+.footer{text-align:center;font-size:10px;color:#77869c;margin-top:24px}
+@media(max-width:380px){
+.badge-art{width:65px}
+.level{gap:8px;padding:10px}
+.level-status{font-size:8px;padding:5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="dashboard.html">‹</a>
+<div class="logo">ALIBABA</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="hero-badge" id="heroBadge"></div>
+<h1>VIP LEVELS</h1>
+<p>Complete tasks and explore your progress through all ten VIP levels.</p>
+<span class="demo">★ SAMPLE VIP BENEFITS</span>
+</section>
+
+<section class="progress">
+<h3>📈 Your VIP Progress</h3>
+<p>Current Demo Level: <strong style="color:#f1d27b">VIP 1</strong></p>
+<p>Complete 10 tasks to reach VIP 2.</p>
+<div class="bar"><div class="fill"></div></div>
+</section>
+
+<h2 class="heading">🏆 All VIP Levels</h2>
+<div id="levels"></div>
+
+<section class="benefits">
+<h3>✨ VIP Feature Highlights</h3>
+<p>🎯 Different level badges and profile recognition</p>
+<p>📋 Task progress milestones</p>
+<p>🎨 Special VIP profile themes</p>
+<p>🎧 Sample priority-support label at higher levels</p>
+<p>🏅 Exclusive achievement titles</p>
+</section>
+
+<section class="notice">
+<strong>⚠️ Demo Information</strong>
+<p>VIP benefits shown here are sample features for website design. They do not guarantee higher earnings, extra profit, paid task access or faster withdrawals. No VIP purchase or membership fee is required.</p>
+</section>
+
+<div class="footer">© 2026 Alibaba. All rights reserved.</div>
+</main>
+
+<script>
+const themes=[
+{a:"#f5d16b",b:"#9b681c",c:"#fff0ae"},
+{a:"#75c8ff",b:"#1762a6",c:"#d8f2ff"},
+{a:"#c69bff",b:"#6732a8",c:"#f0dcff"},
+{a:"#ff8888",b:"#a82939",c:"#ffe0e0"},
+{a:"#6de2a7",b:"#18754c",c:"#d4ffdf"},
+{a:"#609aff",b:"#173c9b",c:"#d8e8ff"},
+{a:"#ffad62",b:"#a84b13",c:"#ffe6c9"},
+{a:"#ff9bd1",b:"#a82d73",c:"#ffe0f1"},
+{a:"#66e5ed",b:"#137b8c",c:"#d8ffff"},
+{a:"#d8e1ee",b:"#66788e",c:"#ffffff"}
+];
+
+function badgeSVG(level){
+const t=themes[level-1];
+return `
+<svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="metal${level}" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="${t.c}"/>
+<stop offset="48%" stop-color="${t.a}"/>
+<stop offset="100%" stop-color="${t.b}"/>
+</linearGradient>
+<linearGradient id="ribbon${level}" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="${t.a}"/>
+<stop offset="100%" stop-color="${t.b}"/>
+</linearGradient>
+</defs>
+
+<path d="M45 112 L37 174 L68 158 L90 183 L112 158 L143 174 L135 112"
+fill="url(#ribbon${level})" stroke="${t.c}" stroke-width="2"/>
+
+<path d="M90 8 L104 22 L124 20 L132 40 L151 51 L146 72 L158 89 L145 108 L140 130 L118 136 L90 150 L62 136 L40 130 L35 108 L22 89 L34 72 L29 51 L48 40 L56 20 L76 22 Z"
+fill="url(#metal${level})" stroke="${t.c}" stroke-width="3"/>
+
+<path d="M53 69 L53 47 L76 65 L90 35 L104 65 L127 47 L127 69 Z"
+fill="${t.c}" stroke="${t.b}" stroke-width="2" stroke-linejoin="round"/>
+
+<circle cx="53" cy="45" r="5" fill="${t.c}"/>
+<circle cx="90" cy="32" r="6" fill="${t.c}"/>
+<circle cx="127" cy="45" r="5" fill="${t.c}"/>
+
+<path d="M43 75 Q90 91 137 75" fill="none" stroke="${t.c}" stroke-width="2" opacity=".8"/>
+
+<text x="90" y="105" font-size="23" font-weight="bold"
+text-anchor="middle" fill="#fff">${level}</text>
+
+<text x="90" y="124" font-size="12" font-weight="bold"
+text-anchor="middle" fill="#fff">VIP</text>
+
+<path d="M58 140 L90 151 L122 140" fill="none"
+stroke="${t.c}" stroke-width="2"/>
+<circle cx="90" cy="141" r="4" fill="${t.c}"/>
+</svg>`;
+}
+
+document.getElementById("heroBadge").innerHTML=badgeSVG(1);
+
+const levels=[
+["VIP 1","0 - 9 Tasks","Starter Badge"],
+["VIP 2","10 - 19 Tasks","Bronze Profile Badge"],
+["VIP 3","20 - 29 Tasks","Silver Profile Theme"],
+["VIP 4","30 - 39 Tasks","Gold Achievement Badge"],
+["VIP 5","40 - 49 Tasks","Diamond Profile Style"],
+["VIP 6","50 - 59 Tasks","Special Achievement Title"],
+["VIP 7","60 - 69 Tasks","Elite Profile Badge"],
+["VIP 8","70 - 79 Tasks","Premium Profile Theme"],
+["VIP 9","80 - 89 Tasks","Legend Achievement Badge"],
+["VIP 10","90+ Tasks","Royal VIP Profile Style"]
+];
+
+const box=document.getElementById("levels");
+
+levels.forEach((item,index)=>{
+const n=index+1;
+box.innerHTML+=`
+<div class="level">
+<div class="badge-art">${badgeSVG(n)}</div>
+<div class="details">
+<h3>${item[0]}</h3>
+<p>${item[2]}</p>
+<div class="task">🎯 ${item[1]}</div>
+</div>
+<span class="level-status">LEVEL ${n}</span>
+</div>`;
+});
+</script>
+</body>
+</html>

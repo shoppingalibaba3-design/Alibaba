@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Settings - Alibaba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080d1c;color:#fff}
+header{padding:17px 20px;background:#101a30;border-bottom:1px solid #b99a4a;display:flex;align-items:center;gap:12px}
+.back{color:#e9c76b;text-decoration:none;font-size:23px}
+.logo{font-size:22px;font-weight:bold;color:#f2d47d;letter-spacing:1px}
+.container{max-width:700px;margin:auto;padding:22px 16px 40px}
+.heading{margin-bottom:20px}
+.heading h1{font-size:24px;color:#f1d27b;margin-bottom:7px}
+.heading p{font-size:13px;color:#aebbd0;line-height:1.6}
+.card{background:#111a2d;border:1px solid #293750;border-radius:14px;padding:18px;margin-bottom:14px}
+.card h2{font-size:16px;color:#f1d27b;margin-bottom:13px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #293750}
+.item:last-child{border-bottom:0}
+.item strong{font-size:13px;display:block;margin-bottom:5px}
+.item small{font-size:11px;color:#9eacc1;line-height:1.5}
+.action{color:#f1d27b;text-decoration:none;font-size:12px;font-weight:bold;white-space:nowrap}
+.toggle{width:40px;height:22px;accent-color:#d8b75f}
+.danger{color:#ef8b8b}
+input{width:100%;padding:12px;border:1px solid #394862;border-radius:8px;background:#0b1426;color:white;margin:8px 0 13px;outline:none}
+label{font-size:12px;color:#c4cede}
+button{border:0;padding:11px 17px;border-radius:8px;background:#d8b75f;color:#101a30;font-weight:bold;font-size:13px}
+.note{font-size:11px;color:#8996aa;line-height:1.6;margin-top:12px}
+.footer{text-align:center;color:#8996aa;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="profile.html">‹</a>
+<div class="logo">ALIBABA</div>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h1>Account Settings</h1>
+<p>Manage your account preferences and security options.</p>
+</div>
+
+<section class="card">
+<h2>Personal Account</h2>
+<div class="item">
+<div>
+<strong>Profile Information</strong>
+<small>Manage your name and profile details</small>
+</div>
+<a class="action" href="profile.html">Manage ›</a>
+</div>
+<div class="item">
+<div>
+<strong>Email Address</strong>
+<small>View your registered email</small>
+</div>
+<a class="action" href="profile.html">View ›</a>
+</div>
+</section>
+
+<section class="card">
+<h2>Security Settings</h2>
+<div class="item">
+<div>
+<strong>Change Password</strong>
+<small>Keep your account password secure</small>
+</div>
+<a class="action" href="forgot-password.html">Change ›</a>
+</div>
+<div class="item">
+<div>
+<strong>Security Center</strong>
+<small>Read account safety guidance</small>
+</div>
+<a class="action" href="security.html">Open ›</a>
+</div>
+</section>
+
+<section class="card">
+<h2>Notification Preferences</h2>
+<div class="item">
+<div>
+<strong>Account Notifications</strong>
+<small>Account updates and announcements</small>
+</div>
+<input class="toggle" type="checkbox" checked>
+</div>
+<div class="item">
+<div>
+<strong>Task Notifications</strong>
+<small>Updates about available tasks</small>
+</div>
+<input class="toggle" type="checkbox" checked>
+</div>
+<div class="item">
+<div>
+<strong>Support Notifications</strong>
+<small>Replies from customer support</small>
+</div>
+<input class="toggle" type="checkbox" checked>
+</div>
+<p class="note">Notification preferences are currently visual only and are not saved.</p>
+</section>
+
+<section class="card">
+<h2>Help & Support</h2>
+<div class="item">
+<div>
+<strong>Help Center</strong>
+<small>Find answers to common questions</small>
+</div>
+<a class="action" href="faq.html">Open ›</a>
+</div>
+<div class="item">
+<div>
+<strong>Contact Support</strong>
+<small>Get assistance with your account</small>
+</div>
+<a class="action" href="support.html">Contact ›</a>
+</div>
+<div class="item">
+<div>
+<strong>Privacy Policy</strong>
+<small>Read our privacy information</small>
+</div>
+<a class="action" href="privacy.html">Read ›</a>
+</div>
+</section>
+
+<section class="card">
+<h2>Account Options</h2>
+<div class="item">
+<div>
+<strong class="danger">Delete Account</strong>
+<small>Account deletion will require verification and confirmation.</small>
+</div>
+<a class="action danger" href="support.html">Request ›</a>
+</div>
+<p class="note">Account deletion is not available directly from this demo page. Contact support to request assistance.</p>
+</section>
+
+<div class="footer">© 2026 Alibaba. All rights reserved.</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Tasks</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;padding-bottom:75px}
+.container{max-width:430px;margin:auto;padding:14px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-size:21px;font-weight:900;color:#f3cf69;letter-spacing:1px}
+.back{color:#f3cf69;text-decoration:none;font-size:12px}
+.heading{margin-bottom:16px}
+.heading h2{font-size:19px;margin-bottom:5px}
+.heading p{font-size:11px;color:#9ca6bd}
+.summary{background:linear-gradient(135deg,#e8c45e,#b88a28,#f7dfa0);color:#171717;padding:15px;border-radius:12px;margin-bottom:14px}
+.summary-title{font-size:11px;font-weight:bold}
+.summary-count{font-size:25px;font-weight:900;margin:7px 0}
+.summary-note{font-size:10px}
+.progress{height:7px;background:#8e702c;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress-fill{width:0%;height:100%;background:#fff4ce;transition:width .3s}
+.filters{display:flex;gap:7px;margin-bottom:14px}
+.filter{flex:1;background:#171f33;border:1px solid #29334b;border-radius:7px;padding:9px 3px;text-align:center;font-size:10px;color:#b9c2d4;cursor:pointer}
+.filter.active{background:#3b3020;border-color:#c49a3d;color:#f3cf69}
+.task-card{background:#171f33;border:1px solid #29334b;border-radius:11px;padding:13px;margin-bottom:10px}
+.task-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.task-icon{width:55px;height:55px;flex-shrink:0;border-radius:9px;background:#292b36;display:flex;align-items:center;justify-content:center;font-size:19px;overflow:hidden}
+.task-icon img{width:100%;height:100%;object-fit:cover}
+.task-name{flex:1;min-width:0}
+.task-name h3{font-size:13px;margin-bottom:4px;overflow-wrap:anywhere}
+.task-name p{font-size:10px;color:#9ca6bd}
+.status{font-size:9px;color:#f3cf69;background:#39301e;padding:5px 7px;border-radius:20px;white-space:nowrap}
+.task-details{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0;border-top:1px solid #29334b;border-bottom:1px solid #29334b}
+.detail p{font-size:9px;color:#9ca6bd;margin-bottom:5px}
+.detail h4{font-size:13px;color:#f3cf69}
+.task-footer{display:flex;justify-content:space-between;align-items:center;margin-top:11px}
+.task-number{font-size:10px;color:#9ca6bd}
+.task-button{background:#343b4d;color:#d2d7e2;border:0;border-radius:6px;padding:9px 13px;font-size:10px;font-weight:bold;cursor:pointer}
+.task-button.gold{background:linear-gradient(135deg,#ffe5a0,#d9a83e);color:#171717}
+.task-image-large{width:100%;max-height:210px;object-fit:cover;border-radius:9px;margin:3px 0 12px}
+.rating-title,.comment-title{font-size:11px;color:#c5ccda;margin:12px 0 7px}
+.stars{display:flex;gap:6px}
+.star{font-size:27px;color:#596174;background:transparent;border:0;padding:2px;cursor:pointer}
+.star.selected{color:#f3cf69}
+.comment-box{width:100%;min-height:75px;resize:vertical;background:#0b1527;color:white;border:1px solid #34415a;border-radius:8px;padding:10px;font-size:11px;font-family:Arial}
+.submit-task{width:100%;background:linear-gradient(135deg,#ffe5a0,#d9a83e);color:#171717;border:0;border-radius:8px;padding:12px;font-size:12px;font-weight:bold;margin-top:12px;cursor:pointer}
+.submit-task:disabled{opacity:.5}
+.empty{background:#171f33;border:1px dashed #46516a;border-radius:11px;padding:30px 15px;text-align:center;margin-top:12px}
+.empty-icon{font-size:30px;margin-bottom:10px}
+.empty h3{font-size:14px;margin-bottom:6px}
+.empty p{font-size:11px;line-height:1.6;color:#9ca6bd}
+.notice{background:#202c40;border:1px solid #34445d;border-radius:8px;padding:10px;font-size:10px;color:#c4ccda;line-height:1.5;margin-bottom:12px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#11182a;border-top:1px solid #29334b;display:flex;justify-content:space-around;padding:9px 3px;z-index:10}
+.bottom-nav a{text-decoration:none;color:#9ca6bd;font-size:9px;text-align:center;flex:1}
+.bottom-nav a span{display:block;font-size:17px;margin-bottom:3px}
+.bottom-nav a.active{color:#f3cf69}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+<div class="logo">ALIBABA</div>
+<a href="dashboard.html" class="back">← Dashboard</a>
+</div>
+
+<div class="heading">
+<h2>My Tasks</h2>
+<p>Complete your tasks and grow your VIP level</p>
+</div>
+
+<div class="summary">
+<div class="summary-title">TASK COMPLETION</div>
+<div class="summary-count" id="summaryCount">0 / 0</div>
+<div class="summary-note" id="summaryNote">0 completed · 0 remaining</div>
+<div class="progress">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+</div>
+
+<div class="notice" id="notice">
+Tasks published by the administrator will appear here.
+</div>
+
+<div class="filters">
+<button class="filter active" data-filter="all">All Tasks</button>
+<button class="filter" data-filter="available">Available</button>
+<button class="filter" data-filter="completed">Completed</button>
+</div>
+
+<div id="tasksContainer">
+<div class="empty">
+<div class="empty-icon">📋</div>
+<h3>Loading Tasks...</h3>
+<p>Please wait while we load the administrator's tasks.</p>
+</div>
+</div>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html"><span>⌂</span>Home</a>
+<a href="recharge.html"><span>＋</span>Recharge</a>
+<a href="orders.html"><span>▤</span>Orders</a>
+<a href="withdraw.html"><span>↗</span>Withdraw</a>
+<a href="profile.html"><span>♙</span>Profile</a>
+</div>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+
+import {
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ collection,query,where,onSnapshot,addDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+
+let currentUser=null;
+let globalTasks=[];
+let userOrders=[];
+let selectedRating=0;
+let currentFilter="all";
+let submitting=false;
+let locallySubmitted=new Set();
+let stopTasks=null;
+let stopOrders=null;
+let stopAuth=null;
+
+const money=value=>{
+ const n=Number(value);
+ return "$"+(Number.isFinite(n)?n:0).toFixed(2);
+};
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function imageURL(value){
+ try{
+  const url=new URL(value);
+  return ["https:","http:"].includes(url.protocol)?url.href:"";
+ }catch{return "";}
+}
+
+function orderForTask(taskId){
+ return userOrders.find(o=>o.taskId===taskId);
+}
+
+function isCompleted(taskId){
+ return userOrders.some(o=>o.taskId===taskId&&o.status==="completed");
+}
+
+function isSubmitted(taskId){
+ return locallySubmitted.has(taskId)||Boolean(orderForTask(taskId));
+}
+
+function availableTasks(){
+ return globalTasks.filter(t=>!isSubmitted(t.id));
+}
+
+function completedTasks(){
+ return globalTasks.filter(t=>isCompleted(t.id));
+}
+
+function updateSummary(){
+ const total=globalTasks.length;
+ const completed=completedTasks().length;
+ const remaining=availableTasks().length;
+ const percent=total?Math.min(100,(completed/total)*100):0;
+
+ $("summaryCount").textContent=completed+" / "+total;
+ $("summaryNote").textContent=completed+" completed · "+remaining+" remaining";
+ $("progressFill").style.width=percent+"%";
+}
+
+function emptyMessage(title,message){
+ const box=document.createElement("div");
+ box.className="empty";
+
+ const icon=document.createElement("div");
+ icon.className="empty-icon";
+ icon.textContent="📋";
+
+ const h=document.createElement("h3");
+ h.textContent=title;
+
+ const p=document.createElement("p");
+ p.textContent=message;
+
+ box.append(icon,h,p);
+ return box;
+}
+
+function renderTaskCard(task,index,completed=false){
+ const card=document.createElement("div");
+ card.className="task-card";
+
+ const top=document.createElement("div");
+ top.className="task-top";
+
+ const icon=document.createElement("div");
+ icon.className="task-icon";
+ icon.textContent="📦";
+
+ const imgURL=imageURL(task.imageUrl);
+ if(imgURL){
+  const img=document.createElement("img");
+  img.src=imgURL;
+  img.alt=task.name||"Task image";
+  img.onerror=()=>{img.remove();icon.textContent="📦";};
+  icon.textContent="";
+  icon.appendChild(img);
+ }
+
+ const name=document.createElement("div");
+ name.className="task-name";
+
+ const h3=document.createElement("h3");
+ h3.textContent=task.name||"Global Task";
+
+ const desc=document.createElement("p");
+ desc.textContent="Admin published task";
+
+ name.append(h3,desc);
+
+ const badge=document.createElement("span");
+ badge.className="status";
+ badge.textContent=completed?"COMPLETED":"AVAILABLE";
+
+ top.append(icon,name,badge);
+ card.append(top);
+
+ if(imgURL){
+  const large=document.createElement("img");
+  large.className="task-image-large";
+  large.src=imgURL;
+  large.alt=task.name||"Task image";
+  large.onerror=()=>large.remove();
+  card.append(large);
+ }
+
+ const details=document.createElement("div");
+ details.className="task-details";
+
+ const priceBox=document.createElement("div");
+ priceBox.className="detail";
+ priceBox.innerHTML="<p>Task Price</p><h4>"+money(task.price)+"</h4>";
+
+ const profitBox=document.createElement("div");
+ profitBox.className="detail";
+ profitBox.innerHTML="<p>Task Profit</p><h4>"+money(task.profit)+"</h4>";
+
+ details.append(priceBox,profitBox);
+ card.append(details);
+
+ if(completed){
+  const order=orderForTask(task.id);
+  const footer=document.createElement("div");
+  footer.className="task-footer";
+
+  const text=document.createElement("span");
+  text.className="task-number";
+  text.textContent="Submitted · "+(order?.rating||0)+"/5 stars";
+
+  footer.append(text);
+  card.append(footer);
+  return card;
+ }
+
+ if(index!==0){
+  const footer=document.createElement("div");
+  footer.className="task-footer";
+  const text=document.createElement("span");
+  text.className="task-number";
+  text.textContent="Complete the previous task first";
+  footer.append(text);
+  card.append(footer);
+  return card;
+ }
+
+ const ratingTitle=document.createElement("div");
+ ratingTitle.className="rating-title";
+ ratingTitle.textContent="Rate this task (1 to 5 stars)";
+ card.append(ratingTitle);
+
+ const stars=document.createElement("div");
+ stars.className="stars";
+ stars.dataset.taskId=task.id;
+
+ for(let i=1;i<=5;i++){
+  const star=document.createElement("button");
+  star.type="button";
+  star.className="star"+(i<=selectedRating?" selected":"");
+  star.textContent="★";
+  star.dataset.star=String(i);
+  star.setAttribute("aria-label",i+" stars");
+  stars.append(star);
+ }
+ card.append(stars);
+
+ const commentTitle=document.createElement("div");
+ commentTitle.className="comment-title";
+ commentTitle.textContent="Your Comment";
+ card.append(commentTitle);
+
+ const comment=document.createElement("textarea");
+ comment.className="comment-box";
+ comment.id="taskComment";
+ comment.maxLength=1000;
+ comment.placeholder="Write your task feedback...";
+ card.append(comment);
+
+ const submit=document.createElement("button");
+ submit.className="submit-task";
+ submit.type="button";
+ submit.textContent="SUBMIT TASK";
+ submit.dataset.submitTask=task.id;
+ card.append(submit);
+
+ return card;
+}
+
+function renderTasks(){
+ updateSummary();
+
+ const container=$("tasksContainer");
+ container.replaceChildren();
+
+ const available=availableTasks();
+ const completed=completedTasks();
+
+ if(currentFilter==="completed"){
+  if(!completed.length){
+   container.append(emptyMessage("No Completed Tasks","Your completed tasks will appear here."));
+   return;
+  }
+  completed.forEach((task,i)=>container.append(renderTaskCard(task,i,true)));
+  return;
+ }
+
+ if(currentFilter==="available"){
+  if(!available.length){
+   container.append(emptyMessage("All Tasks Submitted","There are no more available tasks right now."));
+   return;
+  }
+  container.append(renderTaskCard(available[0],0,false));
+  return;
+ }
+
+ if(available.length){
+  container.append(renderTaskCard(available[0],0,false));
+ }else{
+  container.append(emptyMessage("All Tasks Submitted","You have submitted all currently published tasks."));
+ }
+
+ if(completed.length){
+  const heading=document.createElement("h3");
+  heading.style.cssText="font-size:13px;margin:18px 0 10px;color:#f3cf69";
+  heading.textContent="Completed Tasks";
+  container.append(heading);
+  completed.forEach((task,i)=>container.append(renderTaskCard(task,i,true)));
+ }
+}
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentFilter=button.dataset.filter;
+  selectedRating=0;
+
+  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+
+  renderTasks();
+ });
+});
+
+$("tasksContainer").addEventListener("click",async event=>{
+ const star=event.target.closest("[data-star]");
+ if(star){
+  selectedRating=Number(star.dataset.star);
+  renderTasks();
+  return;
+ }
+
+ const submit=event.target.closest("[data-submit-task]");
+ if(!submit)return;
+
+ const taskId=submit.dataset.submitTask;
+ const task=globalTasks.find(t=>t.id===taskId);
+
+ if(!task||submitting)return;
+
+ if(availableTasks()[0]?.id!==taskId){
+  alert("Please complete tasks one by one.");
+  return;
+ }
+
+ if(selectedRating<1||selectedRating>5){
+  alert("Please select a star rating first.");
+  return;
+ }
+
+ const comment=$("taskComment")?.value.trim()||"";
+
+ if(comment.length>1000){
+  alert("Comment is too long.");
+  return;
+ }
+
+ if(isSubmitted(taskId)){
+  alert("This task has already been submitted.");
+  return;
+ }
+
+ try{
+  submitting=true;
+  submit.disabled=true;
+  submit.textContent="SUBMITTING...";
+
+  await addDoc(collection(db,"orders"),{
+   userId:currentUser.uid,
+   userEmail:currentUser.email||"",
+   taskId:task.id,
+   taskName:task.name||"Global Task",
+   price:Number(task.price)||0,
+   profit:Number(task.profit)||0,
+   imageUrl:task.imageUrl||"",
+   rating:selectedRating,
+   comment,
+   status:"pending",
+   createdAt:serverTimestamp()
+  });
+
+  locallySubmitted.add(taskId);
+  selectedRating=0;
+
+  $("notice").textContent="Your task submission has been sent for review. The next task will appear when your submission is recorded.";
+  $("notice").style.borderColor="#b88a28";
+
+  renderTasks();
+
+ }catch(error){
+  console.error(error);
+  alert("Task submit nahi hua. Firebase permissions check karein.");
+  submit.disabled=false;
+  submit.textContent="SUBMIT TASK";
+ }finally{
+  submitting=false;
+ }
+});
+
+function startDataListeners(user){
+ if(stopTasks){stopTasks();stopTasks=null;}
+ if(stopOrders){stopOrders();stopOrders=null;}
+
+ const tasksQuery=query(
+  collection(db,"globalTasks"),
+  where("active","==",true)
+ );
+
+ stopTasks=onSnapshot(tasksQuery,snapshot=>{
+  globalTasks=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  globalTasks.sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+  renderTasks();
+ },error=>{
+  console.error("Tasks error:",error);
+  $("tasksContainer").replaceChildren(
+   emptyMessage("Tasks Could Not Load","Please check Firebase permissions and try again.")
+  );
+ });
+
+ const ordersQuery=query(
+  collection(db,"orders"),
+  where("userId","==",user.uid)
+ );
+
+ stopOrders=onSnapshot(ordersQuery,snapshot=>{
+  userOrders=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  renderTasks();
+ },error=>{
+  console.error("Orders error:",error);
+  $("notice").textContent="Your task history could not load. Please check Firebase permissions.";
+ });
+}
+
+stopAuth=onAuthStateChanged(auth,user=>{
+ if(!user){
+  window.location.replace("login.html");
+  return;
+ }
+
+ currentUser=user;
+ startDataListeners(user);
+});
+
+window.addEventListener("pagehide",()=>{
+ if(stopTasks)stopTasks();
+ if(stopOrders)stopOrders();
+ if(stopAuth)stopAuth();
+});
+</script>
+</body>
+</html>

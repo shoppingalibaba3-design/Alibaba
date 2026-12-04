@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome - Alibaba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+background:radial-gradient(circle at center,#23385e 0%,#111c35 42%,#070c19 100%);
+color:#fff;
+overflow:hidden;
+}
+.container{width:100%;max-width:420px;padding:25px}
+.glow{
+position:absolute;width:240px;height:240px;
+border-radius:50%;background:#e5b94b;
+filter:blur(110px);opacity:.16;
+}
+.content{position:relative;z-index:1}
+.crown{
+font-size:75px;
+display:block;
+animation:float 2s ease-in-out infinite;
+filter:drop-shadow(0 0 16px #e9c66c);
+}
+.logo{
+font-size:34px;
+font-weight:900;
+letter-spacing:7px;
+margin-top:15px;
+background:linear-gradient(90deg,#fff0ae,#d5a83f,#fff2bd);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+.line{
+width:65px;height:2px;background:#d9b75d;
+margin:17px auto;
+}
+.subtitle{font-size:12px;color:#c1cde0;letter-spacing:2px}
+.loading-text{font-size:11px;color:#e8ca7c;margin-top:40px}
+.bar{
+width:190px;height:5px;
+background:#35435d;
+border-radius:20px;
+margin:13px auto;
+overflow:hidden;
+}
+.fill{
+height:100%;width:0%;
+background:linear-gradient(90deg,#bd9034,#ffe69a);
+border-radius:20px;
+animation:load 3s ease forwards;
+}
+.footer{font-size:10px;color:#8593a9;margin-top:50px}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+@keyframes load{
+0%{width:0}
+100%{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="container">
+<div class="content">
+<span class="crown">👑</span>
+<div class="logo">ALIBABA</div>
+<div class="line"></div>
+<p class="subtitle">YOUR DIGITAL TASK PLATFORM</p>
+
+<div class="loading-text">Welcome to Alibaba...</div>
+<div class="bar"><div class="fill"></div></div>
+
+<div class="footer">© 2026 Alibaba. All rights reserved.</div>
+</div>
+</div>
+
+<script>
+setTimeout(()=>{
+window.location.href="index.html";
+},3200);
+</script>
+</body>
+</html>

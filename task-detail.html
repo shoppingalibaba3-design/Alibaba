@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Task Details</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#071326;color:#fff;padding:16px;padding-bottom:35px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-size:22px;font-weight:900;color:#f5cc63}
+.tag{font-size:11px;color:#f5cc63;border:1px solid #b88b2e;padding:6px 10px;border-radius:20px}
+.card{background:#10213b;border:1px solid #344663;border-radius:17px;padding:16px;margin-bottom:16px}
+.profit-card{background:linear-gradient(120deg,#154d43,#10213b);border:1px solid #31c99b}
+.small{font-size:12px;color:#aebbd0}
+.profit{font-size:30px;color:#55e6b2;font-weight:900;margin-top:7px}
+.progress-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
+.progress{height:9px;background:#263852;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#d9a936,#ffe69a)}
+.task-image{width:100%;height:220px;object-fit:cover;border-radius:12px;background:#263852}
+.task-name{font-size:21px;font-weight:800;margin:15px 0}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.detail{background:#172d4a;padding:13px;border-radius:12px}
+.detail b{display:block;font-size:20px;color:#f5cc63;margin-top:6px}
+.stars{display:flex;gap:9px;margin:12px 0}
+.star{font-size:32px;color:#53647d;cursor:pointer}
+.star.active{color:#ffc83d}
+textarea{width:100%;height:95px;background:#09172b;border:1px solid #435573;border-radius:10px;padding:12px;color:white;resize:vertical;font-size:14px}
+.btn{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#c28b20,#ffe18a);color:#172033;font-size:16px;font-weight:900;margin-top:15px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.note{text-align:center;color:#9caec5;font-size:12px;line-height:1.6;margin-top:12px}
+.empty{text-align:center;padding:35px 15px}
+.empty .symbol{font-size:45px;margin-bottom:12px}
+.empty h2{color:#f5cc63;margin-bottom:10px}
+.popup-bg{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px;z-index:10}
+.popup{width:100%;max-width:350px;background:#10213b;border:1px solid #e8c45d;border-radius:20px;padding:25px;text-align:center}
+.popup h2{font-size:27px;color:#ffe18a;margin:12px 0}
+.fire{font-size:38px}
+.popup .btn{margin-top:20px}
+</style>
+</head>
+<body>
+
+<div class="header">
+ <div class="logo">👑 ALIBABA</div>
+ <div class="tag">GLOBAL TASK</div>
+</div>
+
+<div class="card profit-card">
+ <div class="small">Today's Profit</div>
+ <div class="profit" id="dailyProfit">$0.00</div>
+</div>
+
+<div class="card">
+ <div class="progress-row">
+  <b>Task Progress</b>
+  <span id="progressText">0 / 0</span>
+ </div>
+ <div class="progress"><div class="bar" id="progressBar"></div></div>
+</div>
+
+<div id="taskArea"></div>
+
+<div class="popup-bg" id="popup">
+ <div class="popup">
+  <div class="fire">🎉🎆✨</div>
+  <h2>CONGRATULATIONS!</h2>
+  <p>Your task has been submitted successfully.</p>
+  <h2 id="earnedText">$0.00</h2>
+  <p class="small">Profit added to today's total.</p>
+  <button class="btn" onclick="nextTask()">NEXT TASK ➜</button>
+ </div>
+</div>
+
+<script>
+const GLOBAL_TASKS_KEY = "alibabaGlobalTasks";
+const COMPLETED_KEY = "alibabaCompletedGlobalTasks";
+const PROFIT_KEY = "alibabaDailyProfit";
+
+let tasks = [];
+let completed = [];
+let currentTask = null;
+let selectedRating = 0;
+
+function readTasks(){
+ try{
+  const data = JSON.parse(localStorage.getItem(GLOBAL_TASKS_KEY) || "[]");
+  return Array.isArray(data) ? data : [];
+ }catch(e){return []}
+}
+
+function getTaskId(task,index){
+ return String(task.id ?? task.taskId ?? task.number ?? index);
+}
+function getTaskName(task){
+ return task.name || task.title || task.taskName || "Untitled Task";
+}
+function getTaskImage(task){
+ return task.imageUrl || task.image || task.img || "";
+}
+function getTaskPrice(task){
+ return Number(task.price ?? task.taskPrice ?? 0);
+}
+function getTaskProfit(task){
+ return Number(task.profit ?? task.commission ?? task.taskProfit ?? 0);
+}
+function money(value){
+ return "$" + Number(value || 0).toFixed(2);
+}
+function loadSavedData(){
+ try{
+  completed = JSON.parse(localStorage.getItem(COMPLETED_KEY) || "[]");
+  if(!Array.isArray(completed)) completed = [];
+ }catch(e){completed=[]}
+}
+function saveCompleted(){
+ localStorage.setItem(COMPLETED_KEY,JSON.stringify(completed));
+}
+function getDailyProfit(){
+ return Number(localStorage.getItem(PROFIT_KEY) || 0);
+}
+function updateProfit(){
+ document.getElementById("dailyProfit").textContent = money(getDailyProfit());
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
+}
+
+function render(){
+ tasks = readTasks();
+ loadSavedData();
+ updateProfit();
+
+ const available = tasks.filter((task,index)=>
+  !completed.includes(getTaskId(task,index))
+ );
+
+ document.getElementById("progressText").textContent =
+  completed.length + " / " + tasks.length;
+
+ const percent = tasks.length ? Math.min(100,completed.length/tasks.length*100) : 0;
+ document.getElementById("progressBar").style.width = percent + "%";
+
+ if(!tasks.length){
+  document.getElementById("taskArea").innerHTML = `
+   <div class="card empty">
+    <div class="symbol">📋</div>
+    <h2>No Tasks Available</h2>
+    <p class="small">Please check back later for new tasks.</p>
+   </div>`;
+  return;
+ }
+
+ if(!available.length){
+  document.getElementById("taskArea").innerHTML = `
+   <div class="card empty">
+    <div class="symbol">🏆</div>
+    <h2>All Tasks Completed!</h2>
+    <p class="small">You have completed all available tasks.</p>
+   </div>`;
+  return;
+ }
+
+ const item = available[0];
+ const index = tasks.indexOf(item);
+ currentTask = item;
+ selectedRating = 0;
+
+ const image = getTaskImage(item);
+ const safeImage = image ? escapeHTML(image) : "";
+
+ document.getElementById("taskArea").innerHTML = `
+  <div class="card">
+   ${safeImage ?
+    `<img class="task-image" src="${safeImage}" alt="Task image" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+     <div style="display:none;text-align:center;padding:35px;background:#263852;border-radius:12px">🖼️ Image unavailable</div>`
+    : `<div class="task-image" style="display:grid;place-items:center;font-size:45px">🖼️</div>`}
+   <div class="task-name">${escapeHTML(getTaskName(item))}</div>
+   <div class="details">
+    <div class="detail">
+     <span class="small">Task Price</span>
+     <b>${money(getTaskPrice(item))}</b>
+    </div>
+    <div class="detail">
+     <span class="small">Task Profit</span>
+     <b>${money(getTaskProfit(item))}</b>
+    </div>
+   </div>
+  </div>
+
+  <div class="card">
+   <b>⭐ Give Your Rating</b>
+   <div class="stars">
+    ${[1,2,3,4,5].map(n=>`<span class="star" data-rating="${n}">★</span>`).join("")}
+   </div>
+   <b>💬 Your Comment</b>
+   <textarea id="comment" placeholder="Write your feedback..."></textarea>
+   <button class="btn" id="submitBtn" disabled onclick="submitTask()">SUBMIT TASK ✓</button>
+  </div>
+ `;
+
+ document.querySelectorAll(".star").forEach(star=>{
+  star.addEventListener("click",()=>{
+   selectedRating = Number(star.dataset.rating);
+   document.querySelectorAll(".star").forEach(s=>{
+    s.classList.toggle("active",Number(s.dataset.rating)<=selectedRating);
+   });
+   validateForm();
+  });
+ });
+ document.getElementById("comment").addEventListener("input",validateForm);
+}
+
+function validateForm(){
+ const comment = document.getElementById("comment").value.trim();
+ document.getElementById("submitBtn").disabled =
+  !(selectedRating>0 && comment.length>=3);
+}
+
+function submitTask(){
+ if(!currentTask || !selectedRating) return;
+
+ const latestTasks = readTasks();
+ const currentId = String(currentTask.id ?? currentTask.taskId ?? currentTask.number ?? "");
+ const latestIndex = latestTasks.findIndex(t=>
+  String(t.id ?? t.taskId ?? t.number ?? "") === currentId
+ );
+
+ if(latestIndex < 0){
+  alert("This task is no longer available.");
+  render();
+  return;
+ }
+
+ const comment = document.getElementById("comment").value.trim();
+ if(comment.length<3) return;
+
+ const profit = getTaskProfit(currentTask);
+ const taskId = getTaskId(currentTask,latestIndex);
+ if(completed.includes(taskId)) return;
+
+ completed.push(taskId);
+ saveCompleted();
+
+ const newProfit = getDailyProfit() + profit;
+ localStorage.setItem(PROFIT_KEY,String(newProfit));
+ updateProfit();
+
+ document.getElementById("earnedText").textContent = "+" + money(profit);
+ document.getElementById("popup").style.display = "flex";
+}
+
+function nextTask(){
+ document.getElementById("popup").style.display = "none";
+ render();
+}
+
+window.addEventListener("storage",function(event){
+ if(event.key===GLOBAL_TASKS_KEY) render();
+});
+
+render();
+</script>
+</body>
+</html>

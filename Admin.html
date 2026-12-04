@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba Admin Panel</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
+header{background:#0d2038;padding:18px;border-bottom:2px solid #d6ad45;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;color:#eac65e;font-size:21px}
+button{border:0;border-radius:7px;padding:10px 14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.gold{background:linear-gradient(135deg,#f9df83,#c39227);color:#101827}
+.red{background:#b83232;color:white}
+.blue{background:#173c61;color:white}
+nav{display:flex;gap:7px;padding:12px;overflow-x:auto;background:#0b1b30}
+nav button{white-space:nowrap;background:#193452;color:#fff}
+nav button.active{background:#d5ad4c;color:#101827}
+main{padding:14px;max-width:1100px;margin:auto}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:#10243c;border:1px solid #34445a;border-radius:12px;padding:15px;margin-bottom:13px}
+h3{color:#f1ce70;margin-top:0}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;background:#07182b;border:1px solid #52647b;border-radius:7px;color:white}
+textarea{min-height:75px}
+label{color:#e6c66f;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{margin:3px 0}
+.small{font-size:12px;color:#bdc9d8}
+.item{border-bottom:1px solid #34445a;padding:12px 0}
+.item:last-child{border:0}
+.tag{display:inline-block;background:#263d56;padding:5px 8px;border-radius:5px;font-size:12px;margin:3px}
+#status{padding:12px;color:#f2ce71;text-align:center}
+#chatMessages{height:310px;overflow:auto;background:#07182b;border-radius:8px;padding:10px;margin-bottom:10px}
+.msg{padding:9px 12px;border-radius:10px;margin:7px 0;max-width:85%;overflow-wrap:anywhere}
+.msg.user{background:#25496c;margin-right:auto}
+.msg.admin{background:#8b6824;color:white;margin-left:auto}
+.msgImage{display:block;width:100%;max-width:230px;max-height:230px;object-fit:contain;border-radius:8px;margin-top:8px;background:#071426}
+.empty{text-align:center;color:#9eafc2;padding:25px}
+.userName{color:#f5d77e;font-weight:bold}
+@media(min-width:700px){main{padding:22px}.card{padding:19px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>👑 ALIBABA ADMIN</h2>
+<button class="red" id="logoutBtn">Logout</button>
+</header>
+
+<div id="status">Checking Admin Access...</div>
+
+<div id="adminArea" style="display:none">
+
+<nav>
+<button class="active" data-tab="users">Users</button>
+<button data-tab="tasks">Global Tasks</button>
+<button data-tab="withdraws">Withdrawals</button>
+<button data-tab="chat">Live Chat</button>
+</nav>
+
+<main>
+
+<section class="panel active" id="users">
+<div class="card">
+<h3>👥 Registered Users</h3>
+<input id="userSearch" placeholder="Search name or email">
+<div id="usersList">Loading users...</div>
+</div>
+
+<div class="card" id="editUserCard" style="display:none">
+<h3>✏️ Edit User</h3>
+<div id="editUserName"></div>
+<label>Available Balance ($)</label>
+<input id="editBalance" type="number" step="0.01">
+<label>Total Profit ($)</label>
+<input id="editProfit" type="number" step="0.01">
+<label>Completed Tasks</label>
+<input id="editCompleted" type="number" step="1">
+<button class="gold" id="saveUserBtn">Save User</button>
+<button class="blue" id="cancelEditBtn">Cancel</button>
+</div>
+</section>
+
+<section class="panel" id="tasks">
+<div class="card">
+<h3>➕ Add / Edit Global Task</h3>
+<input id="taskId" type="hidden">
+<label>Task Name</label>
+<input id="taskName" placeholder="Task name">
+<label>Task Price ($)</label>
+<input id="taskPrice" type="number" step="0.01" placeholder="Price">
+<label>Profit ($)</label>
+<input id="taskProfit" type="number" step="0.01" placeholder="Profit">
+<label>Image URL</label>
+<input id="taskImage" placeholder="https://...">
+<label>Task Order Number</label>
+<input id="taskOrder" type="number" placeholder="1">
+<label>Task Status</label>
+<select id="taskActive">
+<option value="true">Active</option>
+<option value="false">Inactive</option>
+</select>
+<button class="gold" id="saveTaskBtn">Save Task</button>
+<button class="blue" id="clearTaskBtn">Clear Form</button>
+</div>
+
+<div class="card">
+<h3>📋 All Global Tasks</h3>
+<div id="tasksList">Loading tasks...</div>
+</div>
+</section>
+
+<section class="panel" id="withdraws">
+<div class="card">
+<h3>💳 Withdrawal Requests</h3>
+<div id="withdrawList">Loading withdrawals...</div>
+</div>
+</section>
+
+<section class="panel" id="chat">
+<div class="card">
+<h3>💬 Customer Live Chat</h3>
+<p class="small">Customer select karein. Har customer ki chat alag nazar aayegi.</p>
+<div id="chatUsers">Loading customers...</div>
+</div>
+
+<div class="card" id="chatBox" style="display:none">
+<h3 id="chatTitle">Customer Chat</h3>
+<div id="chatMessages"></div>
+
+<textarea id="adminMessage" placeholder="Write your reply..."></textarea>
+
+<label>Select Image</label>
+<input type="file" id="adminImage" accept="image/jpeg,image/png,image/webp,image/gif">
+
+<div id="imageStatus" class="small"></div>
+
+<button class="gold" id="sendReplyBtn">Send Reply</button>
+</div>
+</section>
+
+</main>
+</div>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+
+import {
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+collection,doc,getDoc,onSnapshot,addDoc,
+updateDoc,deleteDoc,query,where,orderBy,
+serverTimestamp,runTransaction
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const statusBox=document.getElementById("status");
+const adminArea=document.getElementById("adminArea");
+
+let currentAdmin=null;
+let allUsers=[];
+let allTasks=[];
+let allWithdraws=[];
+let selectedUser=null;
+let chatUnsubscribe=null;
+
+function showStatus(message){
+ statusBox.textContent=message;
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
+
+function money(value){
+ return "$"+(Number(value)||0).toFixed(2);
+}
+
+/* ADMIN SECURITY CHECK */
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("admin-login.html");
+  return;
+ }
+
+ try{
+  const adminRef=doc(db,"admins",user.uid);
+  const adminSnap=await getDoc(adminRef);
+
+  if(!adminSnap.exists()){
+   showStatus("Access Denied: Admin account not found.");
+   await signOut(auth);
+   location.replace("admin-login.html");
+   return;
+  }
+
+  const adminData=adminSnap.data();
+
+  if(adminData.uid!==user.uid || adminData.role!=="admin"){
+   showStatus("Access Denied.");
+   await signOut(auth);
+   location.replace("admin-login.html");
+   return;
+  }
+
+  currentAdmin=user;
+  adminArea.style.display="block";
+  showStatus("Admin Panel Connected ✓");
+
+  loadUsers();
+  loadTasks();
+  loadWithdraws();
+  loadChatUsers();
+
+ }catch(error){
+  console.error(error);
+  showStatus("Firebase Error: "+error.message);
+ }
+});
+
+/* LOGOUT */
+document.getElementById("logoutBtn").onclick=async()=>{
+ try{
+  await signOut(auth);
+  location.replace("admin-login.html");
+ }catch(error){
+  alert(error.message);
+ }
+};
+
+/* NAVIGATION */
+document.querySelectorAll("nav button").forEach(button=>{
+ button.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+
+  button.classList.add("active");
+  document.getElementById(button.dataset.tab).classList.add("active");
+ };
+});
+
+/* USERS */
+function loadUsers(){
+ onSnapshot(collection(db,"users"),snapshot=>{
+  allUsers=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  renderUsers();
+ },error=>{
+  document.getElementById("usersList").textContent=error.message;
+ });
+}
+
+function renderUsers(){
+ const search=document.getElementById("userSearch").value.toLowerCase();
+ const list=document.getElementById("usersList");
+
+ const filtered=allUsers.filter(u=>
+  String(u.name||"").toLowerCase().includes(search)||
+  String(u.email||"").toLowerCase().includes(search)
+ );
+
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">No users found.</div>';
+  return;
+ }
+
+ list.innerHTML=filtered.map(u=>`
+  <div class="item">
+   <div class="userName">${safe(u.name||"User")}</div>
+   <div class="small">${safe(u.email||"")}</div>
+   <div class="row">
+    <span class="tag">Balance: ${money(u.balance)}</span>
+    <span class="tag">Profit: ${money(u.profit)}</span>
+    <span class="tag">Tasks: ${Number(u.completedTasks)||0}</span>
+   </div>
+   <div class="row">
+    <button class="gold" data-edit="${safe(u.id)}">Edit Balance</button>
+    <button class="blue" data-chat="${safe(u.id)}">Open Chat</button>
+   </div>
+  </div>
+ `).join("");
+
+ list.querySelectorAll("[data-edit]").forEach(btn=>{
+  btn.onclick=()=>editUser(btn.dataset.edit);
+ });
+
+ list.querySelectorAll("[data-chat]").forEach(btn=>{
+  btn.onclick=()=>openChatForUser(btn.dataset.chat);
+ });
+}
+
+document.getElementById("userSearch").addEventListener("input",renderUsers);
+
+function editUser(id){
+ const u=allUsers.find(x=>x.id===id);
+ if(!u)return;
+
+ document.getElementById("editUserCard").style.display="block";
+ document.getElementById("editUserName").textContent=(u.name||"User")+" — "+(u.email||"");
+ document.getElementById("editBalance").value=Number(u.balance)||0;
+ document.getElementById("editProfit").value=Number(u.profit)||0;
+ document.getElementById("editCompleted").value=Number(u.completedTasks)||0;
+
+ document.getElementById("saveUserBtn").dataset.id=id;
+}
+
+document.getElementById("cancelEditBtn").onclick=()=>{
+ document.getElementById("editUserCard").style.display="none";
+};
+
+document.getElementById("saveUserBtn").onclick=async()=>{
+ const id=document.getElementById("saveUserBtn").dataset.id;
+ if(!id)return;
+
+ const balance=Number(document.getElementById("editBalance").value);
+ const profit=Number(document.getElementById("editProfit").value);
+ const completedTasks=Number(document.getElementById("editCompleted").value);
+
+ if(!Number.isFinite(balance)||!Number.isFinite(profit)||!Number.isInteger(completedTasks)||balance<0||profit<0||completedTasks<0){
+  alert("Please enter valid values.");
+  return;
+ }
+
+ try{
+  await updateDoc(doc(db,"users",id),{
+   balance,profit,completedTasks
+  });
+
+  alert("User updated successfully.");
+  document.getElementById("editUserCard").style.display="none";
+ }catch(error){
+  alert("Save failed: "+error.message);
+ }
+};
+
+/* GLOBAL TASKS */
+function loadTasks(){
+ onSnapshot(collection(db,"globalTasks"),snapshot=>{
+  allTasks=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  allTasks.sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+  renderTasks();
+ },error=>{
+  document.getElementById("tasksList").textContent=error.message;
+ });
+}
+
+function renderTasks(){
+ const list=document.getElementById("tasksList");
+
+ if(!allTasks.length){
+  list.innerHTML='<div class="empty">No tasks added yet.</div>';
+  return;
+ }
+
+ list.innerHTML=allTasks.map(t=>`
+  <div class="item">
+   <b>${safe(t.name||"Task")}</b>
+   <div class="small">Order: ${Number(t.order)||0}</div>
+   <div class="row">
+    <span class="tag">Price: ${money(t.price)}</span>
+    <span class="tag">Profit: ${money(t.profit)}</span>
+    <span class="tag">${t.active===true?"Active":"Inactive"}</span>
+   </div>
+   <div class="row">
+    <button class="gold" data-task-edit="${safe(t.id)}">Edit</button>
+    <button class="blue" data-task-toggle="${safe(t.id)}">${t.active===true?"Deactivate":"Activate"}</button>
+    <button class="red" data-task-delete="${safe(t.id)}">Delete</button>
+   </div>
+  </div>
+ `).join("");
+
+ list.querySelectorAll("[data-task-edit]").forEach(btn=>{
+  btn.onclick=()=>editTask(btn.dataset.taskEdit);
+ });
+
+ list.querySelectorAll("[data-task-toggle]").forEach(btn=>{
+  btn.onclick=()=>toggleTask(btn.dataset.taskToggle);
+ });
+
+ list.querySelectorAll("[data-task-delete]").forEach(btn=>{
+  btn.onclick=()=>removeTask(btn.dataset.taskDelete);
+ });
+}
+
+function clearTaskForm(){
+ ["taskId","taskName","taskPrice","taskProfit","taskImage","taskOrder"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ document.getElementById("taskActive").value="true";
+}
+
+document.getElementById("clearTaskBtn").onclick=clearTaskForm;
+
+function editTask(id){
+ const t=allTasks.find(x=>x.id===id);
+ if(!t)return;
+
+ document.getElementById("taskId").value=t.id;
+ document.getElementById("taskName").value=t.name||"";
+ document.getElementById("taskPrice").value=t.price??"";
+ document.getElementById("taskProfit").value=t.profit??"";
+ document.getElementById("taskImage").value=t.imageUrl||"";
+ document.getElementById("taskOrder").value=t.order??"";
+ document.getElementById("taskActive").value=String(t.active===true);
+ document.getElementById("tasks").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("saveTaskBtn").onclick=async()=>{
+ const id=document.getElementById("taskId").value;
+ const name=document.getElementById("taskName").value.trim();
+ const price=Number(document.getElementById("taskPrice").value);
+ const profit=Number(document.getElementById("taskProfit").value);
+ const imageUrl=document.getElementById("taskImage").value.trim();
+ const order=Number(document.getElementById("taskOrder").value);
+ const active=document.getElementById("taskActive").value==="true";
+
+ if(!name||!Number.isFinite(price)||price<0||!Number.isFinite(profit)||profit<0||!Number.isFinite(order)){
+  alert("Please fill task name, price, profit and order correctly.");
+  return;
+ }
+
+ const data={name,price,profit,imageUrl,order,active};
+
+ try{
+  if(id){
+   await updateDoc(doc(db,"globalTasks",id),data);
+   alert("Task updated.");
+  }else{
+   await addDoc(collection(db,"globalTasks"),{
+    ...data,createdAt:serverTimestamp()
+   });
+   alert("Task added.");
+  }
+  clearTaskForm();
+ }catch(error){
+  alert("Task save failed: "+error.message);
+ }
+};
+
+async function toggleTask(id){
+ const t=allTasks.find(x=>x.id===id);
+ if(!t)return;
+
+ try{
+  await updateDoc(doc(db,"globalTasks",id),{active:t.active!==true});
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+async function removeTask(id){
+ if(!confirm("Delete this task?"))return;
+
+ try{
+  await deleteDoc(doc(db,"globalTasks",id));
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+/* WITHDRAWALS */
+function loadWithdraws(){
+ onSnapshot(collection(db,"withdraws"),snapshot=>{
+  allWithdraws=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  allWithdraws.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderWithdraws();
+ },error=>{
+  document.getElementById("withdrawList").textContent=error.message;
+ });
+}
+
+function renderWithdraws(){
+ const list=document.getElementById("withdrawList");
+
+ if(!allWithdraws.length){
+  list.innerHTML='<div class="empty">No withdrawal requests.</div>';
+  return;
+ }
+
+ list.innerHTML=allWithdraws.map(w=>`
+  <div class="item">
+   <b>${safe(w.userEmail||"Customer")}</b>
+   <div class="tag">Amount: ${money(w.amount)}</div>
+   <div class="tag">Status: ${safe(w.status||"unknown")}</div>
+   <div class="small">Method: ${safe(w.paymentMethod||"")}</div>
+   <div class="small">Details: ${safe(w.paymentDetails||"")}</div>
+   ${w.status==="pending"?`
+    <div class="row">
+     <button class="gold" data-approve="${safe(w.id)}">Approve</button>
+     <button class="red" data-reject="${safe(w.id)}">Reject</button>
+    </div>
+   `:""}
+  </div>
+ `).join("");
+
+ list.querySelectorAll("[data-approve]").forEach(btn=>{
+  btn.onclick=()=>processWithdrawal(btn.dataset.approve,"approved");
+ });
+
+ list.querySelectorAll("[data-reject]").forEach(btn=>{
+  btn.onclick=()=>processWithdrawal(btn.dataset.reject,"rejected");
+ });
+}
+
+async function processWithdrawal(id,newStatus){
+ const w=allWithdraws.find(x=>x.id===id);
+ if(!w||w.status!=="pending")return;
+
+ if(!confirm("Are you sure you want to "+newStatus+" this request?"))return;
+
+ try{
+  await runTransaction(db,async transaction=>{
+   const withdrawRef=doc(db,"withdraws",id);
+   const withdrawSnap=await transaction.get(withdrawRef);
+
+   if(!withdrawSnap.exists())throw new Error("Request not found.");
+
+   const fresh=withdrawSnap.data();
+
+   if(fresh.status!=="pending")throw new Error("This request was already processed.");
+
+   if(newStatus==="approved"){
+    const userRef=doc(db,"users",fresh.userId);
+    const userSnap=await transaction.get(userRef);
+
+    if(!userSnap.exists())throw new Error("Customer profile not found.");
+
+    const currentBalance=Number(userSnap.data().balance)||0;
+    const amount=Number(fresh.amount);
+
+    if(!Number.isFinite(amount)||amount<=0||currentBalance<amount){
+     throw new Error("Customer has insufficient balance.");
+    }
+
+    transaction.update(userRef,{
+     balance:currentBalance-amount
+    });
+   }
+
+   transaction.update(withdrawRef,{
+    status:newStatus,
+    processedAt:serverTimestamp(),
+    processedBy:currentAdmin.uid
+   });
+  });
+
+  alert("Withdrawal "+newStatus+".");
+ }catch(error){
+  alert("Error: "+error.message);
+ }
+}
+
+/* LIVE CHAT - CUSTOMER LIST */
+function loadChatUsers(){
+ onSnapshot(collection(db,"supportMessages"),snapshot=>{
+  const messages=snapshot.docs.map(d=>d.data());
+  const latestByUser={};
+
+  messages.forEach(m=>{
+   if(!m.userId)return;
+   const old=latestByUser[m.userId];
+   const time=m.createdAt?.seconds||0;
+
+   if(!old||(old.createdAt?.seconds||0)<=time){
+    latestByUser[m.userId]=m;
+   }
+  });
+
+  renderChatUsers(latestByUser);
+ },error=>{
+  document.getElementById("chatUsers").textContent=error.message;
+ });
+}
+
+function renderChatUsers(latestByUser){
+ const list=document.getElementById("chatUsers");
+ const entries=Object.entries(latestByUser);
+
+ if(!entries.length){
+  list.innerHTML='<div class="empty">No customer messages yet.</div>';
+  return;
+ }
+
+ list.innerHTML=entries.map(([uid,m])=>`
+  <div class="item">
+   <div class="userName">${safe(m.userEmail||"Customer")}</div>
+   <div class="small">${safe(m.message|| (m.imageUrl?"📷 Image":""))}</div>
+   <button class="gold" data-open-chat="${safe(uid)}">Open Conversation</button>
+  </div>
+ `).join("");
+
+ list.querySelectorAll("[data-open-chat]").forEach(btn=>{
+  btn.onclick=()=>openChatForUser(btn.dataset.openChat);
+ });
+}
+
+/* INDIVIDUAL CUSTOMER CHAT */
+function openChatForUser(uid){
+ const user=allUsers.find(u=>u.id===uid);
+
+ selectedUser={
+  uid,
+  email:user?.email||"Customer"
+ };
+
+ document.getElementById("chatBox").style.display="block";
+ document.getElementById("chatTitle").textContent="Chat: "+selectedUser.email;
+
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.querySelector('[data-tab="chat"]').classList.add("active");
+ document.getElementById("chat").classList.add("active");
+
+ if(chatUnsubscribe)chatUnsubscribe();
+
+ const q=query(
+  collection(db,"supportMessages"),
+  where("userId","==",uid)
+ );
+
+ chatUnsubscribe=onSnapshot(q,snapshot=>{
+  const messages=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  messages.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
+
+  const box=document.getElementById("chatMessages");
+
+  box.innerHTML=messages.map(m=>{
+   const imageIsValid=typeof m.imageUrl==="string" &&
+    m.imageUrl.startsWith("https://res.cloudinary.com/wqiplyqy/image/upload/");
+
+   return `
+    <div class="msg ${m.sender==="admin"?"admin":"user"}">
+     <b>${m.sender==="admin"?"Admin":"Customer"}</b><br>
+     ${safe(m.message||"")}
+     ${imageIsValid?`
+      <img class="msgImage"
+       src="${safe(m.imageUrl)}"
+       alt="Chat image"
+       loading="lazy">
+     `:""}
+    </div>
+   `;
+  }).join("")||'<div class="empty">No messages yet.</div>';
+
+  box.scrollTop=box.scrollHeight;
+ },error=>{
+  document.getElementById("chatMessages").textContent=error.message;
+ });
+}
+
+/* CLOUDINARY IMAGE UPLOAD */
+const CLOUD_NAME="wqiplyqy";
+const UPLOAD_PRESET="alibaba_free";
+const MAX_IMAGE_SIZE=5*1024*1024;
+
+async function uploadChatImage(file){
+ if(!file)return "";
+
+ const allowedTypes=["image/jpeg","image/png","image/webp","image/gif"];
+
+ if(!allowedTypes.includes(file.type)){
+  throw new Error("Only JPG, PNG, WEBP and GIF images are allowed.");
+ }
+
+ if(file.size>MAX_IMAGE_SIZE){
+  throw new Error("Image size must be 5 MB or less.");
+ }
+
+ const formData=new FormData();
+ formData.append("file",file);
+ formData.append("upload_preset",UPLOAD_PRESET);
+
+ const response=await fetch(
+  `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+  {
+   method:"POST",
+   body:formData
+  }
+ );
+
+ const result=await response.json();
+
+ if(!response.ok||!result.secure_url){
+  throw new Error(result.error?.message||"Image upload failed.");
+ }
+
+ return result.secure_url;
+}
+
+/* SEND ADMIN TEXT OR IMAGE REPLY */
+document.getElementById("sendReplyBtn").onclick=async()=>{
+ if(!selectedUser){
+  alert("Please select a customer first.");
+  return;
+ }
+
+ const input=document.getElementById("adminMessage");
+ const imageInput=document.getElementById("adminImage");
+ const imageStatus=document.getElementById("imageStatus");
+ const sendButton=document.getElementById("sendReplyBtn");
+
+ const message=input.value.trim();
+ const file=imageInput.files[0];
+
+ if(!message&&!file){
+  alert("Write a message or select an image.");
+  return;
+ }
+
+ try{
+  sendButton.disabled=true;
+  imageStatus.textContent="Sending...";
+
+  let imageUrl="";
+
+  if(file){
+   imageStatus.textContent="Uploading image...";
+   imageUrl=await uploadChatImage(file);
+  }
+
+  await addDoc(collection(db,"supportMessages"),{
+   userId:selectedUser.uid,
+   userEmail:selectedUser.email,
+   message:message||"Image",
+   sender:"admin",
+   adminId:currentAdmin.uid,
+   adminEmail:currentAdmin.email,
+   ...(imageUrl?{
+    imageUrl,
+    imageName:file.name,
+    imageType:file.type
+   }:{}),
+   createdAt:serverTimestamp()
+  });
+
+  input.value="";
+  imageInput.value="";
+  imageStatus.textContent="Message sent ✓";
+
+ }catch(error){
+  console.error(error);
+  imageStatus.textContent="";
+  alert("Send failed: "+error.message);
+
+ }finally{
+  sendButton.disabled=false;
+ }
+};
+
+</script>
+</body>
+</html>

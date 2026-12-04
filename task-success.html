@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Task History</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#071326;color:white;padding:16px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.logo{font-size:22px;font-weight:900;color:#f5cc63}
+.tag{font-size:11px;color:#55e6b2;border:1px solid #287d68;padding:7px 11px;border-radius:20px}
+h2{font-size:21px;margin-bottom:6px}
+.subtitle{color:#9eacc2;font-size:13px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.stat{background:#10213b;border:1px solid #344663;border-radius:15px;padding:15px}
+.stat span{font-size:12px;color:#aebbd0}
+.stat b{display:block;font-size:23px;color:#f5cc63;margin-top:8px}
+.filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:17px}
+.filter{border:1px solid #435573;color:#c6d1e1;background:#10213b;border-radius:20px;padding:10px 16px;white-space:nowrap;cursor:pointer}
+.filter.active{background:#e8c45d;color:#142033;border-color:#e8c45d;font-weight:bold}
+.task{background:#10213b;border:1px solid #344663;border-radius:15px;padding:13px;margin-bottom:13px;display:flex;gap:13px}
+.task img{width:92px;height:100px;object-fit:cover;border-radius:10px;background:#263852}
+.info{flex:1;min-width:0}
+.name{font-weight:bold;font-size:15px;margin-bottom:8px;overflow-wrap:anywhere}
+.line{font-size:12px;color:#aebbd0;margin:5px 0}
+.amount{color:#55e6b2;font-size:17px;font-weight:bold;margin-top:8px}
+.status{display:inline-block;background:#174c40;color:#62e6bb;padding:5px 9px;border-radius:15px;font-size:10px;margin-top:7px}
+.stars{color:#ffc83d;font-size:13px}
+.empty{text-align:center;padding:38px 15px;background:#10213b;border:1px solid #344663;border-radius:15px}
+.empty div{font-size:43px;margin-bottom:12px}
+.empty h3{color:#f5cc63;margin-bottom:8px}
+.empty p{color:#aebbd0;font-size:13px;line-height:1.6}
+.back{display:block;text-align:center;color:#f5cc63;text-decoration:none;margin:20px 0;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="header">
+ <div class="logo">👑 ALIBABA</div>
+ <div class="tag">✓ COMPLETED</div>
+</div>
+
+<h2>Task Success History</h2>
+<p class="subtitle">Your completed tasks and earning records.</p>
+
+<div class="stats">
+ <div class="stat">
+  <span>Completed Tasks</span>
+  <b id="totalTasks">0</b>
+ </div>
+ <div class="stat">
+  <span>Total Task Profit</span>
+  <b id="totalProfit">$0.00</b>
+ </div>
+</div>
+
+<div class="filters">
+ <button class="filter active" onclick="setFilter('all',this)">All Tasks</button>
+ <button class="filter" onclick="setFilter('today',this)">Today</button>
+ <button class="filter" onclick="setFilter('week',this)">This Week</button>
+</div>
+
+<div id="historyList"></div>
+
+<a class="back" href="dashboard.html">← Back to Dashboard</a>
+
+<script>
+const HISTORY_KEY = "alibabaTaskHistory";
+let currentFilter = "all";
+
+function money(value){
+ return "$" + Number(value || 0).toFixed(2);
+}
+
+function getHistory(){
+ try{
+  const data = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+  return Array.isArray(data) ? data : [];
+ }catch(e){return []}
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[ch]));
+}
+
+function setFilter(filter,button){
+ currentFilter = filter;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderHistory();
+}
+
+function renderHistory(){
+ const records = getHistory();
+ document.getElementById("totalTasks").textContent = records.length;
+
+ const total = records.reduce((sum,item)=>sum+Number(item.profit || 0),0);
+ document.getElementById("totalProfit").textContent = money(total);
+
+ const now = new Date();
+ const filtered = records.filter(item=>{
+  const date = new Date(item.completedAt || 0);
+  if(currentFilter==="today"){
+   return date.toDateString()===now.toDateString();
+  }
+  if(currentFilter==="week"){
+   const start = new Date(now);
+   start.setDate(now.getDate()-7);
+   return date>=start && date<=now;
+  }
+  return true;
+ });
+
+ const list = document.getElementById("historyList");
+
+ if(!filtered.length){
+  list.innerHTML = `
+   <div class="empty">
+    <div>📂</div>
+    <h3>No Completed Tasks</h3>
+    <p>Your successfully submitted tasks will appear here.</p>
+   </div>`;
+  return;
+ }
+
+ list.innerHTML = filtered.slice().reverse().map(item=>{
+  const date = item.completedAt ? new Date(item.completedAt).toLocaleString() : "—";
+  const image = item.image ? escapeHTML(item.image) : "";
+  const rating = Math.max(0,Math.min(5,Number(item.rating || 0)));
+
+  return `
+   <div class="task">
+    ${image ?
+     `<img src="${image}" alt="Task" onerror="this.style.visibility='hidden'">` :
+     `<div style="width:92px;height:100px;background:#263852;border-radius:10px;display:grid;place-items:center">📋</div>`}
+    <div class="info">
+     <div class="name">${escapeHTML(item.name || "Completed Task")}</div>
+     <div class="line">Price: ${money(item.price)}</div>
+     <div class="line">Submitted: ${escapeHTML(date)}</div>
+     <div class="stars">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div>
+     <div class="amount">+${money(item.profit)}</div>
+     <span class="status">✓ Completed</span>
+    </div>
+   </div>`;
+ }).join("");
+}
+
+renderHistory();
+window.addEventListener("storage",e=>{
+ if(e.key===HISTORY_KEY) renderHistory();
+});
+</script>
+</body>
+</html>

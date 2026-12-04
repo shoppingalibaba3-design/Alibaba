@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Forgot Password</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#080d1c;
+ color:#fff;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.container{width:100%;max-width:390px}
+.logo{
+ text-align:center;
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:3px;
+ color:#edca70;
+ margin-bottom:30px;
+}
+.logo span{color:#fff}
+.card{
+ background:#111a30;
+ border:1px solid #b89545;
+ border-radius:17px;
+ padding:25px 20px;
+}
+.icon{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#f6df99,#bd8c2d);
+ color:#11182a;
+ display:grid;
+ place-items:center;
+ font-size:29px;
+ margin:0 auto 18px;
+}
+h2{text-align:center;font-size:22px;margin-bottom:10px}
+.description{
+ color:#aab6ca;
+ font-size:12px;
+ line-height:1.7;
+ text-align:center;
+ margin-bottom:22px;
+}
+label{
+ display:block;
+ font-size:12px;
+ color:#d0d7e4;
+ margin-bottom:8px;
+}
+input{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ background:#0a1326;
+ border:1px solid #394862;
+ color:#fff;
+ outline:none;
+ font-size:14px;
+}
+input:focus{border-color:#e7c56e}
+button{
+ width:100%;
+ margin-top:17px;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(120deg,#f6df99,#c69a38);
+ color:#11182a;
+ font-size:13px;
+ font-weight:900;
+ cursor:pointer;
+}
+button:active{transform:scale(.99)}
+.message{
+ display:none;
+ margin-top:15px;
+ padding:12px;
+ border-radius:9px;
+ background:#1b2940;
+ color:#e8c66b;
+ font-size:12px;
+ line-height:1.6;
+ text-align:center;
+}
+.back{
+ display:block;
+ text-align:center;
+ margin-top:20px;
+ color:#e8c66b;
+ font-size:12px;
+ text-decoration:none;
+}
+.footer{
+ text-align:center;
+ color:#65748c;
+ font-size:10px;
+ margin-top:22px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="logo">ALI<span>BABA</span></div>
+
+ <div class="card">
+  <div class="icon">🔒</div>
+
+  <h2>Forgot Password?</h2>
+
+  <p class="description">
+   Enter your registered email address. We will help you reset your account password.
+  </p>
+
+  <form id="resetForm">
+   <label for="email">Registered Email Address</label>
+
+   <input
+    type="email"
+    id="email"
+    placeholder="Enter your email address"
+    autocomplete="email"
+    required
+   >
+
+   <button type="submit">SEND RESET LINK</button>
+  </form>
+
+  <div class="message" id="message" role="status">
+   This is currently a demo page. Password reset email functionality will be activated when Firebase is connected.
+  </div>
+
+  <a class="back" href="login.html">← Back to Login</a>
+ </div>
+
+ <div class="footer">© Alibaba · Secure Account Access</div>
+</div>
+
+<script>
+document.getElementById("resetForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const email=document.getElementById("email").value.trim();
+ const message=document.getElementById("message");
+
+ if(!email)return;
+
+ message.style.display="block";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - My Wallet</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#071326;color:white;padding:16px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.logo{font-size:22px;font-weight:900;color:#f5cc63}
+.tag{font-size:11px;color:#f5cc63;border:1px solid #b88b2e;padding:7px 11px;border-radius:20px}
+h2{font-size:21px;margin-bottom:6px}
+.sub{color:#9eacc2;font-size:13px;margin-bottom:20px}
+.balance{background:linear-gradient(135deg,#173e3b,#10213b 70%);border:1px solid #398d76;border-radius:20px;padding:22px;margin-bottom:16px}
+.balance .label{font-size:13px;color:#b8d9d0}
+.balance .amount{font-size:34px;font-weight:900;color:#6cf0bf;margin:12px 0}
+.balance .hint{font-size:11px;color:#a9c8bf}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.action{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:15px 8px;border-radius:13px;font-weight:bold;font-size:14px}
+.recharge{background:linear-gradient(90deg,#c28b20,#ffe18a);color:#142033}
+.withdraw{background:#173a55;border:1px solid #47718e;color:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.stat{background:#10213b;border:1px solid #344663;border-radius:15px;padding:15px}
+.stat span{font-size:12px;color:#aebbd0}
+.stat b{display:block;font-size:21px;color:#f5cc63;margin-top:8px}
+.section-title{font-size:17px;margin-bottom:12px}
+.item{background:#10213b;border:1px solid #344663;border-radius:13px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.item-left{display:flex;gap:11px;align-items:center}
+.icon{width:39px;height:39px;background:#1a3452;border-radius:12px;display:grid;place-items:center;font-size:19px}
+.item-title{font-size:13px;font-weight:bold}
+.item-sub{font-size:11px;color:#9eacc2;margin-top:5px}
+.value{font-weight:bold;font-size:14px;color:#55e6b2}
+.links{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.links a{background:#10213b;border:1px solid #344663;padding:14px;border-radius:12px;text-align:center;text-decoration:none;color:#e9d18a;font-size:13px}
+.footer{text-align:center;color:#8192aa;font-size:11px;margin:22px 0}
+</style>
+</head>
+<body>
+
+<div class="header">
+ <div class="logo">👑 ALIBABA</div>
+ <div class="tag">MY WALLET</div>
+</div>
+
+<h2>My Wallet</h2>
+<p class="sub">Manage your balance and earnings.</p>
+
+<div class="balance">
+ <div class="label">Available Balance</div>
+ <div class="amount" id="availableBalance">$0.00</div>
+ <div class="hint">Your current withdrawable balance</div>
+</div>
+
+<div class="actions">
+ <a class="action recharge" href="recharge.html">＋ Recharge</a>
+ <a class="action withdraw" href="withdraw.html">↗ Withdraw</a>
+</div>
+
+<div class="stats">
+ <div class="stat">
+  <span>Today's Profit</span>
+  <b id="todayProfit">$0.00</b>
+ </div>
+ <div class="stat">
+  <span>Lifetime Profit</span>
+  <b id="lifetimeProfit">$0.00</b>
+ </div>
+ <div class="stat">
+  <span>Total Withdrawn</span>
+  <b id="withdrawn">$0.00</b>
+ </div>
+ <div class="stat">
+  <span>Pending Withdrawals</span>
+  <b id="pending">$0.00</b>
+ </div>
+</div>
+
+<div class="section-title">Wallet Overview</div>
+
+<div class="item">
+ <div class="item-left">
+  <div class="icon">💰</div>
+  <div>
+   <div class="item-title">Task Earnings</div>
+   <div class="item-sub">Profit from completed tasks</div>
+  </div>
+ </div>
+ <div class="value" id="taskEarnings">$0.00</div>
+</div>
+
+<div class="item">
+ <div class="item-left">
+  <div class="icon">💳</div>
+  <div>
+   <div class="item-title">Recharge History</div>
+   <div class="item-sub">View your recharge records</div>
+  </div>
+ </div>
+ <a href="transaction-history.html" style="color:#f5cc63;text-decoration:none">View ›</a>
+</div>
+
+<div class="item">
+ <div class="item-left">
+  <div class="icon">📤</div>
+  <div>
+   <div class="item-title">Withdrawal History</div>
+   <div class="item-sub">View your withdrawal records</div>
+  </div>
+ </div>
+ <a href="transaction-history.html" style="color:#f5cc63;text-decoration:none">View ›</a>
+</div>
+
+<div class="links">
+ <a href="earning-history.html">📊 Earning History</a>
+ <a href="task-success.html">✓ Task History</a>
+ <a href="profile.html">👤 My Profile</a>
+ <a href="support.html">🎧 Customer Support</a>
+</div>
+
+<div class="footer">ALIBABA · MY WALLET</div>
+
+<script>
+function readNumber(key){
+ return Number(localStorage.getItem(key) || 0);
+}
+function money(value){
+ return "$" + Number(value || 0).toFixed(2);
+}
+
+/*
+  Wallet values will be connected to secure account records.
+  Current page reads browser storage values when available.
+*/
+document.getElementById("todayProfit").textContent =
+ money(readNumber("alibabaDailyProfit"));
+
+document.getElementById("lifetimeProfit").textContent =
+ money(readNumber("alibabaLifetimeProfit"));
+
+document.getElementById("taskEarnings").textContent =
+ money(readNumber("alibabaLifetimeProfit"));
+
+document.getElementById("availableBalance").textContent =
+ money(readNumber("alibabaAvailableBalance"));
+
+document.getElementById("withdrawn").textContent =
+ money(readNumber("alibabaTotalWithdrawn"));
+
+document.getElementById("pending").textContent =
+ money(readNumber("alibabaPendingWithdrawals"));
+</script>
+
+</body>
+</html>

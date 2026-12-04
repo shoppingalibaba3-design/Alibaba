@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba VIP Membership</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#050d20;color:white;padding-bottom:85px}
+header{height:60px;background:#0b1833;border-bottom:1px solid #b99542;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px;color:#f6d778}
+.back{color:#f6d778;text-decoration:none;font-size:13px}
+.container{max-width:550px;margin:auto;padding:14px}
+.hero{background:radial-gradient(circle at 20% 40%,#254d91,#101c42 55%,#080e23);border:2px solid #e6bd51;border-radius:18px;padding:19px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 0 20px #e6bd5130}
+.hero-art{width:42%;max-width:165px;flex-shrink:0}
+.hero-art svg{width:100%;filter:drop-shadow(0 5px 10px #e9b83b65)}
+.hero-info{flex:1;min-width:0;text-align:center}
+.hero-info small{font-size:11px;color:#d6e1ff}
+.hero-info h1{font-size:clamp(17px,5vw,24px);color:#ffdf79;margin:9px 0;text-shadow:0 2px 8px #d59c28}
+.hero-info .count{font-size:12px;margin:8px 0}
+.hero-info .count b{color:#ffdc72}
+.progress{height:9px;background:#263859;border-radius:20px;overflow:hidden;border:1px solid #7185a7}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ffae00,#fff1a5);border-radius:20px}
+.progress-label{font-size:10px;color:#d7e2f5;margin-top:8px}
+.heading{text-align:center;margin:22px 0 14px}
+.heading h2{font-size:22px;color:#ffdb79;text-shadow:0 2px 12px #c58a2c}
+.heading p{font-size:11px;color:#9eacc8;margin-top:6px}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.level-card{position:relative;overflow:hidden;text-align:center;padding:13px 8px 12px;border-radius:16px;border:1px solid var(--edge);background:radial-gradient(circle at 50% 0%,var(--glow),#11182e 75%);box-shadow:inset 0 0 18px var(--shade);min-width:0}
+.level-card.current{border:2px solid #ffe078;box-shadow:0 0 17px #ffc83d70,inset 0 0 20px #ffc83d25}
+.level-card .tag{position:absolute;top:7px;left:7px;background:var(--edge);color:#101323;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:bold}
+.badge-art{width:100%;max-width:145px;height:115px;margin:5px auto 8px;display:flex;align-items:center;justify-content:center}
+.badge-art svg{width:100%;height:100%;filter:drop-shadow(0 4px 7px #0008)}
+.level-card h3{font-size:17px;color:var(--title);margin:4px 0 6px}
+.level-card p{font-size:11px;color:#d7dff0;margin-bottom:10px}
+.level-state{display:block;padding:8px 5px;border-radius:20px;background:#17233d;border:1px solid var(--edge);font-size:10px;color:#e8edf7;font-weight:bold}
+.level-card.current .level-state{background:linear-gradient(90deg,#b87c16,#ffe58c);color:#17120a;border:0}
+.benefits{margin-top:18px;padding:15px;border:1px solid #c49a40;border-radius:14px;background:linear-gradient(120deg,#172542,#10172b);display:flex;gap:12px;align-items:center}
+.gift{font-size:35px}
+.benefits h3{font-size:14px;color:#ffdc79;margin-bottom:5px}
+.benefits p{font-size:11px;color:#bdc9dc;line-height:1.5}
+.note{text-align:center;font-size:10px;color:#8291ad;line-height:1.5;margin:15px 4px}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#0b1833;border-top:1px solid #987832;display:flex;justify-content:space-around;padding:10px 2px;z-index:5}
+nav a{text-decoration:none;color:#aab8d1;font-size:10px;text-align:center;flex:1}
+nav a b{display:block;font-size:19px;margin-bottom:4px}
+nav a.active{color:#ffda78}
+@media(max-width:350px){.hero{gap:5px;padding:14px 7px}.hero-art{width:38%}.badge-art{height:95px}.level-card{padding:10px 5px}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="profile.html">‹ Profile</a>
+<div class="logo">✦ ALIBABA ✦</div>
+<a class="back" href="support.html">Support</a>
+</header>
+
+<div class="container">
+
+<div class="hero">
+<div class="hero-art">
+<svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff4a7"/><stop offset=".45" stop-color="#f8bd32"/><stop offset="1" stop-color="#a95d08"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#55cfff"/><stop offset="1" stop-color="#1455b9"/></linearGradient>
+</defs>
+<path d="M25 100 L5 55 L42 70 L50 25 L90 60 L130 25 L138 70 L175 55 L155 110 L145 155 L35 155Z" fill="url(#gold)" stroke="#fff1a1" stroke-width="3"/>
+<path d="M40 83 L30 55 L58 75 L70 38 L90 73 L110 38 L122 75 L150 55 L140 95Z" fill="url(#gold)" stroke="#fff4c1" stroke-width="3"/>
+<path d="M45 87 L135 87 L125 115 L55 115Z" fill="#152c60" stroke="#ffe58a" stroke-width="3"/>
+<text x="90" y="108" fill="#ffe17a" font-size="28" font-weight="bold" text-anchor="middle">VIP</text>
+<path d="M42 125 Q90 145 138 125 L132 158 Q90 178 48 158Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="3"/>
+<text x="90" y="151" fill="#35200a" font-size="17" font-weight="bold" text-anchor="middle">LEVEL 1</text>
+<circle cx="90" cy="18" r="7" fill="#5fe6ff" stroke="white" stroke-width="2"/>
+<circle cx="27" cy="47" r="5" fill="#ff4f67"/>
+<circle cx="153" cy="47" r="5" fill="#5fe6ff"/>
+</svg>
+</div>
+<div class="hero-info">
+<small>YOUR CURRENT MEMBERSHIP</small>
+<h1 id="currentLevel">VIP LEVEL 1</h1>
+<div class="count">Completed Tasks: <b id="taskCount">0 / 10</b></div>
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-label" id="progressText">0% Complete</div>
+</div>
+</div>
+
+<div class="heading">
+<h2>♛ VIP MEMBERSHIP ♛</h2>
+<p>Unlock your next level by completing tasks</p>
+</div>
+
+<div class="levels" id="levels"></div>
+
+<div class="benefits">
+<div class="gift">🎁</div>
+<div>
+<h3>VIP Membership</h3>
+<p>Check the actual benefits and terms of each level when they are announced.</p>
+</div>
+</div>
+
+<p class="note">Every 10 completed tasks increase your VIP level by one. Levels and progress are currently demo data and will connect to your real account later.</p>
+
+</div>
+
+<nav>
+<a href="dashboard.html"><b>⌂</b>Home</a>
+<a href="recharge.html"><b>＋</b>Recharge</a>
+<a href="orders.html"><b>▤</b>Orders</a>
+<a href="withdraw.html"><b>⇧</b>Withdraw</a>
+<a href="profile.html"><b>◉</b>Profile</a>
+</nav>
+
+<script>
+const completedTasks=0; // Demo value: Firebase se connect hoga
+
+const themes=[
+{edge:"#eac34d",glow:"#684c12",shade:"#d9a82c35",title:"#ffe28a",gem:"#ffda65"},
+{edge:"#35bfff",glow:"#123f83",shade:"#168bff35",title:"#9ee7ff",gem:"#62d8ff"},
+{edge:"#bd62ff",glow:"#502078",shade:"#a63cff35",title:"#e0adff",gem:"#d68cff"},
+{edge:"#ff526c",glow:"#751a32",shade:"#ff345535",title:"#ff9aa8",gem:"#ff6b7d"},
+{edge:"#54e78a",glow:"#14532e",shade:"#32d66b35",title:"#9affb8",gem:"#68f59c"},
+{edge:"#4e86ff",glow:"#182f83",shade:"#365eff45",title:"#a9c4ff",gem:"#76a7ff"},
+{edge:"#f3b34c",glow:"#684019",shade:"#f3a52c35",title:"#ffe0a0",gem:"#ffd16c"},
+{edge:"#ef75d7",glow:"#61265e",shade:"#ef55d735",title:"#ffb6ee",gem:"#ff8ce6"},
+{edge:"#77e5e9",glow:"#164d62",shade:"#36cbd435",title:"#b5ffff",gem:"#83f5fa"},
+{edge:"#e8e8f6",glow:"#424a6b",shade:"#c7d5ff35",title:"#ffffff",gem:"#e5eaff"}
+];
+
+function badgeSVG(level,theme){
+return `
+<svg viewBox="0 0 150 125" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="g${level}" x2="0" y2="1">
+<stop stop-color="#fff7ca"/><stop offset=".45" stop-color="${theme.edge}"/><stop offset="1" stop-color="#47305e"/>
+</linearGradient>
+</defs>
+<path d="M12 65 L4 35 L33 48 L43 13 L75 43 L107 13 L117 48 L146 35 L138 65 L125 96 L25 96Z" fill="url(#g${level})" stroke="${theme.edge}" stroke-width="2"/>
+<path d="M26 59 L38 42 L50 56 L75 25 L100 56 L112 42 L124 59 L116 77 L34 77Z" fill="${theme.edge}" stroke="#fff" stroke-width="1.5"/>
+<path d="M27 74 Q75 93 123 74 L115 104 Q75 120 35 104Z" fill="url(#g${level})" stroke="#fff2b4" stroke-width="2"/>
+<text x="75" y="94" font-size="17" font-weight="900" text-anchor="middle" fill="#15152b">VIP ${level}</text>
+<circle cx="75" cy="13" r="5" fill="${theme.gem}" stroke="white"/>
+<circle cx="38" cy="34" r="4" fill="#fff"/>
+<circle cx="112" cy="34" r="4" fill="${theme.gem}"/>
+</svg>`;
+}
+
+const currentLevel=Math.floor(completedTasks/10)+1;
+const progress=completedTasks%10;
+document.getElementById("currentLevel").innerText="VIP LEVEL "+currentLevel;
+document.getElementById("taskCount").innerText=progress+" / 10";
+document.getElementById("progressFill").style.width=(progress*10)+"%";
+document.getElementById("progressText").innerText=(progress*10)+"% Complete";
+
+const levelsBox=document.getElementById("levels");
+for(let i=1;i<=10;i++){
+const theme=themes[i-1];
+const isCurrent=i===currentLevel;
+const isUnlocked=i<currentLevel;
+const min=(i-1)*10;
+const max=i*10-1;
+const card=document.createElement("div");
+card.className="level-card"+(isCurrent?" current":"");
+card.style.setProperty("--edge",theme.edge);
+card.style.setProperty("--glow",theme.glow);
+card.style.setProperty("--shade",theme.shade);
+card.style.setProperty("--title",theme.title);
+card.innerHTML=`
+${isCurrent?'<span class="tag">CURRENT</span>':''}
+<div class="badge-art">${badgeSVG(i,theme)}</div>
+<h3>VIP LEVEL ${i}</h3>
+<p>${min} – ${max} Tasks</p>
+<span class="level-state">${isCurrent?"✓ YOUR LEVEL":isUnlocked?"✓ UNLOCKED":"🔒 LOCKED"}</span>
+`;
+levelsBox.appendChild(card);
+}
+</script>
+
+</body>
+</html>

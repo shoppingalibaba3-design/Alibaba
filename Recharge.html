@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Recharge</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#0b1020;
+color:#fff;
+padding-bottom:30px;
+}
+.container{max-width:430px;margin:auto;padding:14px}
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+.logo{font-size:21px;font-weight:900;color:#f3cf69}
+.back{color:#f3cf69;text-decoration:none;font-size:12px}
+.heading{margin-bottom:17px}
+.heading h2{font-size:19px;margin-bottom:5px}
+.heading p{font-size:11px;color:#9ca6bd}
+.balance-card{
+background:linear-gradient(135deg,#e8c45e,#b88a28,#f7dfa0);
+color:#171717;
+padding:15px;
+border-radius:12px;
+margin-bottom:16px;
+}
+.balance-card p{font-size:11px;font-weight:bold}
+.balance-card h2{font-size:25px;margin-top:7px}
+.section{
+background:#171f33;
+border:1px solid #29334b;
+border-radius:11px;
+padding:14px;
+margin-bottom:13px;
+}
+.section h3{font-size:13px;margin-bottom:12px}
+.amount-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+.amount{
+background:#222c43;
+border:1px solid #3a4660;
+border-radius:8px;
+padding:12px 5px;
+text-align:center;
+font-size:13px;
+font-weight:bold;
+color:#fff;
+cursor:pointer;
+}
+.amount.active{
+background:#40351e;
+border:1px solid #e8c45e;
+color:#f3cf69;
+}
+.selected{
+font-size:11px;
+color:#f3cf69;
+margin-top:12px;
+}
+.telegram-card{
+background:#142b3b;
+border:1px solid #2679a5;
+border-radius:10px;
+padding:15px;
+text-align:center;
+}
+.telegram-icon{font-size:32px;margin-bottom:8px}
+.telegram-card h3{font-size:15px;margin-bottom:7px}
+.telegram-card p{
+font-size:11px;
+color:#b9c2d4;
+line-height:1.5;
+margin-bottom:13px;
+}
+.telegram-btn{
+display:block;
+background:#229ed9;
+color:#fff;
+padding:12px;
+border-radius:8px;
+text-decoration:none;
+font-size:13px;
+font-weight:bold;
+}
+.live-btn{
+display:block;
+margin-top:9px;
+background:#252f45;
+color:#f3cf69;
+padding:11px;
+border-radius:8px;
+text-decoration:none;
+font-size:12px;
+font-weight:bold;
+}
+.note{
+font-size:10px;
+line-height:1.6;
+color:#9ca6bd;
+margin-top:12px;
+}
+.status{
+font-size:11px;
+color:#9ca6bd;
+margin-top:8px;
+line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+<div class="logo">ALIBABA</div>
+<a href="dashboard.html" class="back">← Dashboard</a>
+</div>
+
+<div class="heading">
+<h2>Recharge Account</h2>
+<p>Select an amount and contact our support team</p>
+</div>
+
+<div class="balance-card">
+<p>AVAILABLE BALANCE</p>
+<h2 id="balance">$0.00</h2>
+<div class="status" id="balanceStatus">Loading balance...</div>
+</div>
+
+<div class="section">
+<h3>Select Recharge Amount</h3>
+
+<div class="amount-grid">
+<div class="amount" data-amount="10">$10</div>
+<div class="amount" data-amount="20">$20</div>
+<div class="amount" data-amount="50">$50</div>
+<div class="amount" data-amount="100">$100</div>
+<div class="amount" data-amount="200">$200</div>
+<div class="amount" data-amount="500">$500</div>
+</div>
+
+<div class="selected" id="selectedAmount">
+Selected Amount: Not selected
+</div>
+</div>
+
+<div class="section">
+<div class="telegram-card">
+<div class="telegram-icon">✈️</div>
+<h3>Recharge Support</h3>
+<p>For account recharge, contact our support team on Telegram. Our team will guide you through the payment process.</p>
+
+<a id="telegramBtn"
+class="telegram-btn"
+href="https://t.me/Suprt127"
+target="_blank"
+rel="noopener">
+Contact on Telegram
+</a>
+
+<a href="support.html" class="live-btn">
+Open Live Chat Support
+</a>
+</div>
+
+<p class="note">
+Please confirm the payment amount and currency with support before sending any payment. Only genuine payments can be credited to your account.
+</p>
+</div>
+
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  doc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+let selected = 0;
+
+const items = document.querySelectorAll(".amount");
+const selectedText = document.getElementById("selectedAmount");
+const telegramBtn = document.getElementById("telegramBtn");
+const balanceElement = document.getElementById("balance");
+const balanceStatus = document.getElementById("balanceStatus");
+
+items.forEach(item => {
+  item.addEventListener("click", () => {
+    items.forEach(a => a.classList.remove("active"));
+
+    item.classList.add("active");
+
+    selected = Number(item.dataset.amount);
+
+    selectedText.textContent = "Selected Amount: $" + selected;
+
+    telegramBtn.href =
+      "https://t.me/Suprt127?text=" +
+      encodeURIComponent(
+        "Hello, I want to recharge my Alibaba account. Selected amount: $" + selected
+      );
+  });
+});
+
+onAuthStateChanged(auth, user => {
+
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  balanceStatus.textContent = "Connecting to account...";
+
+  const userRef = doc(db, "users", user.uid);
+
+  onSnapshot(userRef, snapshot => {
+
+    if (!snapshot.exists()) {
+      balanceStatus.textContent = "Account profile not found.";
+      return;
+    }
+
+    const data = snapshot.data();
+
+    const balance = Number(data.balance || 0);
+
+    balanceElement.textContent =
+      "$" + balance.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+    balanceStatus.textContent = "Your account balance";
+
+  }, error => {
+
+    console.error("Balance error:", error);
+
+    balanceStatus.textContent =
+      "Balance could not load. Please try again later.";
+
+  });
+
+});
+</script>
+
+</body>
+</html>

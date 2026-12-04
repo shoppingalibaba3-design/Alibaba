@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Premium Task Platform</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#080d1b;
+color:#fff;
+overflow-x:hidden;
+}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 6%;
+background:#10182a;
+border-bottom:1px solid #26334a;
+}
+.logo{
+font-size:25px;
+font-weight:900;
+color:#f5c95d;
+letter-spacing:1px;
+}
+.logo span{color:white}
+.menu{
+display:flex;
+gap:20px;
+align-items:center;
+}
+.menu a{
+color:#d5d9e4;
+text-decoration:none;
+font-size:14px;
+}
+.menu a:hover{color:#f5c95d}
+.login{
+border:1px solid #e9bd51;
+padding:10px 17px;
+border-radius:9px;
+color:#f5c95d!important;
+}
+.hero{
+padding:75px 7% 65px;
+text-align:center;
+background:
+radial-gradient(ellipse at 50% 0%,#26375a 0%,#111a30 45%,#080d1b 80%);
+}
+.tag{
+display:inline-block;
+padding:9px 16px;
+border:1px solid #a98639;
+border-radius:30px;
+color:#f4cb66;
+font-size:12px;
+margin-bottom:25px;
+background:#2b2517;
+}
+.hero h1{
+font-size:clamp(34px,7vw,62px);
+line-height:1.15;
+margin-bottom:20px;
+font-weight:900;
+}
+.hero h1 span{
+background:linear-gradient(90deg,#fff0ae,#e9b63d,#fff0ae);
+-webkit-background-clip:text;
+color:transparent;
+}
+.hero p{
+color:#b9c3d5;
+font-size:16px;
+line-height:1.8;
+max-width:580px;
+margin:0 auto 30px;
+}
+.buttons{
+display:flex;
+justify-content:center;
+gap:13px;
+flex-wrap:wrap;
+}
+.btn{
+padding:15px 27px;
+border-radius:10px;
+font-size:15px;
+font-weight:bold;
+text-decoration:none;
+display:inline-block;
+transition:.2s;
+}
+.btn:active{transform:scale(.97)}
+.primary{
+background:linear-gradient(135deg,#ffe08a,#d9a52d);
+color:#101522;
+box-shadow:0 8px 25px #d5a42c35;
+}
+.secondary{
+border:1px solid #596780;
+color:white;
+background:#18233a;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+max-width:750px;
+margin:45px auto 0;
+}
+.stat{
+background:#17233a;
+border:1px solid #34415b;
+border-radius:13px;
+padding:20px 8px;
+}
+.stat h2{
+color:#f4cb66;
+font-size:23px;
+margin-bottom:7px;
+}
+.stat p{
+font-size:12px;
+color:#aebbd0;
+}
+.section{
+padding:55px 6%;
+text-align:center;
+}
+.section h2{
+font-size:29px;
+margin-bottom:12px;
+}
+.section h2 span{color:#f3c65c}
+.subtitle{
+color:#aab5c9;
+font-size:14px;
+line-height:1.7;
+}
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+max-width:1050px;
+margin:35px auto 0;
+}
+.feature{
+background:linear-gradient(145deg,#1a2942,#10192c);
+border:1px solid #33415b;
+border-radius:17px;
+padding:25px 17px;
+text-align:left;
+transition:.3s;
+}
+.feature:hover{
+transform:translateY(-5px);
+border-color:#d9b34e;
+}
+.icon{
+font-size:30px;
+margin-bottom:15px;
+}
+.feature h3{
+font-size:17px;
+margin-bottom:10px;
+color:#f5d27b;
+}
+.feature p{
+color:#aebbd0;
+font-size:13px;
+line-height:1.7;
+}
+.cta{
+margin:20px 6% 55px;
+padding:40px 20px;
+text-align:center;
+border:1px solid #8c7035;
+border-radius:20px;
+background:linear-gradient(120deg,#242b3a,#18233a);
+}
+.cta h2{
+font-size:27px;
+margin-bottom:12px;
+}
+.cta p{
+color:#b9c3d5;
+margin-bottom:23px;
+font-size:14px;
+}
+footer{
+padding:25px 15px;
+text-align:center;
+background:#10182a;
+border-top:1px solid #29364e;
+color:#8997ad;
+font-size:12px;
+line-height:2;
+}
+footer strong{color:#f3c65c}
+@media(max-width:650px){
+header{padding:17px 5%}
+.logo{font-size:21px}
+.menu{gap:10px}
+.menu a{font-size:12px}
+.hero{padding:65px 5% 45px}
+.hero p{font-size:14px}
+.stats{gap:7px}
+.stat{padding:15px 5px}
+.stat h2{font-size:19px}
+.features{grid-template-columns:repeat(2,1fr);gap:10px}
+.feature{padding:18px 13px}
+.section h2{font-size:25px}
+}
+@media(max-width:380px){
+.features{grid-template-columns:1fr}
+.menu{gap:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">ALIBABA<span>.</span></div>
+<nav class="menu">
+<a href="#features">Features</a>
+<a class="login" href="login.html">Login</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="tag">✦ WELCOME TO ALIBABA PLATFORM</div>
+
+<h1>
+Your Digital Journey<br>
+Starts <span>Here.</span>
+</h1>
+
+<p>
+Explore a modern task management platform.
+Manage your account, view available tasks,
+track your activity and stay connected with support.
+</p>
+
+<div class="buttons">
+<a href="signup.html" class="btn primary">Create Account →</a>
+<a href="login.html" class="btn secondary">Login Account</a>
+</div>
+
+<div class="stats">
+<div class="stat">
+<h2>24/7</h2>
+<p>Online Access</p>
+</div>
+<div class="stat">
+<h2>Easy</h2>
+<p>Task Management</p>
+</div>
+<div class="stat">
+<h2>Live</h2>
+<p>Customer Support</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="features">
+<h2>Explore <span>Our Features</span></h2>
+<p class="subtitle">
+Everything organized in one modern platform.
+</p>
+
+<div class="features">
+
+<div class="feature">
+<div class="icon">📋</div>
+<h3>Daily Tasks</h3>
+<p>View available tasks and keep track of your task activity.</p>
+</div>
+
+<div class="feature">
+<div class="icon">💳</div>
+<h3>Account Balance</h3>
+<p>View your available account balance and transaction records.</p>
+</div>
+
+<div class="feature">
+<div class="icon">📊</div>
+<h3>Dashboard</h3>
+<p>Manage your account through a simple and modern dashboard.</p>
+</div>
+
+<div class="feature">
+<div class="icon">💰</div>
+<h3>Withdraw</h3>
+<p>Submit withdrawal requests and check their status.</p>
+</div>
+
+<div class="feature">
+<div class="icon">🛡️</div>
+<h3>Account Security</h3>
+<p>Your account will use secure authentication and access controls.</p>
+</div>
+
+<div class="feature">
+<div class="icon">💬</div>
+<h3>Live Support</h3>
+<p>Connect with customer support through the live chat system.</p>
+</div>
+
+</div>
+</section>
+
+<section class="cta">
+<h2>Ready to Get Started?</h2>
+<p>Create your Alibaba account and explore the platform.</p>
+<a href="signup.html" class="btn primary">Join Alibaba →</a>
+</section>
+
+<footer>
+<strong>ALIBABA</strong><br>
+Premium Task Management Platform<br>
+© 2026 Alibaba. All rights reserved.
+</footer>
+
+</body>
+</html>

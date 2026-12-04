@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Withdraw</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080d1c;color:#fff;padding-bottom:85px}
+header{height:65px;background:#10182c;border-bottom:1px solid #b89545;display:flex;align-items:center;justify-content:space-between;padding:0 17px}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#edca70}
+.logo span{color:#fff}
+.header-icon{width:40px;height:40px;border-radius:50%;background:#25324b;display:grid;place-items:center;font-size:19px}
+.container{max-width:520px;margin:auto;padding:17px}
+h2{font-size:22px;margin:8px 0}
+.subtitle{font-size:12px;color:#9ba9bf;line-height:1.6}
+.balance{margin-top:17px;padding:17px;border-radius:15px;background:linear-gradient(120deg,#1b2941,#302b35);border:1px solid #b89545}
+.balance small{color:#d2c39a;font-size:12px}
+.balance h1{font-size:27px;color:#f4d47e;margin-top:7px}
+.section{margin-top:18px;background:#111a30;border:1px solid #293954;border-radius:15px;padding:15px}
+.section-title{font-size:16px;font-weight:bold;margin-bottom:7px}
+.hint{font-size:11px;color:#9ba9bf;line-height:1.6;margin-bottom:14px}
+.search{width:100%;padding:14px 13px;background:#0a1326;border:1px solid #394862;border-radius:11px;color:white;font-size:14px;outline:none}
+.search:focus,input:focus,select:focus{border-color:#e7c56e}
+.category{display:flex;gap:8px;overflow-x:auto;padding:13px 0 8px}
+.category button{white-space:nowrap;background:#202c43;color:#bdc7d8;border:1px solid #394862;border-radius:20px;padding:9px 13px;font-size:11px}
+.category button.active{background:#e7c56e;color:#11182a;border-color:#e7c56e;font-weight:bold}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.method{background:#0b1428;color:#fff;border:1px solid #33425c;border-radius:12px;padding:11px 8px;display:flex;align-items:center;gap:9px;text-align:left;min-width:0}
+.method.active{border:1px solid #e8c66b;background:#28263a}
+.method-logo{height:37px;width:37px;min-width:37px;border-radius:10px;background:#25334d;color:#f1d27b;display:grid;place-items:center;font-size:11px;font-weight:900}
+.method-name{font-size:11px;font-weight:bold;overflow-wrap:anywhere}
+.method-type{font-size:10px;color:#94a4bd;margin-top:4px}
+.empty{grid-column:1/-1;text-align:center;color:#9ba9bf;padding:20px;font-size:12px}
+.hidden{display:none!important}
+.details{margin-top:18px;border-top:1px solid #34425b;padding-top:15px}
+label{display:block;font-size:12px;color:#cbd4e2;margin:13px 0 7px}
+input,select{width:100%;background:#0a1326;border:1px solid #394862;border-radius:10px;padding:13px;color:white;font-size:13px;outline:none}
+.gold-btn{width:100%;padding:14px;border:0;border-radius:11px;background:linear-gradient(120deg,#f6df9a,#c69a38);color:#11182a;font-size:13px;font-weight:900;margin-top:17px}
+.gold-btn:disabled{opacity:.6}
+.note{margin-top:13px;padding:11px;border-radius:10px;background:#1b2940;color:#b9c6da;font-size:11px;line-height:1.6}
+.warning{color:#e8c66b}
+.bottom{position:fixed;bottom:0;left:0;width:100%;background:#10182c;border-top:1px solid #394862;display:flex;justify-content:space-around;padding:12px 3px;z-index:10}
+.bottom a{font-size:10px;color:#aab6ca;text-decoration:none;text-align:center}
+.bottom a.active{color:#f1ce72}
+.bottom span{display:block;font-size:18px;margin-bottom:4px}
+#message{font-size:12px;line-height:1.5;margin-top:12px;display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ALI<span>BABA</span></div>
+ <div class="header-icon">↗</div>
+</header>
+
+<main class="container">
+
+ <h2>Withdraw Funds</h2>
+ <p class="subtitle">Choose your preferred bank or wallet to receive your withdrawal.</p>
+
+ <div class="balance">
+  <small>Available Balance</small>
+  <h1 id="balance">$0.00</h1>
+  <small id="balanceStatus">Connecting account...</small>
+ </div>
+
+ <div class="section">
+  <div class="section-title">1. Select Payment Method</div>
+  <p class="hint">Search your bank or wallet below. Select one to enter your receiving details.</p>
+
+  <input class="search" id="search" type="search" placeholder="⌕  Search bank, wallet or country...">
+
+  <div class="category" id="categories">
+   <button type="button" class="active" data-cat="All">All</button>
+   <button type="button" data-cat="Crypto">Crypto</button>
+   <button type="button" data-cat="UPI">UPI India</button>
+   <button type="button" data-cat="Pakistan">Pakistan</button>
+   <button type="button" data-cat="International">International</button>
+  </div>
+
+  <div class="methods" id="methods"></div>
+
+  <div id="details" class="details hidden">
+   <div class="section-title" id="methodTitle">Payment Details</div>
+   <p class="hint" id="methodHint">Enter your receiving account details.</p>
+
+   <div id="fields"></div>
+
+   <button type="button" class="gold-btn" id="submitBtn">SUBMIT WITHDRAWAL REQUEST</button>
+
+   <div id="message"></div>
+
+   <p class="note">
+   Your request will first be reviewed by the admin. Your balance will not be deducted until the request is approved.
+   </p>
+  </div>
+ </div>
+
+ <div class="note warning">
+  Security notice: Never share your wallet password, bank PIN, OTP, crypto seed phrase or private key. Only enter the receiving details requested.
+ </div>
+
+</main>
+
+<nav class="bottom">
+ <a href="dashboard.html"><span>⌂</span>Home</a>
+ <a href="recharge.html"><span>＋</span>Recharge</a>
+ <a href="orders.html"><span>▤</span>Orders</a>
+ <a href="withdraw.html" class="active"><span>↗</span>Withdraw</a>
+ <a href="profile.html"><span>●</span>Profile</a>
+</nav>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ doc,
+ onSnapshot,
+ collection,
+ addDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+const data=[
+ {n:"USDT TRC20",l:"₮",t:"Crypto",k:"usdt",c:"Global"},
+ {n:"USDT ERC20",l:"₮",t:"Crypto",k:"usdt",c:"Global"},
+ {n:"USDT BEP20",l:"₮",t:"Crypto",k:"usdt",c:"Global"},
+ {n:"Bitcoin BTC",l:"₿",t:"Crypto",k:"crypto",c:"Global"},
+ {n:"Ethereum ETH",l:"Ξ",t:"Crypto",k:"crypto",c:"Global"},
+
+ {n:"UPI",l:"UPI",t:"UPI",k:"upi",c:"India"},
+ {n:"PhonePe",l:"PH",t:"UPI",k:"upi",c:"India"},
+ {n:"Google Pay India",l:"G",t:"UPI",k:"upi",c:"India"},
+ {n:"Paytm",l:"P",t:"UPI",k:"upi",c:"India"},
+ {n:"BHIM UPI",l:"BH",t:"UPI",k:"upi",c:"India"},
+ {n:"Amazon Pay India",l:"A",t:"UPI",k:"upi",c:"India"},
+
+ {n:"Easypaisa",l:"E",t:"Pakistan",k:"phone",c:"Pakistan"},
+ {n:"JazzCash",l:"J",t:"Pakistan",k:"phone",c:"Pakistan"},
+ {n:"SadaPay",l:"S",t:"Pakistan",k:"phone",c:"Pakistan"},
+ {n:"NayaPay",l:"N",t:"Pakistan",k:"phone",c:"Pakistan"},
+ {n:"UPaisa",l:"U",t:"Pakistan",k:"phone",c:"Pakistan"},
+ {n:"Raast",l:"R",t:"Pakistan",k:"raast",c:"Pakistan"},
+ {n:"Meezan Bank",l:"M",t:"Pakistan",k:"bank",c:"Pakistan"},
+ {n:"HBL",l:"HBL",t:"Pakistan",k:"bank",c:"Pakistan"},
+ {n:"UBL",l:"UBL",t:"Pakistan",k:"bank",c:"Pakistan"},
+ {n:"MCB Bank",l:"MCB",t:"Pakistan",k:"bank",c:"Pakistan"},
+ {n:"Allied Bank",l:"ABL",t:"Pakistan",k:"bank",c:"Pakistan"},
+ {n:"Bank Alfalah",l:"BA",t:"Pakistan",k:"bank",c:"Pakistan"},
+ {n:"Faysal Bank",l:"FBL",t:"Pakistan",k:"bank",c:"Pakistan"},
+ {n:"National Bank Pakistan",l:"NBP",t:"Pakistan",k:"bank",c:"Pakistan"},
+ {n:"Askari Bank",l:"AB",t:"Pakistan",k:"bank",c:"Pakistan"},
+ {n:"Bank of Punjab",l:"BOP",t:"Pakistan",k:"bank",c:"Pakistan"},
+
+ {n:"PayPal",l:"P",t:"International",k:"email",c:"Global"},
+ {n:"Payoneer",l:"PAY",t:"International",k:"email",c:"Global"},
+ {n:"Skrill",l:"S",t:"International",k:"email",c:"Global"},
+ {n:"Wise",l:"W",t:"International",k:"wise",c:"Global"},
+ {n:"Chase Bank",l:"C",t:"International",k:"bank",c:"USA"},
+ {n:"Bank of America",l:"BA",t:"International",k:"bank",c:"USA"},
+ {n:"Wells Fargo",l:"WF",t:"International",k:"bank",c:"USA"},
+ {n:"Citibank",l:"CITI",t:"International",k:"bank",c:"Global"},
+ {n:"HSBC",l:"HS",t:"International",k:"bank",c:"Global"},
+ {n:"Barclays",l:"B",t:"International",k:"bank",c:"UK"},
+ {n:"Lloyds Bank",l:"L",t:"International",k:"bank",c:"UK"},
+ {n:"Standard Chartered",l:"SC",t:"International",k:"bank",c:"Global"},
+ {n:"Emirates NBD",l:"EN",t:"International",k:"bank",c:"UAE"},
+ {n:"Dubai Islamic Bank",l:"DIB",t:"International",k:"bank",c:"UAE"},
+ {n:"Qatar National Bank",l:"QNB",t:"International",k:"bank",c:"Qatar"},
+ {n:"Saudi National Bank",l:"SNB",t:"International",k:"bank",c:"Saudi Arabia"},
+ {n:"Other Bank / Wallet",l:"+",t:"All",k:"other",c:"Other"}
+];
+
+const list=document.getElementById("methods");
+const search=document.getElementById("search");
+const detail=document.getElementById("details");
+const fields=document.getElementById("fields");
+const balanceElement=document.getElementById("balance");
+const balanceStatus=document.getElementById("balanceStatus");
+const message=document.getElementById("message");
+const submitBtn=document.getElementById("submitBtn");
+
+let activeCategory="All";
+let chosen=null;
+let currentUser=null;
+let currentBalance=0;
+let balanceLoaded=false;
+let submitting=false;
+
+
+function showMessage(text,success=false){
+ message.style.display="block";
+ message.style.color=success?"#8de0a6":"#ff9999";
+ message.textContent=text;
+}
+
+
+function render(){
+ list.innerHTML="";
+ const q=search.value.toLowerCase();
+
+ const items=data.filter(x=>{
+  const categoryMatch=activeCategory==="All"||
+   (activeCategory==="Crypto"&&x.t==="Crypto")||
+   (activeCategory==="UPI"&&x.t==="UPI")||
+   (activeCategory==="Pakistan"&&x.c==="Pakistan")||
+   (activeCategory==="International"&&x.t==="International");
+
+  return categoryMatch&&(x.n+" "+x.t+" "+x.c).toLowerCase().includes(q);
+ });
+
+ if(!items.length){
+  list.innerHTML='<div class="empty">No matching bank or wallet found.</div>';
+  return;
+ }
+
+ items.forEach(x=>{
+  const b=document.createElement("button");
+  b.className="method"+(chosen===x?" active":"");
+  b.type="button";
+
+  const logo=document.createElement("span");
+  logo.className="method-logo";
+  logo.textContent=x.l;
+
+  const info=document.createElement("span");
+
+  const name=document.createElement("div");
+  name.className="method-name";
+  name.textContent=x.n;
+
+  const type=document.createElement("div");
+  type.className="method-type";
+  type.textContent=x.c+" · "+x.t;
+
+  info.append(name,type);
+  b.append(logo,info);
+  b.onclick=()=>select(x);
+
+  list.appendChild(b);
+ });
+}
+
+
+document.querySelectorAll(".category button").forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll(".category button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  activeCategory=b.dataset.cat;
+  render();
+ };
+});
+
+search.addEventListener("input",render);
+
+
+function addInput(label,id,placeholder,type="text"){
+ const wrap=document.createElement("div");
+
+ const lab=document.createElement("label");
+ lab.textContent=label;
+
+ const inp=document.createElement("input");
+ inp.id=id;
+ inp.placeholder=placeholder;
+ inp.type=type;
+
+ if(type==="number"){
+  inp.min="0.01";
+  inp.step="0.01";
+ }
+
+ wrap.append(lab,inp);
+ fields.appendChild(wrap);
+}
+
+
+function addSelect(label,id,options){
+ const wrap=document.createElement("div");
+
+ const lab=document.createElement("label");
+ lab.textContent=label;
+
+ const sel=document.createElement("select");
+ sel.id=id;
+
+ options.forEach(x=>{
+  const op=document.createElement("option");
+  op.value=x;
+  op.textContent=x;
+  sel.appendChild(op);
+ });
+
+ wrap.append(lab,sel);
+ fields.appendChild(wrap);
+}
+
+
+function select(x){
+ chosen=x;
+ render();
+
+ detail.classList.remove("hidden");
+
+ document.getElementById("methodTitle").textContent=x.n+" Details";
+ document.getElementById("methodHint").textContent="Enter the correct receiving details for "+x.n+".";
+
+ fields.innerHTML="";
+ message.style.display="none";
+
+ addInput("Withdrawal Amount (USD)","withdrawAmount","Enter amount in USD","number");
+
+ if(x.k==="usdt"){
+  const network=x.n.replace("USDT ","");
+  addSelect("Network","network",[network]);
+  addInput("USDT Wallet Address","walletAddress","Paste your public USDT address");
+ }
+ else if(x.k==="crypto"){
+  addInput("Wallet Address","walletAddress","Paste your public wallet address");
+ }
+ else if(x.k==="upi"){
+  addInput("UPI ID","upiId","example@upi");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+ else if(x.k==="phone"){
+  addInput("Mobile Wallet Number","mobileNumber","+92 3XX XXXXXXX");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+ else if(x.k==="raast"){
+  addInput("Raast ID / Mobile Number","raastId","Enter Raast ID or mobile");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+ else if(x.k==="bank"){
+  addInput("Account Holder Name","holderName","Full name on bank account");
+  addInput("Account Number / IBAN","accountNumber","Enter account number or IBAN");
+  addInput("SWIFT / BIC Code","swiftCode","If required by your bank");
+  addInput("Bank Country","bankCountry",x.c);
+ }
+ else if(x.k==="email"){
+  addInput("Registered Email","walletEmail","Enter account email","email");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+ else if(x.k==="wise"){
+  addInput("Wise Email","walletEmail","Enter Wise email","email");
+  addInput("Account Holder Name","holderName","Registered full name");
+  addInput("IBAN / Account Number","accountNumber","Enter receiving account details");
+ }
+ else{
+  addInput("Bank / Wallet Name","customName","Enter payment method name");
+  addInput("Account / Wallet Details","customDetails","Enter receiving details");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+
+ detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+
+onAuthStateChanged(auth,user=>{
+
+ if(!user){
+  window.location.href="login.html";
+  return;
+ }
+
+ currentUser=user;
+
+ const userRef=doc(db,"users",user.uid);
+
+ onSnapshot(userRef,snapshot=>{
+
+  if(!snapshot.exists()){
+   balanceLoaded=false;
+   balanceStatus.textContent="Account profile not found.";
+   return;
+  }
+
+  const userData=snapshot.data();
+
+  currentBalance=Number(userData.balance||0);
+
+  if(!Number.isFinite(currentBalance)||currentBalance<0){
+   currentBalance=0;
+  }
+
+  balanceLoaded=true;
+
+  balanceElement.textContent="$"+currentBalance.toLocaleString("en-US",{
+   minimumFractionDigits:2,
+   maximumFractionDigits:2
+  });
+
+  balanceStatus.textContent="USD · Your available balance";
+
+ },error=>{
+  console.error(error);
+  balanceLoaded=false;
+  balanceStatus.textContent="Could not load balance. Please try again.";
+ });
+
+});
+
+
+submitBtn.onclick=async()=>{
+
+ if(submitting)return;
+
+ if(!currentUser){
+  showMessage("Please login first.");
+  return;
+ }
+
+ if(!balanceLoaded){
+  showMessage("Your balance is not loaded yet. Please try again.");
+  return;
+ }
+
+ if(!chosen){
+  showMessage("Please select a payment method first.");
+  return;
+ }
+
+ const amountInput=document.getElementById("withdrawAmount");
+ const amount=Number(amountInput.value);
+
+ if(!amountInput.value.trim()||!Number.isFinite(amount)||amount<=0){
+  showMessage("Please enter a valid withdrawal amount.");
+  amountInput.focus();
+  return;
+ }
+
+ if(amount>currentBalance){
+  showMessage("Insufficient balance. Your available balance is $"+currentBalance.toFixed(2));
+  return;
+ }
+
+ const all=fields.querySelectorAll("input,select");
+ const paymentDetails={};
+ let missing=false;
+
+ all.forEach(el=>{
+
+  if(!el.value.trim()){
+   el.style.borderColor="#e36b6b";
+   missing=true;
+  }else{
+   el.style.borderColor="#394862";
+
+   if(el.id!=="withdrawAmount"){
+    paymentDetails[el.id]=el.value.trim();
+   }
+  }
+
+ });
+
+ if(missing){
+  showMessage("Please complete all required details.");
+  return;
+ }
+
+ const confirmed=window.confirm(
+  "Submit withdrawal request for $"+amount.toFixed(2)+" using "+chosen.n+"?"
+ );
+
+ if(!confirmed)return;
+
+ submitting=true;
+ submitBtn.disabled=true;
+ submitBtn.textContent="SUBMITTING...";
+
+ try{
+
+  await addDoc(collection(db,"withdraws"),{
+
+   userId:currentUser.uid,
+   userEmail:currentUser.email||"",
+   amount:amount,
+   currency:"USD",
+   paymentMethod:chosen.n,
+   paymentCategory:chosen.t,
+   paymentDetails:paymentDetails,
+   status:"pending",
+   createdAt:serverTimestamp()
+
+  });
+
+  showMessage(
+   "Withdrawal request submitted successfully. Status: Pending Admin Approval.",
+   true
+  );
+
+  fields.querySelectorAll("input,select").forEach(el=>{
+   el.disabled=true;
+  });
+
+  submitBtn.textContent="REQUEST SUBMITTED";
+
+ }catch(error){
+
+  console.error("Withdrawal request error:",error);
+
+  showMessage(
+   "Request could not be submitted. Please try again after account security rules are configured."
+  );
+
+  submitting=false;
+  submitBtn.disabled=false;
+  submitBtn.textContent="SUBMIT WITHDRAWAL REQUEST";
+
+ }
+
+};
+
+
+render();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Customer Support</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080d1c;color:#fff;padding-bottom:85px}
+header{height:65px;background:#10182c;border-bottom:1px solid #b89545;display:flex;align-items:center;justify-content:space-between;padding:0 17px}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#edca70}
+.logo span{color:#fff}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f6df99,#bd8c2d);color:#11182a;display:grid;place-items:center;font-weight:bold}
+.container{max-width:520px;margin:auto;padding:17px}
+h2{font-size:22px;margin:8px 0}
+.sub{font-size:12px;color:#9caac0;line-height:1.6}
+.card{margin-top:17px;padding:16px;border-radius:15px;background:#111a30;border:1px solid #293954}
+.card h3{font-size:16px;margin-bottom:7px}
+.desc{font-size:11px;color:#9caac0;line-height:1.6}
+.telegram{display:flex;align-items:center;gap:12px;margin-top:14px;padding:13px;border-radius:12px;background:#102c43;border:1px solid #28658b;text-decoration:none;color:#fff}
+.t-icon{width:42px;height:42px;border-radius:50%;background:#239bd2;display:grid;place-items:center;font-size:21px}
+.t-name{font-size:13px;font-weight:bold}
+.t-user{font-size:11px;color:#a9c6d8;margin-top:4px}
+.arrow{margin-left:auto;color:#78d1ff;font-size:21px}
+.chat-status{display:flex;align-items:center;gap:7px;font-size:11px;color:#91ddb2;margin-top:12px}
+.dot{height:8px;width:8px;border-radius:50%;background:#45cb85}
+.chat-window{margin-top:15px;background:#0a1326;border:1px solid #34435e;border-radius:13px;overflow:hidden}
+.chat-head{padding:13px;background:#18243a;display:flex;align-items:center;gap:10px}
+.support-avatar{width:37px;height:37px;border-radius:50%;background:linear-gradient(135deg,#f6df99,#bd8c2d);display:grid;place-items:center;color:#11182a;font-weight:bold}
+.chat-head strong{font-size:13px}
+.chat-head small{display:block;color:#9caac0;font-size:10px;margin-top:4px}
+.chat-messages{height:300px;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:12px}
+.welcome{font-size:11px;color:#9caac0;text-align:center;padding:12px;line-height:1.6}
+.message{max-width:85%;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.message.user{align-self:flex-end;background:#51432a;border:1px solid #92753a;border-bottom-right-radius:3px}
+.message.admin{align-self:flex-start;background:#1b2b45;border:1px solid #344c6d;border-bottom-left-radius:3px}
+.message small{display:block;font-size:9px;color:#c2c9d5;margin-top:5px;text-align:right}
+.message-image{display:block;width:100%;max-width:230px;max-height:230px;object-fit:contain;border-radius:8px;margin-top:5px;background:#080d1c}
+.image-link{display:block}
+.chat-compose{padding:12px;border-top:1px solid #34435e;background:#111a30}
+.selected-file{font-size:10px;color:#e6c66f;margin-bottom:8px;overflow-wrap:anywhere}
+.compose-row{display:flex;align-items:center;gap:8px}
+.attach-btn{width:42px;height:42px;min-width:42px;border:1px solid #52617b;border-radius:10px;background:#202d43;color:#e8ca78;font-size:20px;display:grid;place-items:center;cursor:pointer}
+#messageInput{flex:1;min-width:0;height:42px;border:1px solid #394862;border-radius:10px;background:#0a1326;color:#fff;padding:10px;font-size:12px;outline:none}
+.send-btn{height:42px;padding:0 15px;border:0;border-radius:10px;background:linear-gradient(120deg,#f6df9a,#c69a38);color:#11182a;font-weight:bold}
+.send-btn:disabled{opacity:.6}
+#fileInput{display:none}
+.faq{margin-top:11px;padding:12px;border-radius:10px;background:#0b1428;border:1px solid #2e3d56}
+.faq strong{font-size:12px}
+.faq p{font-size:11px;color:#9caac0;margin-top:6px;line-height:1.5}
+.note{margin-top:13px;padding:12px;background:#1c2940;border-radius:10px;color:#c0ccdc;font-size:11px;line-height:1.6}
+.bottom{position:fixed;bottom:0;left:0;width:100%;background:#10182c;border-top:1px solid #394862;display:flex;justify-content:space-around;padding:12px 3px;z-index:10}
+.bottom a{font-size:10px;color:#aab6ca;text-decoration:none;text-align:center}
+.bottom a.active{color:#f1ce72}
+.bottom span{display:block;font-size:18px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ALI<span>BABA</span></div>
+ <div class="avatar">A</div>
+</header>
+
+<main class="container">
+ <h2>Customer Support</h2>
+ <p class="sub">Contact our support team whenever you need help.</p>
+
+ <div class="card">
+  <h3>Telegram Support</h3>
+  <p class="desc">You can also contact our support team directly on Telegram.</p>
+  <a class="telegram" href="https://t.me/Suprt127" target="_blank" rel="noopener">
+   <div class="t-icon">➤</div>
+   <div>
+    <div class="t-name">Chat on Telegram</div>
+    <div class="t-user">@Suprt127</div>
+   </div>
+   <div class="arrow">›</div>
+  </a>
+ </div>
+
+ <div class="card">
+  <h3>Alibaba Live Chat</h3>
+  <p class="desc">Send a message to our support team directly from your account.</p>
+  <div class="chat-status"><span class="dot"></span><span>Live Chat Support</span></div>
+  <div class="chat-window">
+   <div class="chat-head">
+    <div class="support-avatar">A</div>
+    <div>
+     <strong>Alibaba Customer Service</strong>
+     <small id="chatStatus">Connecting...</small>
+    </div>
+   </div>
+   <div class="chat-messages" id="chatMessages">
+    <div class="welcome">Loading conversation...</div>
+   </div>
+   <div class="chat-compose">
+    <div class="selected-file" id="fileName"></div>
+    <div class="compose-row">
+     <label for="fileInput" class="attach-btn" title="Attach image">＋</label>
+     <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif">
+     <input type="text" id="messageInput" placeholder="Write your message..." maxlength="2000">
+     <button class="send-btn" id="sendBtn">Send</button>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Frequently Asked Questions</h3>
+  <div class="faq">
+   <strong>How can I withdraw money?</strong>
+   <p>Open Withdraw, select your bank or wallet and enter the required details.</p>
+  </div>
+  <div class="faq">
+   <strong>How can I report a payment problem?</strong>
+   <p>Send a message in Live Chat and attach a screenshot if needed.</p>
+  </div>
+  <div class="faq">
+   <strong>Where can I see my completed tasks?</strong>
+   <p>Open the Orders page to view your completed task history.</p>
+  </div>
+ </div>
+
+ <div class="note">
+  <b>Security reminder:</b> Never share your password, OTP, bank PIN, crypto recovery phrase or private key with anyone.
+ </div>
+</main>
+
+<nav class="bottom">
+ <a href="dashboard.html"><span>⌂</span>Home</a>
+ <a href="recharge.html"><span>＋</span>Recharge</a>
+ <a href="orders.html"><span>▤</span>Orders</a>
+ <a href="withdraw.html"><span>↗</span>Withdraw</a>
+ <a href="profile.html"><span>●</span>Profile</a>
+</nav>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+ collection,query,where,onSnapshot,addDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const CLOUD_NAME="wqiplyqy";
+const UPLOAD_PRESET="alibaba_free";
+const MAX_IMAGE_SIZE=5*1024*1024;
+
+const messages=document.getElementById("chatMessages");
+const input=document.getElementById("messageInput");
+const fileInput=document.getElementById("fileInput");
+const fileName=document.getElementById("fileName");
+const sendBtn=document.getElementById("sendBtn");
+const chatStatus=document.getElementById("chatStatus");
+
+let currentUser=null;
+let selectedFile=null;
+let sending=false;
+let unsubscribeMessages=null;
+
+function showWelcome(text){
+ messages.innerHTML="";
+ const welcome=document.createElement("div");
+ welcome.className="welcome";
+ welcome.textContent=text;
+ messages.appendChild(welcome);
+}
+
+function showMessage(item){
+ const bubble=document.createElement("div");
+ bubble.className="message "+(item.sender==="user"?"user":"admin");
+
+ if(item.message){
+  const content=document.createElement("div");
+  content.textContent=item.message;
+  bubble.appendChild(content);
+ }
+
+ if(item.imageUrl){
+  const link=document.createElement("a");
+  link.href=item.imageUrl;
+  link.target="_blank";
+  link.rel="noopener";
+  link.className="image-link";
+
+  const img=document.createElement("img");
+  img.src=item.imageUrl;
+  img.alt="Chat image";
+  img.className="message-image";
+  img.loading="lazy";
+  link.appendChild(img);
+  bubble.appendChild(link);
+ }
+
+ const time=document.createElement("small");
+ time.textContent=item.createdAt?.toDate
+  ?item.createdAt.toDate().toLocaleString()
+  :"Sending...";
+ bubble.appendChild(time);
+ messages.appendChild(bubble);
+}
+
+fileInput.addEventListener("change",()=>{
+ selectedFile=fileInput.files[0]||null;
+
+ if(!selectedFile){
+  fileName.textContent="";
+  return;
+ }
+
+ if(!selectedFile.type.startsWith("image/")){
+  alert("Please select an image only.");
+  fileInput.value="";
+  selectedFile=null;
+  fileName.textContent="";
+  return;
+ }
+
+ if(selectedFile.size>MAX_IMAGE_SIZE){
+  alert("Image size 5 MB se kam honi chahiye.");
+  fileInput.value="";
+  selectedFile=null;
+  fileName.textContent="";
+  return;
+ }
+
+ fileName.textContent="Selected image: "+selectedFile.name;
+});
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+
+ currentUser=user;
+ chatStatus.textContent="Connected to your account";
+
+ if(unsubscribeMessages)unsubscribeMessages();
+
+ const chatQuery=query(
+  collection(db,"supportMessages"),
+  where("userId","==",user.uid)
+ );
+
+ unsubscribeMessages=onSnapshot(chatQuery,snapshot=>{
+  const allMessages=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+  allMessages.sort((a,b)=>(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));
+
+  messages.innerHTML="";
+
+  if(!allMessages.length){
+   showWelcome("Welcome to Alibaba Support! Write your question below. Our support team will reply here.");
+  }else{
+   allMessages.forEach(showMessage);
+  }
+
+  messages.scrollTop=messages.scrollHeight;
+ },error=>{
+  console.error("Chat loading error:",error);
+  chatStatus.textContent="Unable to load messages";
+  showWelcome("Chat could not load. Please check Firebase Firestore Rules and try again.");
+ });
+});
+
+async function uploadImage(file){
+ const formData=new FormData();
+ formData.append("file",file);
+ formData.append("upload_preset",UPLOAD_PRESET);
+
+ const response=await fetch(
+  `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+  {method:"POST",body:formData}
+ );
+
+ const result=await response.json();
+
+ if(!response.ok){
+  throw new Error(result.error?.message||"Image upload failed.");
+ }
+
+ if(!result.secure_url){
+  throw new Error("Cloudinary did not return an image URL.");
+ }
+
+ return result.secure_url;
+}
+
+async function sendMessage(){
+ const text=input.value.trim();
+ const file=selectedFile;
+
+ if(!currentUser){
+  alert("Please login first.");
+  return;
+ }
+
+ if(!text&&!file){
+  alert("Message likhein ya image select karein.");
+  return;
+ }
+
+ if(sending)return;
+
+ sending=true;
+ sendBtn.disabled=true;
+ sendBtn.textContent="Sending...";
+
+ try{
+  let imageUrl="";
+
+  if(file){
+   sendBtn.textContent="Uploading...";
+   imageUrl=await uploadImage(file);
+  }
+
+  sendBtn.textContent="Saving...";
+
+  await addDoc(collection(db,"supportMessages"),{
+   userId:currentUser.uid,
+   userEmail:currentUser.email||"",
+   message:text||"Image",
+   sender:"user",
+   ...(imageUrl?{
+    imageUrl,
+    imageName:file.name,
+    imageType:file.type
+   }:{}),
+   createdAt:serverTimestamp()
+  });
+
+  input.value="";
+  fileInput.value="";
+  selectedFile=null;
+  fileName.textContent="";
+  input.focus();
+
+ }catch(error){
+  console.error("Message send error:",error);
+
+  if(error.code==="permission-denied"){
+   alert("Image/message Firestore Rules mein allowed nahi. Rules update karne honge.");
+  }else{
+   alert("Upload failed: "+error.message);
+  }
+ }finally{
+  sending=false;
+  sendBtn.disabled=false;
+  sendBtn.textContent="Send";
+ }
+}
+
+sendBtn.addEventListener("click",sendMessage);
+
+input.addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  event.preventDefault();
+  sendMessage();
+ }
+});
+</script>
+</body>
+</html>

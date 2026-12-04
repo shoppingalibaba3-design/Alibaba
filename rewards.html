@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Rewards - Alibaba</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080d1c;color:#fff}
+header{padding:16px 18px;background:#101a30;border-bottom:1px solid #b99a4a;display:flex;align-items:center;gap:12px}
+.back{color:#e9c76b;text-decoration:none;font-size:24px}
+.logo{font-size:21px;font-weight:bold;color:#f2d47d;letter-spacing:1px}
+.container{max-width:750px;margin:auto;padding:20px 15px 40px}
+.heading{margin-bottom:17px}
+.heading h1{font-size:24px;color:#f1d27b;margin-bottom:7px}
+.heading p{font-size:12px;color:#aebbd0;line-height:1.6}
+.hero{background:linear-gradient(135deg,#25204a,#142b48,#183d43);border:1px solid #a78a48;border-radius:16px;padding:22px;text-align:center;margin-bottom:16px}
+.gift{font-size:48px;margin-bottom:10px}
+.hero h2{font-size:20px;color:#f5d987;margin-bottom:7px}
+.hero p{font-size:12px;color:#d0d8e8;line-height:1.6}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}
+.stat{background:#111a2d;border:1px solid #293750;border-radius:12px;padding:14px;display:flex;align-items:center;gap:10px}
+.icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.gold{background:#493d20}
+.green{background:#153e32}
+.purple{background:#35274e}
+.blue{background:#193b52}
+.stat small{font-size:10px;color:#aebbd0}
+.stat h3{font-size:18px;color:#f1d27b;margin-top:6px}
+.card{background:#111a2d;border:1px solid #293750;border-radius:13px;padding:17px;margin-bottom:14px}
+.card h2{font-size:16px;color:#f1d27b;margin-bottom:14px}
+.reward{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #293750}
+.reward:last-child{border-bottom:0}
+.reward-icon{width:43px;height:43px;border-radius:12px;background:#202b43;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.reward-info{flex:1}
+.reward-info strong{display:block;font-size:13px;margin-bottom:5px}
+.reward-info small{font-size:11px;color:#9eacc1;line-height:1.5}
+.tag{font-size:10px;color:#d9bd70;background:#302b1d;padding:6px 9px;border-radius:15px;white-space:nowrap}
+.progress-bg{height:9px;background:#293750;border-radius:10px;overflow:hidden;margin:12px 0 8px}
+.progress{height:100%;width:0%;background:linear-gradient(90deg,#d6ae51,#ffe6a0);border-radius:10px}
+.progress-text{font-size:11px;color:#aebbd0;display:flex;justify-content:space-between}
+.empty{text-align:center;padding:20px 10px}
+.empty div{font-size:37px;margin-bottom:10px}
+.empty strong{font-size:13px}
+.empty p{font-size:11px;color:#9eacc1;margin-top:7px;line-height:1.6}
+.footer{text-align:center;color:#8996aa;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="dashboard.html">‹</a>
+<div class="logo">ALIBABA</div>
+</header>
+
+<main class="container">
+
+<div class="heading">
+<h1>🎁 My Rewards</h1>
+<p>🏆 View your rewards, achievements and bonus activity.</p>
+</div>
+
+<section class="hero">
+<div class="gift">🎁</div>
+<h2>Your Rewards Center</h2>
+<p>Complete eligible activities and explore the rewards available on your account.</p>
+</section>
+
+<div class="stats">
+<div class="stat">
+<div class="icon gold">🏆</div>
+<div>
+<small>Total Rewards</small>
+<h3 id="totalRewards">0</h3>
+</div>
+</div>
+<div class="stat">
+<div class="icon green">💵</div>
+<div>
+<small>Reward Value</small>
+<h3 id="rewardValue">$0.00</h3>
+</div>
+</div>
+<div class="stat">
+<div class="icon purple">🎖️</div>
+<div>
+<small>Achievements</small>
+<h3 id="achievements">0</h3>
+</div>
+</div>
+<div class="stat">
+<div class="icon blue">🎯</div>
+<div>
+<small>VIP Level</small>
+<h3 id="vipLevel">VIP 1</h3>
+</div>
+</div>
+</div>
+
+<section class="card">
+<h2>⭐ Next VIP Achievement</h2>
+<div class="progress-bg">
+<div class="progress" id="vipProgress"></div>
+</div>
+<div class="progress-text">
+<span id="taskProgress">0 tasks completed</span>
+<span id="nextLevel">10 tasks for VIP 2</span>
+</div>
+</section>
+
+<section class="card">
+<h2>🎁 Available Reward Categories</h2>
+
+<div class="reward">
+<div class="reward-icon">📋</div>
+<div class="reward-info">
+<strong>Task Rewards</strong>
+<small>Rewards recorded from eligible completed tasks.</small>
+</div>
+<span class="tag">Task Based</span>
+</div>
+
+<div class="reward">
+<div class="reward-icon">👑</div>
+<div class="reward-info">
+<strong>VIP Achievements</strong>
+<small>Track your VIP progress and level achievements.</small>
+</div>
+<span class="tag">Levels</span>
+</div>
+
+<div class="reward">
+<div class="reward-icon">🤝</div>
+<div class="reward-info">
+<strong>Referral Rewards</strong>
+<small>Referral rewards, if offered under official program rules.</small>
+</div>
+<span class="tag">Referral</span>
+</div>
+</section>
+
+<section class="card">
+<h2>📜 Reward History</h2>
+<div class="empty">
+<div>🎊</div>
+<strong>No Rewards Yet</strong>
+<p>Your confirmed reward records will appear here when available.</p>
+</div>
+</section>
+
+<div class="footer">© 2026 Alibaba. All rights reserved.</div>
+
+</main>
+
+<script>
+// Demo values. Real values Firebase integration ke baad load honge.
+const completedTasks = 0;
+const totalRewards = 0;
+const rewardValue = 0;
+const achievements = 0;
+const vipLevel = Math.floor(completedTasks / 10) + 1;
+const progress = completedTasks % 10 * 10;
+
+document.getElementById("totalRewards").textContent = totalRewards;
+document.getElementById("rewardValue").textContent = "$" + rewardValue.toFixed(2);
+document.getElementById("achievements").textContent = achievements;
+document.getElementById("vipLevel").textContent = "VIP " + vipLevel;
+document.getElementById("vipProgress").style.width = progress + "%";
+document.getElementById("taskProgress").textContent = completedTasks + " tasks completed";
+document.getElementById("nextLevel").textContent = (10 - completedTasks % 10) + " tasks for next VIP";
+</script>
+
+</body>
+</html>

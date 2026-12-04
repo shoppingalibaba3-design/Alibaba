@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Notifications</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#071126;color:#fff;padding-bottom:85px}
+header{height:62px;background:#101d3a;border-bottom:1px solid #b99542;display:flex;align-items:center;justify-content:space-between;padding:0 15px}
+.logo{font-size:20px;font-weight:900;color:#ffdc79;letter-spacing:1.5px}
+.back{color:#f6d778;text-decoration:none;font-size:13px}
+.container{max-width:540px;margin:auto;padding:15px}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:19px;background:linear-gradient(125deg,#253d83,#592b91,#9b397a);border:1px solid #a58aff;display:flex;align-items:center;gap:10px}
+.hero-text{flex:1}
+.hero h1{font-size:23px;color:#fff0a5}
+.hero p{font-size:11px;color:#e5e4ff;line-height:1.5;margin-top:8px}
+.hero-art{width:105px;flex-shrink:0}
+.hero-art svg{width:100%;filter:drop-shadow(0 5px 9px #0006)}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{padding:13px;border-radius:12px;background:linear-gradient(135deg,#152b53,#111e39);border:1px solid #39517e}
+.stat small{font-size:10px;color:#b9c8e1}
+.stat strong{display:block;font-size:21px;color:#ffdc79;margin-top:6px}
+.filters{display:flex;gap:7px;margin:18px 0 13px;overflow-x:auto}
+.filters button{flex:1;min-width:65px;border:1px solid #3c5072;border-radius:20px;background:#13223e;color:#c3d0e4;padding:9px 10px;font-size:11px}
+.filters button.active{background:linear-gradient(120deg,#ffe58e,#bd8c34);color:#17120a;border-color:#ffe58e;font-weight:bold}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px}
+.section-title h3{font-size:14px;color:#ffdc79}
+.section-title span{font-size:10px;color:#9dabc4}
+.notice{display:flex;gap:11px;padding:14px;margin-bottom:10px;background:#111f3b;border:1px solid var(--edge);border-radius:13px}
+.notice-icon{width:42px;height:42px;flex-shrink:0;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:21px}
+.notice-content{flex:1;min-width:0}
+.notice-content h4{font-size:12px;color:var(--title);margin:2px 0 6px}
+.notice-content p{font-size:10px;color:#b7c5dc;line-height:1.55}
+.notice-content small{display:block;color:#8294b4;font-size:9px;margin-top:9px}
+.notice.new{background:#182846;border-color:#9c7a36}
+.dot{width:7px;height:7px;background:#ffca53;border-radius:50%;display:inline-block;margin-left:4px}
+.empty{text-align:center;padding:25px 10px;color:#9eacc5;font-size:11px;line-height:1.6}
+.clear{border:0;background:transparent;color:#f4d37e;font-size:10px}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#101a33;border-top:1px solid #9b7b38;display:flex;justify-content:space-around;padding:10px 2px;z-index:5}
+nav a{text-decoration:none;color:#aab8d1;font-size:10px;text-align:center;flex:1}
+nav a b{display:block;font-size:19px;margin-bottom:4px}
+nav a.active{color:#ffda78}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="dashboard.html">‹ Back</a>
+<div class="logo">✦ ALIBABA ✦</div>
+<a class="back" href="support.html">Support</a>
+</header>
+
+<div class="container">
+
+<div class="hero">
+<div class="hero-text">
+<h1>Notifications</h1>
+<p>Stay updated with your account, tasks and important announcements.</p>
+</div>
+<div class="hero-art">
+<svg viewBox="0 0 130 140" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bell" x2="0" y2="1"><stop stop-color="#fff3a5"/><stop offset="1" stop-color="#f2a72e"/></linearGradient>
+</defs>
+<circle cx="65" cy="68" r="57" fill="#ffffff16"/>
+<path d="M34 94 Q43 82 42 55 Q42 20 65 20 Q88 20 88 55 Q87 82 96 94Z" fill="url(#bell)" stroke="#fff4bd" stroke-width="3"/>
+<path d="M27 96 Q65 107 103 96" fill="none" stroke="#ffe5a0" stroke-width="7" stroke-linecap="round"/>
+<circle cx="65" cy="111" r="8" fill="#ffe58c"/>
+<path d="M65 7 L69 17 L80 21 L69 25 L65 36 L61 25 L50 21 L61 17Z" fill="#fff"/>
+<circle cx="104" cy="37" r="5" fill="#ffdf78"/>
+<circle cx="25" cy="48" r="4" fill="#72e5ff"/>
+</svg>
+</div>
+</div>
+
+<div class="summary">
+<div class="stat"><small>All Notifications</small><strong id="totalCount">3</strong></div>
+<div class="stat"><small>Unread</small><strong id="unreadCount">3</strong></div>
+</div>
+
+<div class="filters">
+<button class="active" onclick="filterNotices('all',this)">All</button>
+<button onclick="filterNotices('unread',this)">Unread</button>
+<button onclick="filterNotices('account',this)">Account</button>
+<button onclick="filterNotices('tasks',this)">Tasks</button>
+</div>
+
+<div class="section-title">
+<h3>Recent Updates</h3>
+<button class="clear" onclick="markAllRead()">MARK ALL READ</button>
+</div>
+
+<div id="noticeList"></div>
+
+</div>
+
+<nav>
+<a href="dashboard.html"><b>⌂</b>Home</a>
+<a href="recharge.html"><b>＋</b>Recharge</a>
+<a href="orders.html"><b>▤</b>Orders</a>
+<a href="withdraw.html"><b>⇧</b>Withdraw</a>
+<a href="profile.html"><b>◉</b>Profile</a>
+</nav>
+
+<script>
+const notices=[
+{
+id:1,type:"account",icon:"👑",title:"Welcome to Alibaba",
+message:"Welcome to your Alibaba account. Explore your dashboard and profile settings.",
+time:"Demo announcement",read:false,
+edge:"#d7ad4b",bg:"#55401b",color:"#ffe18a"
+},
+{
+id:2,type:"tasks",icon:"📋",title:"Task Center",
+message:"Your task center will display available tasks and completed task updates here.",
+time:"Demo announcement",read:false,
+edge:"#3aabef",bg:"#163c65",color:"#9cdeff"
+},
+{
+id:3,type:"account",icon:"🔔",title:"Account Notifications",
+message:"Important account and service announcements will appear in this section.",
+time:"Demo announcement",read:false,
+edge:"#bb78ed",bg:"#49235e",color:"#e4b7ff"
+}
+];
+
+function updateCounts(){
+document.getElementById("totalCount").innerText=notices.length;
+document.getElementById("unreadCount").innerText=notices.filter(n=>!n.read).length;
+}
+
+function renderNotices(type="all"){
+const list=document.getElementById("noticeList");
+const filtered=notices.filter(n=>{
+if(type==="unread")return !n.read;
+if(type==="account"||type==="tasks")return n.type===type;
+return true;
+});
+if(!filtered.length){
+list.innerHTML='<div class="empty">No notifications in this category.</div>';
+return;
+}
+list.innerHTML=filtered.map(n=>`
+<div class="notice ${n.read?"":"new"}" style="--edge:${n.edge};--bg:${n.bg};--title:${n.color}">
+<div class="notice-icon">${n.icon}</div>
+<div class="notice-content">
+<h4>${n.title}${n.read?"":'<span class="dot"></span>'}</h4>
+<p>${n.message}</p>
+<small>${n.time}</small>
+</div>
+</div>
+`).join("");
+updateCounts();
+}
+
+function filterNotices(type,button){
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderNotices(type);
+}
+
+function markAllRead(){
+notices.forEach(n=>n.read=true);
+renderNotices(document.querySelector(".filters button.active").innerText.toLowerCase());
+}
+
+renderNotices();
+</script>
+
+</body>
+</html>

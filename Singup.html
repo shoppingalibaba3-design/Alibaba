@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Signup</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+min-height:100vh;
+background:linear-gradient(135deg,#080d18,#172238,#080d18);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+color:white;
+}
+
+.container{width:100%;max-width:380px}
+
+.logo{
+text-align:center;
+font-size:28px;
+font-weight:900;
+letter-spacing:2px;
+color:#f4c85e;
+margin-bottom:7px;
+}
+
+.logo span{color:white}
+
+.subtitle{
+text-align:center;
+font-size:13px;
+color:#aab5c8;
+margin-bottom:22px;
+}
+
+.card{
+background:linear-gradient(145deg,#1b2940,#111a2b);
+border:1px solid #786033;
+border-radius:17px;
+padding:25px 22px;
+box-shadow:0 15px 40px #0007;
+}
+
+.card h2{
+text-align:center;
+font-size:23px;
+margin-bottom:7px;
+}
+
+.desc{
+text-align:center;
+color:#aab5c8;
+font-size:12px;
+margin-bottom:23px;
+}
+
+.field{margin-bottom:15px}
+
+label{
+display:block;
+font-size:12px;
+color:#e9cb83;
+margin-bottom:7px;
+}
+
+input{
+width:100%;
+height:45px;
+border-radius:9px;
+border:1px solid #35445e;
+background:#0c1525;
+padding:0 13px;
+color:white;
+font-size:14px;
+outline:none;
+}
+
+input:focus{
+border-color:#e8bd56;
+box-shadow:0 0 0 2px #e8bd5618;
+}
+
+input::placeholder{color:#78869c}
+
+button{
+width:100%;
+height:47px;
+border:0;
+border-radius:9px;
+margin-top:7px;
+background:linear-gradient(110deg,#ffe49a,#d8a52e);
+color:#171b24;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:disabled{opacity:.65;cursor:not-allowed}
+
+.login{
+text-align:center;
+margin-top:20px;
+font-size:13px;
+color:#aab5c8;
+}
+
+a{
+color:#f4ca64;
+text-decoration:none;
+font-weight:bold;
+}
+
+.footer{
+text-align:center;
+font-size:11px;
+color:#77849a;
+margin-top:18px;
+}
+
+#status{
+display:none;
+font-size:12px;
+line-height:1.5;
+padding:11px;
+border-radius:8px;
+margin-top:14px;
+text-align:center;
+}
+
+#status.error{
+display:block;
+color:#ffb4b4;
+background:#4a2028;
+border:1px solid #91434b;
+}
+
+#status.success{
+display:block;
+color:#a6f3d9;
+background:#174c40;
+border:1px solid #43b894;
+}
+
+@media(max-width:380px){
+.card{padding:22px 17px}
+.logo{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">ALIBABA<span>.</span></div>
+
+<div class="subtitle">
+Welcome to Your Premium Platform
+</div>
+
+<div class="card">
+
+<h2>Create Account</h2>
+
+<p class="desc">Register to get started</p>
+
+<form id="signupForm">
+
+<div class="field">
+<label>Full Name</label>
+<input type="text" id="name"
+placeholder="Enter your full name"
+autocomplete="name" required>
+</div>
+
+<div class="field">
+<label>Email Address</label>
+<input type="email" id="email"
+placeholder="Enter your email"
+autocomplete="email" required>
+</div>
+
+<div class="field">
+<label>Password</label>
+<input type="password" id="password"
+placeholder="Create password"
+minlength="8"
+autocomplete="new-password" required>
+</div>
+
+<div class="field">
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword"
+placeholder="Confirm password"
+minlength="8"
+autocomplete="new-password" required>
+</div>
+
+<button type="submit" id="signupBtn">
+CREATE ACCOUNT →
+</button>
+
+<div id="status" role="status" aria-live="polite"></div>
+
+</form>
+
+<div class="login">
+Already have an account?
+<a href="login.html">Login</a>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Alibaba. All Rights Reserved.
+</div>
+
+</div>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+  createUserWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const form = document.getElementById("signupForm");
+const button = document.getElementById("signupBtn");
+const statusBox = document.getElementById("status");
+
+function showStatus(message,type){
+  statusBox.textContent = message;
+  statusBox.className = type;
+}
+
+function getErrorMessage(error){
+  const code = error.code || "";
+
+  if(code === "auth/email-already-in-use")
+    return "This email is already registered. Please login.";
+
+  if(code === "auth/invalid-email")
+    return "Please enter a valid email address.";
+
+  if(code === "auth/weak-password")
+    return "Please choose a stronger password.";
+
+  if(code === "auth/network-request-failed")
+    return "Network error. Please check your internet.";
+
+  if(code === "auth/too-many-requests")
+    return "Too many attempts. Please try again later.";
+
+  if(code === "auth/operation-not-allowed")
+    return "Email and Password signup is not enabled.";
+
+  return "Something went wrong. Please try again.";
+}
+
+form.addEventListener("submit", async function(e){
+
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if(name.length < 2){
+    showStatus("Please enter your full name.","error");
+    return;
+  }
+
+  if(password.length < 8){
+    showStatus("Password must contain at least 8 characters.","error");
+    return;
+  }
+
+  if(password !== confirmPassword){
+    showStatus("Passwords do not match!","error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "CREATING ACCOUNT...";
+  statusBox.style.display = "none";
+
+  let userCredential = null;
+
+  try{
+
+    // Create Firebase Authentication account
+    userCredential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const user = userCredential.user;
+
+    // Save user's display name
+    await updateProfile(user,{
+      displayName: name
+    });
+
+    // Create user's Firestore profile
+    await setDoc(doc(db,"users",user.uid),{
+      uid: user.uid,
+      name: name,
+      email: email,
+      balance: 0,
+      profit: 0,
+      completedTasks: 0,
+      createdAt: serverTimestamp()
+    });
+
+    showStatus("Account created successfully! Opening your dashboard...","success");
+
+    button.textContent = "ACCOUNT CREATED";
+
+    setTimeout(()=>{
+      window.location.href = "dashboard.html";
+    },1200);
+
+  }catch(error){
+
+    console.error("Signup error:",error);
+
+    if(userCredential && error.code === "permission-denied"){
+      showStatus(
+        "Your login account was created, but the profile could not be saved. Database security rules need to be configured. Do not create another account with this email.",
+        "error"
+      );
+    }else if(userCredential){
+      showStatus(
+        "Your login account was created, but profile setup failed. Please contact support before trying again.",
+        "error"
+      );
+    }else{
+      showStatus(getErrorMessage(error),"error");
+    }
+
+    button.disabled = false;
+    button.textContent = "CREATE ACCOUNT →";
+  }
+
+});
+
+</script>
+
+</body>
+</html>

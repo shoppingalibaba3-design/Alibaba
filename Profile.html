@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Premium Profile</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080f20;color:#fff;padding-bottom:85px}
+header{height:62px;background:#101b32;border-bottom:1px solid #b99542;display:flex;align-items:center;justify-content:space-between;padding:0 17px}
+.logo{font-size:21px;font-weight:900;color:#e9c66b;letter-spacing:1.5px}
+.back{color:#e9c66b;text-decoration:none;font-size:13px}
+.container{max-width:520px;margin:auto;padding:16px}
+.hero{background:linear-gradient(145deg,#263858,#111a2d 70%);border:1px solid #a88743;border-radius:20px;padding:24px 16px 19px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#e5bd5b12;top:-100px;right:-55px}
+.crown{color:#f5d982;font-size:25px;margin-bottom:12px}
+.avatar-wrap{width:112px;height:112px;margin:0 auto 13px;position:relative}
+.avatar{width:112px;height:112px;border-radius:50%;border:3px solid #e9c66b;padding:4px;background:#182743;object-fit:cover}
+.camera{position:absolute;bottom:2px;right:0;width:33px;height:33px;border-radius:50%;background:#e9c66b;color:#111;display:flex;align-items:center;justify-content:center;border:3px solid #17243a;font-size:16px;cursor:pointer}
+#photoInput{display:none}
+.name{font-size:21px;font-weight:bold;margin-top:5px}
+.email{font-size:12px;color:#aebbd0;margin-top:7px}
+.level-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f5df9a,#b88c36);color:#18130a;padding:8px 18px;border-radius:30px;font-size:12px;font-weight:900;margin-top:15px;box-shadow:0 4px 15px #d6ad4a30}
+.level-card{margin-top:18px;background:#0d172b;border:1px solid #66542e;border-radius:12px;padding:13px;text-align:left}
+.level-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.level-top strong{color:#f1d17c}
+.progress{height:8px;background:#2a3850;border-radius:20px;margin-top:12px;overflow:hidden}
+.progress-fill{width:0%;height:100%;background:linear-gradient(90deg,#b88c36,#ffe49a);border-radius:20px}
+.level-caption{font-size:10px;color:#9eabc0;margin-top:8px}
+.section{background:#111d33;border:1px solid #2b3b57;border-radius:15px;padding:16px;margin-top:15px}
+.section-title{font-size:14px;color:#e9c66b;font-weight:bold;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.info{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #283650;font-size:12px}
+.info:last-child{border:0}
+.info span:first-child{color:#aebbd0}
+.info span:last-child{font-weight:bold;text-align:right;overflow-wrap:anywhere}
+.field{margin-bottom:13px}
+label{display:block;font-size:11px;color:#b9c5d7;margin-bottom:7px}
+input[type=text]{width:100%;padding:12px;background:#091326;border:1px solid #35445f;border-radius:9px;color:white;font-size:13px;outline:none}
+.btn{width:100%;padding:12px;border:0;border-radius:9px;background:linear-gradient(135deg,#f3d98c,#b98c36);color:#111;font-weight:bold;font-size:13px;cursor:pointer}
+.menu a{display:flex;align-items:center;justify-content:space-between;padding:14px 3px;border-bottom:1px solid #293650;text-decoration:none;color:#fff;font-size:12px}
+.menu a:last-child{border:0}
+.menu a span:last-child{color:#e9c66b;font-size:17px}
+.logout{width:100%;margin-top:16px;padding:13px;background:#2b1720;border:1px solid #713443;border-radius:10px;color:#ff9ca8;font-weight:bold}
+.note{font-size:10px;color:#8999b2;margin-top:10px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#101a2e;border-top:1px solid #806a39;display:flex;justify-content:space-around;padding:11px 3px;z-index:5}
+nav a{text-decoration:none;color:#aab4c7;font-size:10px;text-align:center}
+nav a b{display:block;font-size:18px;margin-bottom:4px}
+nav a.active{color:#e9c66b}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ALIBABA</div>
+<a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
+<div class="container">
+
+<div class="hero">
+<div class="crown">♛</div>
+
+<div class="avatar-wrap">
+<img class="avatar" id="profilePhoto"
+src="https://placehold.co/200x200/182743/e9c66b?text=DP"
+alt="Profile Picture">
+<label class="camera" for="photoInput">📷</label>
+<input type="file" id="photoInput" accept="image/*">
+</div>
+
+<div class="name" id="displayName">Demo User</div>
+<div class="email" id="displayEmail">user@example.com</div>
+
+<div class="level-badge">★ VIP LEVEL 1</div>
+
+<div class="level-card">
+<div class="level-top">
+<strong>VIP 1 Progress</strong>
+<span id="progressText">0 / 10 Tasks</span>
+</div>
+<div class="progress">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<div class="level-caption">Complete 10 tasks to reach VIP Level 2</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">✦ Personal Information</div>
+<div class="info"><span>Full Name</span><span id="infoName">Demo User</span></div>
+<div class="info"><span>Email Address</span><span id="infoEmail">user@example.com</span></div>
+<div class="info"><span>Account Status</span><span style="color:#63d69a">Active</span></div>
+<div class="info"><span>Membership</span><span style="color:#e9c66b">VIP 1</span></div>
+</div>
+
+<div class="section">
+<div class="section-title">✎ Edit Profile</div>
+<div class="field">
+<label>Full Name</label>
+<input type="text" id="nameInput" placeholder="Enter your full name">
+</div>
+<button class="btn" onclick="saveProfile()">SAVE CHANGES</button>
+<p class="note">Demo mode: Profile changes are temporary until account integration.</p>
+</div>
+
+<div class="section">
+<div class="section-title">⚙ Account Settings</div>
+<div class="menu">
+<a href="orders.html"><span>Order History</span><span>›</span></a>
+<a href="earning-history.html"><span>Lifetime Earning History</span><span>›</span></a>
+<a href="withdraw.html"><span>Withdrawal Settings</span><span>›</span></a>
+<a href="recharge.html"><span>Recharge Account</span><span>›</span></a>
+<a href="support.html"><span>Customer Support</span><span>›</span></a>
+<a href="forgot-password.html"><span>Reset Password</span><span>›</span></a>
+</div>
+</div>
+
+<button class="logout" onclick="logout()">LOG OUT</button>
+
+</div>
+
+<nav>
+<a href="dashboard.html"><b>⌂</b>Home</a>
+<a href="recharge.html"><b>＋</b>Recharge</a>
+<a href="orders.html"><b>▤</b>Orders</a>
+<a href="withdraw.html"><b>⇧</b>Withdraw</a>
+<a href="profile.html" class="active"><b>◉</b>Profile</a>
+</nav>
+
+<script>
+const photoInput=document.getElementById("photoInput");
+
+photoInput.addEventListener("change",function(){
+const file=this.files[0];
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+alert("Please select an image.");
+return;
+}
+
+const reader=new FileReader();
+reader.onload=function(e){
+document.getElementById("profilePhoto").src=e.target.result;
+};
+reader.readAsDataURL(file);
+});
+
+function saveProfile(){
+const name=document.getElementById("nameInput").value.trim();
+
+if(!name){
+alert("Please enter your name.");
+return;
+}
+
+document.getElementById("displayName").innerText=name;
+document.getElementById("infoName").innerText=name;
+alert("Profile updated (Demo only).");
+}
+
+function logout(){
+if(confirm("Are you sure you want to log out?")){
+alert("Logout will be connected with Firebase later.");
+}
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba - Invite Friends</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#071126;color:#fff;padding-bottom:85px}
+header{height:62px;background:#101d3a;border-bottom:1px solid #b99542;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.logo{font-size:21px;font-weight:900;color:#ffdb79;letter-spacing:1.5px}
+.back{color:#f6d778;text-decoration:none;font-size:13px}
+.container{max-width:540px;margin:auto;padding:15px}
+.hero{position:relative;overflow:hidden;border-radius:19px;padding:20px 16px;background:linear-gradient(135deg,#392078,#174c91 55%,#087c91);border:1px solid #8e7cff;box-shadow:0 0 20px #6045bd40}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff12}
+.hero:before{width:180px;height:180px;right:-65px;top:-75px}
+.hero:after{width:110px;height:110px;left:-55px;bottom:-55px}
+.hero-content{position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.hero-text{flex:1}
+.hero h1{font-size:23px;color:#fff0a4;line-height:1.2}
+.hero p{font-size:11px;line-height:1.6;color:#e4e9ff;margin-top:9px}
+.hero-art{width:42%;max-width:160px}
+.hero-art svg{width:100%;filter:drop-shadow(0 6px 10px #0007)}
+.pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff55;border-radius:20px;padding:6px 10px;font-size:10px;margin-bottom:10px;color:#fff}
+.section{margin-top:17px;background:#111e39;border:1px solid #30446a;border-radius:15px;padding:16px}
+.section h3{font-size:14px;color:#ffdc80;margin-bottom:13px}
+.code-box{background:#09142b;border:1px dashed #d6ad52;border-radius:11px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.code-box strong{font-size:20px;letter-spacing:2px;color:#ffe18b}
+.copy{border:0;border-radius:8px;padding:9px 12px;background:linear-gradient(135deg,#ffe58c,#c18c2b);font-weight:bold;color:#17120a;font-size:11px}
+.link{font-size:11px;color:#c4d0e7;overflow-wrap:anywhere;line-height:1.5;margin-top:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:15px}
+.stat{padding:15px;border-radius:13px;border:1px solid var(--edge);background:linear-gradient(145deg,var(--bg),#111e39)}
+.stat-icon{font-size:23px;margin-bottom:9px}
+.stat small{font-size:10px;color:#c0cce0}
+.stat strong{display:block;font-size:23px;color:var(--color);margin-top:7px}
+.steps{display:grid;gap:12px}
+.step{display:flex;align-items:center;gap:12px}
+.step-icon{width:42px;height:42px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--bg);border:1px solid var(--edge)}
+.step strong{font-size:12px}
+.step p{font-size:10px;color:#aab9d1;margin-top:4px;line-height:1.4}
+.empty{text-align:center;padding:18px 8px;color:#9eacc5;font-size:11px;line-height:1.6}
+.note{font-size:10px;color:#8293b1;line-height:1.5;margin:14px 4px}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#101a33;border-top:1px solid #9b7b38;display:flex;justify-content:space-around;padding:10px 2px;z-index:5}
+nav a{text-decoration:none;color:#aab8d1;font-size:10px;text-align:center;flex:1}
+nav a b{display:block;font-size:19px;margin-bottom:4px}
+nav a.active{color:#ffda78}
+</style>
+</head>
+<body>
+
+<header>
+<a class="back" href="dashboard.html">‹ Back</a>
+<div class="logo">✦ ALIBABA ✦</div>
+<a class="back" href="support.html">Support</a>
+</header>
+
+<div class="container">
+
+<div class="hero">
+<div class="hero-content">
+<div class="hero-text">
+<div class="pill">✦ INVITE PROGRAM</div>
+<h1>Invite Friends & Grow Together!</h1>
+<p>Share your invitation code with friends. Your referral activity will appear here when the program is activated.</p>
+</div>
+<div class="hero-art">
+<svg viewBox="0 0 170 180" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="gift" x2="0" y2="1"><stop stop-color="#fff4a6"/><stop offset="1" stop-color="#f3a928"/></linearGradient>
+<linearGradient id="box" x2="0" y2="1"><stop stop-color="#ffdc70"/><stop offset="1" stop-color="#d66b21"/></linearGradient>
+</defs>
+<circle cx="85" cy="88" r="72" fill="#ffffff13"/>
+<path d="M48 77 Q20 28 57 36 Q83 38 85 77Z" fill="#ffdb75" stroke="white" stroke-width="2"/>
+<path d="M122 77 Q150 28 113 36 Q87 38 85 77Z" fill="#64dcff" stroke="white" stroke-width="2"/>
+<path d="M45 83 L125 83 L117 151 L53 151Z" fill="url(#box)" stroke="#fff0ad" stroke-width="3"/>
+<path d="M38 72 L132 72 L132 92 L38 92Z" fill="url(#gift)" stroke="#fff" stroke-width="2"/>
+<path d="M77 72 Q52 42 70 39 Q88 38 85 72 M93 72 Q118 42 100 39 Q82 38 85 72" fill="none" stroke="#fff0a4" stroke-width="8"/>
+<path d="M77 94 L77 150 M93 94 L93 150" stroke="#fff2a5" stroke-width="7"/>
+<path d="M25 40 L30 29 L35 40 L46 45 L35 50 L30 61 L25 50 L14 45Z" fill="#fff1a2"/>
+<path d="M137 113 L141 103 L145 113 L155 117 L145 121 L141 131 L137 121 L127 117Z" fill="#72e7ff"/>
+<circle cx="42" cy="132" r="5" fill="#ff8ec5"/>
+<circle cx="133" cy="45" r="5" fill="#ffdb75"/>
+</svg>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>🎟 YOUR REFERRAL CODE</h3>
+<div class="code-box">
+<strong id="refCode">ALI-DEMO01</strong>
+<button class="copy" onclick="copyCode()">COPY CODE</button>
+</div>
+<div class="link" id="refLink">Referral link will be generated after account integration.</div>
+<button class="copy" style="width:100%;margin-top:12px;padding:12px" onclick="shareInvite()">SHARE INVITATION ↗</button>
+</div>
+
+<div class="stats">
+<div class="stat" style="--edge:#3b9fff;--bg:#123c70;--color:#8ed7ff">
+<div class="stat-icon">👥</div>
+<small>Total Referrals</small>
+<strong id="referrals">0</strong>
+</div>
+<div class="stat" style="--edge:#bd75ff;--bg:#49216e;--color:#e2b8ff">
+<div class="stat-icon">⭐</div>
+<small>Active Referrals</small>
+<strong id="active">0</strong>
+</div>
+</div>
+
+<div class="section">
+<h3>🚀 HOW IT WORKS</h3>
+<div class="steps">
+<div class="step">
+<div class="step-icon" style="--bg:#173c70;--edge:#3b9fff">🔗</div>
+<div><strong>1. Share Your Code</strong><p>Share your invitation code with friends.</p></div>
+</div>
+<div class="step">
+<div class="step-icon" style="--bg:#542a72;--edge:#bd75ff">📝</div>
+<div><strong>2. Friend Registers</strong><p>Your friend joins using your referral link.</p></div>
+</div>
+<div class="step">
+<div class="step-icon" style="--bg:#684c1d;--edge:#e9c66b">📊</div>
+<div><strong>3. Track Referrals</strong><p>View referral activity in your account after activation.</p></div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>👑 YOUR REFERRAL ACTIVITY</h3>
+<div class="empty">No referral activity yet.<br>Your invited friends will appear here after the referral system is activated.</div>
+</div>
+
+<p class="note">Referral code, tracking, and any rewards are demo-only until the referral system and its terms are officially configured. No referral reward is currently promised.</p>
+
+</div>
+
+<nav>
+<a href="dashboard.html"><b>⌂</b>Home</a>
+<a href="recharge.html"><b>＋</b>Recharge</a>
+<a href="orders.html"><b>▤</b>Orders</a>
+<a href="withdraw.html"><b>⇧</b>Withdraw</a>
+<a href="profile.html"><b>◉</b>Profile</a>
+</nav>
+
+<script>
+const referralCode="ALI-DEMO01";
+
+function copyCode(){
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(referralCode).then(()=>{
+alert("Referral code copied!");
+}).catch(()=>fallbackCopy(referralCode));
+}else{
+fallbackCopy(referralCode);
+}
+}
+
+function fallbackCopy(value){
+const field=document.createElement("textarea");
+field.value=value;
+document.body.appendChild(field);
+field.select();
+try{
+document.execCommand("copy");
+alert("Referral code copied!");
+}catch(e){
+alert("Please copy this code: "+value);
+}
+field.remove();
+}
+
+function shareInvite(){
+const message="Join me on Alibaba! My referral code is "+referralCode;
+if(navigator.share){
+navigator.share({title:"Alibaba Invitation",text:message}).catch(()=>{});
+}else{
+copyCode();
+}
+}
+</script>
+
+</body>
+</html>
