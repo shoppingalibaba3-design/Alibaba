@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050916">
 <title>Alibaba - Premium Task Platform</title>
 
 <style>
@@ -11,215 +12,357 @@
 html{scroll-behavior:smooth}
 body{
 font-family:Arial,sans-serif;
-background:#080d1b;
+background:#050916;
 color:#fff;
 overflow-x:hidden;
 }
+:root{
+--gold:#ffd66b;
+--gold2:#d99b20;
+--navy:#081329;
+--muted:#aebbd2;
+}
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-1;
+background:
+radial-gradient(circle at 15% 15%,#173a7040,transparent 30%),
+radial-gradient(circle at 85% 35%,#d99b2015,transparent 30%),
+radial-gradient(circle at 50% 90%,#123d7030,transparent 35%);
+}
 header{
+position:sticky;
+top:0;
+z-index:20;
 display:flex;
 justify-content:space-between;
 align-items:center;
-padding:20px 6%;
-background:#10182a;
-border-bottom:1px solid #26334a;
+padding:17px 6%;
+background:#071022eF;
+border-bottom:1px solid #d7a93655;
+backdrop-filter:blur(18px);
 }
 .logo{
-font-size:25px;
+font-size:26px;
 font-weight:900;
-color:#f5c95d;
 letter-spacing:1px;
+color:var(--gold);
+text-shadow:0 0 18px #ffcb4b75;
 }
 .logo span{color:white}
 .menu{
 display:flex;
-gap:20px;
+gap:25px;
 align-items:center;
 }
 .menu a{
-color:#d5d9e4;
+color:#dce5f5;
 text-decoration:none;
 font-size:14px;
+transition:.25s;
 }
-.menu a:hover{color:#f5c95d}
-.login{
-border:1px solid #e9bd51;
-padding:10px 17px;
-border-radius:9px;
-color:#f5c95d!important;
+.menu a:hover{color:var(--gold)}
+.menu .login{
+border:1px solid var(--gold);
+padding:11px 21px;
+border-radius:30px;
+color:var(--gold);
+box-shadow:0 0 15px #e7b84325;
 }
 .hero{
-padding:75px 7% 65px;
-text-align:center;
+position:relative;
+min-height:590px;
+padding:75px 7%;
+display:grid;
+grid-template-columns:1.1fr .9fr;
+align-items:center;
+gap:35px;
+overflow:hidden;
 background:
-radial-gradient(ellipse at 50% 0%,#26375a 0%,#111a30 45%,#080d1b 80%);
+radial-gradient(ellipse at 75% 45%,#183b6b70,transparent 42%),
+linear-gradient(135deg,#09152d,#050916 65%);
 }
+.hero:before{
+content:"";
+position:absolute;
+width:420px;
+height:420px;
+border:1px solid #e6b94320;
+border-radius:50%;
+right:8%;
+top:12%;
+box-shadow:0 0 80px #e6b94315,inset 0 0 80px #e6b94312;
+}
+.hero-content{position:relative;z-index:2}
 .tag{
 display:inline-block;
-padding:9px 16px;
-border:1px solid #a98639;
+padding:10px 17px;
+border:1px solid #d7a93680;
 border-radius:30px;
-color:#f4cb66;
+color:var(--gold);
 font-size:12px;
+letter-spacing:1px;
+background:#b9831b17;
+box-shadow:0 0 20px #d9a52d18;
 margin-bottom:25px;
-background:#2b2517;
 }
 .hero h1{
-font-size:clamp(34px,7vw,62px);
-line-height:1.15;
-margin-bottom:20px;
+font-size:clamp(42px,6vw,72px);
+line-height:1.08;
+margin-bottom:22px;
 font-weight:900;
+letter-spacing:-1px;
 }
 .hero h1 span{
-background:linear-gradient(90deg,#fff0ae,#e9b63d,#fff0ae);
+background:linear-gradient(110deg,#fff7cf,#ffd45e,#bd7e12,#fff0a8);
 -webkit-background-clip:text;
+background-clip:text;
 color:transparent;
+filter:drop-shadow(0 5px 14px #d9a52d35);
 }
 .hero p{
-color:#b9c3d5;
+color:#b9c7dd;
 font-size:16px;
-line-height:1.8;
-max-width:580px;
-margin:0 auto 30px;
+line-height:1.9;
+max-width:540px;
+margin-bottom:30px;
 }
-.buttons{
-display:flex;
-justify-content:center;
-gap:13px;
-flex-wrap:wrap;
-}
+.buttons{display:flex;gap:14px;flex-wrap:wrap}
 .btn{
 padding:15px 27px;
-border-radius:10px;
+border-radius:12px;
 font-size:15px;
 font-weight:bold;
 text-decoration:none;
-display:inline-block;
-transition:.2s;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+transition:.25s;
 }
+.btn:hover{transform:translateY(-4px)}
 .btn:active{transform:scale(.97)}
 .primary{
-background:linear-gradient(135deg,#ffe08a,#d9a52d);
 color:#101522;
-box-shadow:0 8px 25px #d5a42c35;
+background:linear-gradient(135deg,#fff0ad,#f8c84c,#bd841b);
+border:1px solid #fff0a6;
+box-shadow:0 8px 30px #d5a42c55,inset 0 2px 2px #ffffff90;
 }
 .secondary{
-border:1px solid #596780;
-color:white;
-background:#18233a;
+color:#fff;
+border:1px solid #a9b8d477;
+background:linear-gradient(145deg,#172846,#0b1428);
+}
+.hero-art{
+position:relative;
+height:400px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.globe{
+width:min(320px,75vw);
+height:min(320px,75vw);
+border-radius:50%;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+background:
+radial-gradient(circle at 35% 30%,#fff5bb,#e8b73f 8%,#173e70 32%,#071329 68%);
+border:2px solid #f4ce6a;
+box-shadow:0 0 35px #e5b53e70,0 0 100px #2e74b877,inset -25px -25px 60px #000b;
+}
+.globe:before,.globe:after{
+content:"";
+position:absolute;
+border:1px solid #ffdf83a0;
+border-radius:50%;
+inset:-20px;
+transform:rotate(-25deg) scaleY(.35);
+}
+.globe:after{
+inset:-42px;
+transform:rotate(35deg) scaleY(.25);
+}
+.crown{
+font-size:100px;
+filter:drop-shadow(0 0 25px #ffce4b);
+animation:float 4s ease-in-out infinite;
+}
+.art-label{
+position:absolute;
+bottom:20px;
+right:0;
+padding:15px 22px;
+background:linear-gradient(135deg,#172b4b,#081329);
+border:1px solid #e8bb50;
+border-radius:14px;
+box-shadow:0 0 30px #d9a52d35;
+color:var(--gold);
+font-weight:bold;
+}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-13px)}
 }
 .stats{
 display:grid;
 grid-template-columns:repeat(3,1fr);
-gap:12px;
-max-width:750px;
-margin:45px auto 0;
+gap:13px;
+max-width:650px;
+margin-top:40px;
 }
 .stat{
-background:#17233a;
-border:1px solid #34415b;
-border-radius:13px;
-padding:20px 8px;
+background:linear-gradient(145deg,#172846,#0a1429);
+border:1px solid #a7833b75;
+border-radius:15px;
+padding:17px 8px;
+text-align:center;
+box-shadow:inset 0 1px 0 #ffffff12,0 8px 22px #0005;
 }
 .stat h2{
-color:#f4cb66;
-font-size:23px;
+color:var(--gold);
+font-size:24px;
 margin-bottom:7px;
+text-shadow:0 0 14px #ffc84a50;
 }
-.stat p{
-font-size:12px;
-color:#aebbd0;
-}
+.stat p{font-size:12px;color:#aebbd0}
 .section{
-padding:55px 6%;
+padding:75px 6%;
 text-align:center;
 }
 .section h2{
-font-size:29px;
-margin-bottom:12px;
+font-size:clamp(26px,4vw,38px);
+margin-bottom:13px;
 }
-.section h2 span{color:#f3c65c}
+.section h2 span{color:var(--gold)}
 .subtitle{
-color:#aab5c9;
+color:var(--muted);
 font-size:14px;
-line-height:1.7;
+line-height:1.8;
 }
 .features{
 display:grid;
 grid-template-columns:repeat(3,1fr);
-gap:17px;
-max-width:1050px;
-margin:35px auto 0;
+gap:20px;
+max-width:1100px;
+margin:40px auto 0;
 }
 .feature{
-background:linear-gradient(145deg,#1a2942,#10192c);
-border:1px solid #33415b;
-border-radius:17px;
-padding:25px 17px;
+position:relative;
+overflow:hidden;
+background:linear-gradient(145deg,#172947,#0a1326 75%);
+border:1px solid #455675;
+border-radius:19px;
+padding:27px 21px;
 text-align:left;
 transition:.3s;
+box-shadow:0 12px 30px #0005,inset 0 1px 0 #ffffff13;
+}
+.feature:before{
+content:"";
+position:absolute;
+width:120px;
+height:120px;
+border-radius:50%;
+right:-65px;
+top:-65px;
+background:#f5c75a17;
+filter:blur(5px);
 }
 .feature:hover{
-transform:translateY(-5px);
-border-color:#d9b34e;
+transform:translateY(-7px);
+border-color:var(--gold);
+box-shadow:0 15px 35px #d9a52d25;
 }
 .icon{
-font-size:30px;
-margin-bottom:15px;
+width:55px;
+height:55px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:27px;
+border-radius:15px;
+margin-bottom:18px;
+background:linear-gradient(145deg,#55431c,#17233a);
+border:1px solid #d7ae4c;
+box-shadow:0 0 20px #d9a52d25;
 }
 .feature h3{
 font-size:17px;
-margin-bottom:10px;
-color:#f5d27b;
+margin-bottom:11px;
+color:var(--gold);
 }
 .feature p{
 color:#aebbd0;
 font-size:13px;
-line-height:1.7;
+line-height:1.8;
 }
 .cta{
-margin:20px 6% 55px;
-padding:40px 20px;
+position:relative;
+overflow:hidden;
+margin:20px 6% 65px;
+padding:55px 20px;
 text-align:center;
-border:1px solid #8c7035;
-border-radius:20px;
-background:linear-gradient(120deg,#242b3a,#18233a);
+border:1px solid #d5a83f;
+border-radius:23px;
+background:
+radial-gradient(ellipse at 50% 0%,#d9a52d25,transparent 65%),
+linear-gradient(135deg,#172846,#080f20);
+box-shadow:0 15px 45px #0007,inset 0 1px 0 #ffffff20;
 }
-.cta h2{
-font-size:27px;
-margin-bottom:12px;
-}
-.cta p{
-color:#b9c3d5;
-margin-bottom:23px;
-font-size:14px;
-}
+.cta h2{font-size:clamp(25px,4vw,35px);margin-bottom:13px}
+.cta p{color:#b9c7dd;margin-bottom:25px;font-size:14px;line-height:1.7}
 footer{
-padding:25px 15px;
+padding:30px 15px;
 text-align:center;
-background:#10182a;
-border-top:1px solid #29364e;
+background:#071022;
+border-top:1px solid #d7a93655;
 color:#8997ad;
 font-size:12px;
 line-height:2;
 }
-footer strong{color:#f3c65c}
-@media(max-width:650px){
-header{padding:17px 5%}
-.logo{font-size:21px}
-.menu{gap:10px}
+footer strong{color:var(--gold);font-size:17px}
+@media(max-width:750px){
+header{padding:15px 5%}
+.logo{font-size:22px}
+.menu{gap:13px}
 .menu a{font-size:12px}
-.hero{padding:65px 5% 45px}
-.hero p{font-size:14px}
-.stats{gap:7px}
-.stat{padding:15px 5px}
-.stat h2{font-size:19px}
-.features{grid-template-columns:repeat(2,1fr);gap:10px}
-.feature{padding:18px 13px}
-.section h2{font-size:25px}
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+padding:60px 5% 45px;
 }
-@media(max-width:380px){
+.hero-content{display:flex;flex-direction:column;align-items:center}
+.hero p{font-size:14px}
+.hero-art{height:320px;order:2}
+.globe{width:240px;height:240px}
+.crown{font-size:75px}
+.art-label{right:3%;bottom:0}
+.stats{width:100%;gap:8px}
+.stat{padding:15px 5px}
+.stat h2{font-size:20px}
+.features{grid-template-columns:repeat(2,1fr);gap:12px}
+.feature{padding:21px 15px}
+.section{padding:55px 5%}
+}
+@media(max-width:390px){
+.menu{gap:9px}
+.menu a{font-size:11px}
+.menu .login{padding:9px 12px}
 .features{grid-template-columns:1fr}
-.menu{gap:8px}
+.stats{gap:6px}
+.stat h2{font-size:18px}
+.stat p{font-size:11px}
+.buttons{width:100%}
+.btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
@@ -227,7 +370,7 @@ header{padding:17px 5%}
 <body>
 
 <header>
-<div class="logo">ALIBABA<span>.</span></div>
+<div class="logo">♛ ALIBABA<span>.</span></div>
 <nav class="menu">
 <a href="#features">Features</a>
 <a class="login" href="login.html">Login</a>
@@ -235,6 +378,7 @@ header{padding:17px 5%}
 </header>
 
 <section class="hero">
+<div class="hero-content">
 <div class="tag">✦ WELCOME TO ALIBABA PLATFORM</div>
 
 <h1>
@@ -249,7 +393,7 @@ track your activity and stay connected with support.
 </p>
 
 <div class="buttons">
-<a href="singup.html" class="btn primary">Create Account →</a>
+<a href="singup.html" class="btn primary">♛ Create Account →</a>
 <a href="login.html" class="btn secondary">Login Account</a>
 </div>
 
@@ -266,6 +410,14 @@ track your activity and stay connected with support.
 <h2>Live</h2>
 <p>Customer Support</p>
 </div>
+</div>
+</div>
+
+<div class="hero-art" aria-hidden="true">
+<div class="globe">
+<div class="crown">♛</div>
+</div>
+<div class="art-label">✦ SHOP SMART • EARN MORE</div>
 </div>
 </section>
 
@@ -319,14 +471,15 @@ Everything organized in one modern platform.
 <section class="cta">
 <h2>Ready to Get Started?</h2>
 <p>Create your Alibaba account and explore the platform.</p>
-<a href="singup.html" class="btn primary">Join Alibaba →</a>
+<a href="singup.html" class="btn primary">♛ Join Alibaba →</a>
 </section>
 
 <footer>
-<strong>ALIBABA</strong><br>
+<strong>♛ ALIBABA</strong><br>
 Premium Task Management Platform<br>
 © 2026 Alibaba. All rights reserved.
 </footer>
 
 </body>
-</html>
+  </html>
+  
