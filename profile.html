@@ -4,196 +4,505 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030711">
-<title>Alibaba - 9D Premium Profile</title>
+<meta name="theme-color" content="#020817">
+<title>Alibaba - Premium Crypto Profile</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
 font-family:Arial,sans-serif;
-background:#030711;
+background:#020817;
 color:#fff;
-padding-bottom:90px;
+padding-bottom:100px;
 overflow-x:hidden;
 }
+
 body:before{
-content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-background:radial-gradient(circle at 50% 10%,#1b477433,transparent 38%),
-radial-gradient(circle at 90% 80%,#c58a2220,transparent 35%),#030711;
+content:"";
+position:fixed;
+inset:0;
+z-index:-2;
+background:
+radial-gradient(ellipse at 50% 5%,#006cff55,transparent 42%),
+radial-gradient(ellipse at 0% 45%,#004bff35,transparent 35%),
+radial-gradient(ellipse at 100% 75%,#d99a1930,transparent 35%),
+linear-gradient(145deg,#020817,#06152d 50%,#020817);
 }
+
+body:after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+opacity:.35;
+background-image:
+radial-gradient(#ffffff 1px,transparent 1px),
+radial-gradient(#55baff 1px,transparent 1px);
+background-size:85px 85px,125px 125px;
+background-position:0 0,35px 45px;
+}
+
 header{
 height:65px;
-background:linear-gradient(90deg,#030916,#14223c,#030916);
-border-bottom:1px solid #d9ad4b80;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 18px;
-box-shadow:0 5px 25px #0008;
+background:linear-gradient(90deg,#020918,#092c57,#020918);
+border-bottom:1px solid #e8b84c;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 17px;
+box-shadow:0 5px 25px #006aff55;
+position:relative;
+z-index:2;
 }
+
 .logo{
-font-size:22px;font-weight:1000;letter-spacing:2px;
-color:#ffe08a;text-shadow:0 0 12px #e9b94b;
+font-size:21px;
+font-weight:1000;
+letter-spacing:2px;
+color:#ffe08a;
+text-shadow:0 0 10px #ffc947,0 0 25px #ffb900;
 }
-.back{color:#ffe08a;text-decoration:none;font-size:12px}
-.container{max-width:520px;margin:auto;padding:17px}
+
+.back{
+color:#ffe08a;
+text-decoration:none;
+font-size:12px;
+font-weight:bold;
+}
+
+.container{
+max-width:520px;
+margin:auto;
+padding:15px;
+}
+
+/* CRYPTO DECORATIONS */
+
+.coin{
+position:fixed;
+width:55px;
+height:55px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+font-weight:1000;
+z-index:-1;
+pointer-events:none;
+}
+
+.coin.gold{
+background:linear-gradient(135deg,#fff1a3,#d18b12,#fff0a0,#98600b);
+color:#533400;
+border:3px solid #ffdc69;
+box-shadow:0 0 15px #ffb90090,0 0 35px #e6a51e55,inset 0 0 8px #fff;
+}
+
+.coin.blue{
+background:linear-gradient(135deg,#c6f3ff,#087bff,#06306c,#41c8ff);
+color:#fff;
+border:3px solid #7edfff;
+box-shadow:0 0 18px #008cff90,inset 0 0 8px #fff;
+}
+
+.coin-one{top:115px;left:-18px;transform:rotate(-18deg)}
+.coin-two{top:300px;right:-20px;transform:rotate(15deg)}
+.coin-three{top:530px;left:-23px;transform:rotate(20deg)}
+.coin-four{top:740px;right:-20px;transform:rotate(-15deg)}
+
+@keyframes floatCoin{
+0%,100%{translate:0 0}
+50%{translate:0 -12px}
+}
+
+.coin{animation:floatCoin 5s ease-in-out infinite}
+.coin-two{animation-delay:1s}
+.coin-three{animation-delay:2s}
+.coin-four{animation-delay:3s}
+
+/* MAIN HERO */
+
 .hero{
-position:relative;overflow:hidden;
-background:radial-gradient(circle at 50% 0%,#d6a43b27,transparent 55%),
-linear-gradient(145deg,#203653,#0b1427 70%,#080e1c);
-border:1px solid #d6ae59;
+position:relative;
+overflow:hidden;
+background:
+radial-gradient(ellipse at 50% 0%,#007bff55,transparent 60%),
+linear-gradient(145deg,#092b58,#06162e 55%,#020b1b);
+border:1.5px solid #e8b94f;
 border-radius:23px;
-padding:25px 17px 20px;
+padding:23px 16px 19px;
 text-align:center;
-box-shadow:0 15px 35px #0009,0 0 22px #d6a43b18,inset 0 1px 5px #fff2;
+box-shadow:
+0 0 15px #007bff60,
+0 0 30px #e9ad2e30,
+0 15px 35px #000c,
+inset 0 1px 8px #ffffff20;
 }
+
 .hero:before{
-content:"";position:absolute;width:220px;height:220px;
-border:1px solid #f5d57b30;border-radius:50%;
-top:-140px;right:-70px;
-box-shadow:0 0 0 18px #f5d57b08,0 0 0 38px #f5d57b06;
+content:"";
+position:absolute;
+width:260px;
+height:260px;
+border:1px solid #ffdc7730;
+border-radius:50%;
+top:-175px;
+right:-85px;
+box-shadow:0 0 0 20px #ffdc7709,0 0 0 45px #ffdc7707;
+pointer-events:none;
 }
+
+.hero:after{
+content:"";
+position:absolute;
+height:2px;
+width:100%;
+left:0;
+bottom:0;
+background:linear-gradient(90deg,transparent,#008cff,#ffe08a,#008cff,transparent);
+box-shadow:0 0 15px #008cff;
+}
+
+.hero-content{position:relative;z-index:1}
+
 .crown{
-position:relative;color:#ffe08a;font-size:29px;margin-bottom:14px;
-text-shadow:0 0 10px #ffe08a,0 0 25px #d89d2d;
+color:#ffe08a;
+font-size:30px;
+margin-bottom:12px;
+text-shadow:0 0 12px #ffe08a,0 0 30px #e8a629;
 }
+
 .avatar-wrap{
-width:116px;height:116px;margin:0 auto 14px;position:relative;
-padding:5px;border-radius:50%;
-background:linear-gradient(145deg,#fff4b5,#c18a25,#fff0a0);
-box-shadow:0 0 18px #f3c75d80,0 0 38px #d49a3040;
+width:116px;
+height:116px;
+margin:0 auto 13px;
+position:relative;
+padding:5px;
+border-radius:50%;
+background:linear-gradient(145deg,#fff4b5,#c18a25,#fff0a0,#e7b83f);
+box-shadow:0 0 18px #f3c75d,0 0 38px #008cff80;
 }
+
 .avatar{
-width:100%;height:100%;border-radius:50%;
-border:3px solid #0d1930;background:#172a46;
+width:100%;
+height:100%;
+border-radius:50%;
+border:3px solid #09254c;
+background:#102c50;
 object-fit:cover;
 }
+
 .camera{
-position:absolute;bottom:0;right:-2px;
-width:35px;height:35px;border-radius:50%;
+position:absolute;
+bottom:0;
+right:-3px;
+width:36px;
+height:36px;
+border-radius:50%;
 background:linear-gradient(145deg,#fff0ad,#c58a22);
-color:#17120a;display:flex;align-items:center;justify-content:center;
-border:3px solid #13213a;font-size:16px;cursor:pointer;
-box-shadow:0 0 12px #e6b84e80;
+color:#17120a;
+display:flex;
+align-items:center;
+justify-content:center;
+border:3px solid #0b2850;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 15px #e6b84e;
 }
+
 #photoInput{display:none}
-.name{font-size:22px;font-weight:900;margin-top:7px;color:#fff3d0}
-.email{font-size:12px;color:#b8c6db;margin-top:7px;overflow-wrap:anywhere}
+
+.name{
+font-size:22px;
+font-weight:1000;
+margin-top:8px;
+color:#fff3d0;
+text-shadow:0 0 12px #e9b94b55;
+}
+
+.email{
+font-size:12px;
+color:#b8d9ff;
+margin-top:7px;
+overflow-wrap:anywhere;
+}
+
 .level-badge{
-display:inline-flex;align-items:center;gap:7px;
+display:inline-flex;
+align-items:center;
+gap:7px;
 background:linear-gradient(120deg,#fff0b1,#d9a638,#fff0a6);
-color:#17120a;padding:9px 20px;border-radius:30px;
-font-size:12px;font-weight:1000;margin-top:16px;
-box-shadow:0 5px 18px #d8a63855,inset 0 1px 3px #fff;
+color:#17120a;
+padding:10px 23px;
+border-radius:30px;
+font-size:12px;
+font-weight:1000;
+margin-top:16px;
+box-shadow:0 0 15px #d8a63880,0 5px 20px #008cff55,inset 0 1px 4px #fff;
 }
+
+/* VIP PROGRESS */
+
 .level-card{
-margin-top:19px;background:#081326;border:1px solid #806832;
-border-radius:14px;padding:14px;text-align:left;
-box-shadow:inset 0 1px 5px #fff1;
+margin-top:19px;
+background:linear-gradient(135deg,#06172e,#102b4f,#061327);
+border:1px solid #d6a943;
+border-radius:15px;
+padding:15px;
+text-align:left;
+box-shadow:0 0 14px #006dff35,inset 0 1px 7px #fff2;
 }
-.level-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.level-top strong{color:#ffe08a}
-.progress{
-height:9px;background:#263650;border-radius:20px;
-margin-top:12px;overflow:hidden;
-box-shadow:inset 0 2px 5px #000b;
-}
-.progress-fill{
-width:0%;height:100%;
-background:linear-gradient(90deg,#a96e17,#ffe08a,#fff6c8);
-border-radius:20px;box-shadow:0 0 12px #ffe08a;
-transition:width .5s;
-}
-.level-caption{font-size:10px;color:#aebbd1;margin-top:9px}
-.section{
-position:relative;overflow:hidden;
-background:linear-gradient(145deg,#192c49,#091326 75%);
-border:1px solid #667b9c70;border-radius:17px;
-padding:17px;margin-top:15px;
-box-shadow:0 10px 25px #0007,inset 0 1px 4px #fff2;
-}
-.section:before{
-content:"";position:absolute;width:100px;height:100px;
-right:-65px;top:-65px;border-radius:50%;
-background:#e9bb5220;filter:blur(12px);
-}
-.section-title{
-position:relative;font-size:14px;color:#ffe08a;
-font-weight:900;margin-bottom:13px;
-display:flex;align-items:center;gap:9px;
-}
-.info{
-position:relative;display:flex;justify-content:space-between;gap:12px;
-padding:13px 0;border-bottom:1px solid #34435d;
+
+.level-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
 font-size:12px;
 }
+
+.level-top strong{color:#ffe08a}
+
+.level-top span{color:#c5d9f3}
+
+.progress{
+height:10px;
+background:#172d4d;
+border-radius:20px;
+margin-top:12px;
+overflow:hidden;
+box-shadow:inset 0 2px 5px #000b;
+border:1px solid #42618a;
+}
+
+.progress-fill{
+width:0%;
+height:100%;
+background:linear-gradient(90deg,#087cff,#19baff,#ffe08a,#fff6c8);
+border-radius:20px;
+box-shadow:0 0 14px #ffe08a;
+transition:width .5s;
+}
+
+.level-caption{
+font-size:10px;
+color:#b8cce7;
+margin-top:9px;
+}
+
+/* SECTIONS */
+
+.section{
+position:relative;
+overflow:hidden;
+background:
+radial-gradient(circle at 100% 0%,#007bff25,transparent 40%),
+linear-gradient(145deg,#102b4d,#07172e 70%,#030c1c);
+border:1px solid #b18b43;
+border-radius:18px;
+padding:17px;
+margin-top:16px;
+box-shadow:
+0 0 13px #006dff35,
+0 10px 25px #0009,
+inset 0 1px 5px #ffffff18;
+}
+
+.section:before{
+content:"";
+position:absolute;
+width:120px;
+height:120px;
+right:-70px;
+top:-70px;
+border-radius:50%;
+background:#e9bb5225;
+filter:blur(15px);
+}
+
+.section-title{
+position:relative;
+font-size:14px;
+color:#ffe08a;
+font-weight:1000;
+margin-bottom:13px;
+display:flex;
+align-items:center;
+gap:9px;
+text-shadow:0 0 10px #dba63855;
+}
+
+.info{
+position:relative;
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:13px 0;
+border-bottom:1px solid #28446a;
+font-size:12px;
+}
+
 .info:last-child{border:0}
-.info span:first-child{color:#aebbd1}
+
+.info span:first-child{color:#b8cce7}
+
 .info span:last-child{
-font-weight:bold;text-align:right;overflow-wrap:anywhere;
+font-weight:bold;
+text-align:right;
+overflow-wrap:anywhere;
 }
+
+/* EDIT PROFILE */
+
 .field{margin-bottom:14px}
-label{display:block;font-size:11px;color:#c2cde0;margin-bottom:8px}
+
+label{
+display:block;
+font-size:11px;
+color:#c2d9f5;
+margin-bottom:8px;
+}
+
 input[type=text]{
-width:100%;padding:13px;background:#071124;
-border:1px solid #657b9c;border-radius:10px;
-color:white;font-size:13px;outline:none;
+width:100%;
+padding:14px;
+background:linear-gradient(145deg,#061328,#102b4b);
+border:1px solid #52749d;
+border-radius:11px;
+color:white;
+font-size:13px;
+outline:none;
 }
+
 input[type=text]:focus{
-border-color:#ffe08a;box-shadow:0 0 13px #e8b94b35;
+border-color:#ffe08a;
+box-shadow:0 0 15px #008cff55,0 0 10px #e8b94b35;
 }
+
 .btn{
-width:100%;padding:13px;border:1px solid #fff0a9;
-border-radius:10px;
+width:100%;
+padding:14px;
+border:1px solid #fff0a9;
+border-radius:11px;
 background:linear-gradient(120deg,#fff1b4,#e3b342,#b87918);
-color:#17120a;font-weight:1000;font-size:13px;cursor:pointer;
-box-shadow:0 6px 18px #dba52d45,inset 0 1px 4px #fff;
+color:#17120a;
+font-weight:1000;
+font-size:13px;
+cursor:pointer;
+box-shadow:0 0 15px #dba52d65,0 5px 18px #006cff45,inset 0 1px 5px #fff;
 transition:.25s;
 }
+
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.6;cursor:not-allowed}
+
 .menu a{
-position:relative;display:flex;align-items:center;
-justify-content:space-between;gap:10px;
-padding:15px 3px;border-bottom:1px solid #34435d;
-text-decoration:none;color:#e5ebf5;font-size:12px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:16px 3px;
+border-bottom:1px solid #28446a;
+text-decoration:none;
+color:#e5ebf5;
+font-size:12px;
 transition:.2s;
 }
-.menu a:hover{color:#ffe08a;padding-left:7px}
+
+.menu a:hover{
+color:#ffe08a;
+padding-left:7px;
+}
+
 .menu a:last-child{border:0}
-.menu a span:last-child{color:#ffe08a;font-size:19px}
+
+.menu a span:last-child{
+color:#ffe08a;
+font-size:21px;
+text-shadow:0 0 10px #e9b94b;
+}
+
 .logout{
-width:100%;margin-top:17px;padding:14px;
-background:linear-gradient(145deg,#321b29,#1a101b);
-border:1px solid #a34b61;border-radius:11px;
-color:#ff9eaa;font-weight:1000;cursor:pointer;
-box-shadow:0 7px 20px #0007,inset 0 1px 4px #fff1;
+width:100%;
+margin-top:18px;
+padding:15px;
+background:linear-gradient(145deg,#391525,#190c19);
+border:1px solid #d45b72;
+border-radius:12px;
+color:#ff9eaa;
+font-weight:1000;
+cursor:pointer;
+box-shadow:0 0 15px #ff365a30,0 7px 20px #0007,inset 0 1px 4px #fff1;
 }
-.note{font-size:10px;color:#9eabc0;margin-top:10px;line-height:1.6}
+
+.note{
+font-size:10px;
+color:#a9c1df;
+margin-top:10px;
+line-height:1.6;
+}
+
+/* BOTTOM NAV */
+
 nav{
-position:fixed;bottom:0;left:0;width:100%;
-background:linear-gradient(90deg,#030916f7,#14223cf7,#030916f7);
-border-top:1px solid #d9ad4b80;
-display:flex;justify-content:space-around;
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:linear-gradient(90deg,#020918f7,#092b53f7,#020918f7);
+border-top:1px solid #d9ad4b;
+display:flex;
+justify-content:space-around;
 padding:11px 3px max(10px,env(safe-area-inset-bottom));
-z-index:5;backdrop-filter:blur(15px);
-box-shadow:0 -7px 25px #0009;
+z-index:5;
+backdrop-filter:blur(15px);
+box-shadow:0 -7px 25px #006cff45;
 }
-nav a{text-decoration:none;color:#9eabc0;font-size:10px;text-align:center;flex:1}
-nav a b{display:block;font-size:19px;margin-bottom:4px}
-nav a.active{color:#ffe08a;text-shadow:0 0 12px #e9b94b}
+
+nav a{
+text-decoration:none;
+color:#9eabc0;
+font-size:10px;
+text-align:center;
+flex:1;
+}
+
+nav a b{
+display:block;
+font-size:19px;
+margin-bottom:4px;
+}
+
+nav a.active{
+color:#ffe08a;
+text-shadow:0 0 12px #e9b94b;
+}
+
 @media(max-width:370px){
 .container{padding:12px}
 .logo{font-size:19px}
 .hero{padding:21px 13px}
 .name{font-size:19px}
 .info{font-size:11px}
+.coin{width:43px;height:43px;font-size:20px}
 }
+
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{transition:none!important}
+*,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
+
+<!-- Decorative crypto coins -->
+<div class="coin gold coin-one">₿</div>
+<div class="coin blue coin-two">Ξ</div>
+<div class="coin gold coin-three">₿</div>
+<div class="coin gold coin-four">₮</div>
 
 <header>
 <div class="logo">♛ ALIBABA</div>
@@ -203,14 +512,19 @@ nav a.active{color:#ffe08a;text-shadow:0 0 12px #e9b94b}
 <div class="container">
 
 <div class="hero">
+<div class="hero-content">
+
 <div class="crown">♛</div>
 
 <div class="avatar-wrap">
 <img class="avatar" id="profilePhoto"
 src="https://placehold.co/200x200/182743/e9c66b?text=DP"
 alt="Profile Picture">
+
 <label class="camera" for="photoInput">📷</label>
-<input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/gif">
+
+<input type="file" id="photoInput"
+accept="image/jpeg,image/png,image/webp,image/gif">
 </div>
 
 <div class="name" id="displayName">Loading...</div>
@@ -220,47 +534,96 @@ alt="Profile Picture">
 
 <div class="level-card">
 <div class="level-top">
-<strong>VIP 1 Progress</strong>
+<strong>VIP 1 PROGRESS</strong>
 <span id="progressText">0 / 10 Tasks</span>
 </div>
+
 <div class="progress">
 <div class="progress-fill" id="progressFill"></div>
 </div>
-<div class="level-caption">Complete 10 tasks to reach VIP Level 2</div>
+
+<div class="level-caption">
+Complete 10 tasks to reach VIP Level 2
+</div>
+</div>
+
 </div>
 </div>
 
 <div class="section">
 <div class="section-title">✦ Personal Information</div>
-<div class="info"><span>Full Name</span><span id="infoName">Loading...</span></div>
-<div class="info"><span>Email Address</span><span id="infoEmail">Loading...</span></div>
-<div class="info"><span>Account Status</span><span style="color:#63d69a">Active</span></div>
-<div class="info"><span>Membership</span><span style="color:#ffe08a">VIP 1</span></div>
+
+<div class="info">
+<span>Full Name</span>
+<span id="infoName">Loading...</span>
+</div>
+
+<div class="info">
+<span>Email Address</span>
+<span id="infoEmail">Loading...</span>
+</div>
+
+<div class="info">
+<span>Account Status</span>
+<span style="color:#63d69a">Active</span>
+</div>
+
+<div class="info">
+<span>Membership</span>
+<span style="color:#ffe08a">VIP 1</span>
+</div>
 </div>
 
 <div class="section">
 <div class="section-title">✎ Edit Profile</div>
+
 <div class="field">
 <label>Full Name</label>
-<input type="text" id="nameInput" placeholder="Enter your full name">
+<input type="text" id="nameInput"
+placeholder="Enter your full name">
 </div>
-<button class="btn" id="saveBtn" onclick="saveProfile()">SAVE CHANGES</button>
-<p class="note" id="profileNote">Your profile changes will be saved to your account.</p>
+
+<button class="btn" id="saveBtn"
+onclick="saveProfile()">SAVE CHANGES</button>
+
+<p class="note" id="profileNote">
+Your profile changes will be saved to your account.
+</p>
 </div>
 
 <div class="section">
 <div class="section-title">⚙ Account Settings</div>
+
 <div class="menu">
-<a href="oder.html"><span>Order History</span><span>›</span></a>
-<a href="earning-history.html"><span>Lifetime Earning History</span><span>›</span></a>
-<a href="withdraw.html"><span>Withdrawal Settings</span><span>›</span></a>
-<a href="recharge.html"><span>Recharge Account</span><span>›</span></a>
-<a href="support.html"><span>Customer Support</span><span>›</span></a>
-<a href="forgot-password.html"><span>Reset Password</span><span>›</span></a>
+<a href="oder.html">
+<span>▤ Order History</span><span>›</span>
+</a>
+
+<a href="earning-history.html">
+<span>💰 Lifetime Earning History</span><span>›</span>
+</a>
+
+<a href="withdraw.html">
+<span>⇧ Withdrawal Settings</span><span>›</span>
+</a>
+
+<a href="recharge.html">
+<span>＋ Recharge Account</span><span>›</span>
+</a>
+
+<a href="support.html">
+<span>💬 Customer Support</span><span>›</span>
+</a>
+
+<a href="forgot-password.html">
+<span>🔐 Reset Password</span><span>›</span>
+</a>
 </div>
 </div>
 
-<button class="logout" onclick="logout()">LOG OUT</button>
+<button class="logout" onclick="logout()">
+LOG OUT
+</button>
 
 </div>
 
@@ -289,8 +652,9 @@ import {
 
 const CLOUD_NAME = "wqiplyqy";
 const UPLOAD_PRESET = "alibaba_free";
+
 const DEFAULT_PHOTO =
-  "https://placehold.co/200x200/182743/e9c66b?text=DP";
+"https://placehold.co/200x200/182743/e9c66b?text=DP";
 
 let currentUser = null;
 let currentPhotoURL = "";
@@ -308,7 +672,20 @@ function showNote(message) {
   profileNote.textContent = message;
 }
 
+function updateProgress(completed) {
+  completed = Math.max(0, Number(completed) || 0);
+
+  document.getElementById("progressText").textContent =
+    completed + " / 10 Tasks";
+
+  const progress = Math.min((completed / 10) * 100, 100);
+
+  document.getElementById("progressFill").style.width =
+    progress + "%";
+}
+
 onAuthStateChanged(auth, async (user) => {
+
   if (!user) {
     window.location.href = "login.html";
     return;
@@ -317,35 +694,41 @@ onAuthStateChanged(auth, async (user) => {
   currentUser = user;
 
   try {
+
     const userRef = doc(db, "users", user.uid);
     const userSnap = await getDoc(userRef);
 
     let savedName = user.displayName || "";
 
     if (userSnap.exists()) {
+
       const userData = userSnap.data();
 
       savedName = userData.name || savedName;
 
-      // Load the saved profile photo from Firestore
       currentPhotoURL = userData.photoURL || "";
+
       profilePhoto.src = currentPhotoURL || DEFAULT_PHOTO;
 
-      const completed = Number(userData.completedTasks || 0);
+      const completed =
+        userData.completedTasks ??
+        userData.completed ??
+        userData.tasksCompleted ??
+        0;
 
-      document.getElementById("progressText").textContent =
-        completed + " / 10 Tasks";
+      updateProgress(completed);
 
-      const progress = Math.min((completed / 10) * 100, 100);
-
-      document.getElementById("progressFill").style.width =
-        progress + "%";
     } else {
+
       profilePhoto.src = DEFAULT_PHOTO;
+      updateProgress(0);
+
     }
 
     if (!savedName) {
-      savedName = user.email ? user.email.split("@")[0] : "User";
+      savedName = user.email
+        ? user.email.split("@")[0]
+        : "User";
     }
 
     displayName.textContent = savedName;
@@ -356,6 +739,7 @@ onAuthStateChanged(auth, async (user) => {
     infoEmail.textContent = user.email || "";
 
   } catch (error) {
+
     console.error("Profile loading error:", error);
 
     showNote(
@@ -364,15 +748,22 @@ onAuthStateChanged(auth, async (user) => {
 
     displayName.textContent = user.displayName || "User";
     infoName.textContent = user.displayName || "User";
+
     displayEmail.textContent = user.email || "";
     infoEmail.textContent = user.email || "";
+
     nameInput.value = user.displayName || "";
     profilePhoto.src = DEFAULT_PHOTO;
+
   }
+
 });
 
-// Save profile name
+
+// SAVE PROFILE NAME
+
 window.saveProfile = async function () {
+
   if (!currentUser) {
     alert("Please login first.");
     return;
@@ -396,6 +787,7 @@ window.saveProfile = async function () {
   saveBtn.textContent = "SAVING...";
 
   try {
+
     await updateProfile(currentUser, {
       displayName: name
     });
@@ -418,18 +810,25 @@ window.saveProfile = async function () {
     alert("Profile updated successfully!");
 
   } catch (error) {
+
     console.error("Profile save error:", error);
 
     alert("Profile save failed: " + error.message);
 
   } finally {
+
     saveBtn.disabled = false;
     saveBtn.textContent = "SAVE CHANGES";
+
   }
+
 };
 
-// Upload profile photo to Cloudinary and save URL in Firestore
+
+// PROFILE PHOTO UPLOAD
+
 photoInput.addEventListener("change", async function () {
+
   const file = this.files && this.files[0];
 
   if (!file) return;
@@ -442,22 +841,30 @@ photoInput.addEventListener("change", async function () {
   ];
 
   if (!allowedTypes.includes(file.type)) {
+
     alert("Please select a JPG, PNG, WEBP or GIF image.");
+
     this.value = "";
     return;
+
   }
 
-  // Maximum upload size: 5 MB
   if (file.size > 5 * 1024 * 1024) {
+
     alert("Image size must be 5 MB or less.");
+
     this.value = "";
     return;
+
   }
 
   if (!currentUser) {
+
     alert("Please login first.");
+
     this.value = "";
     return;
+
   }
 
   const cameraLabel = document.querySelector(".camera");
@@ -468,10 +875,10 @@ photoInput.addEventListener("change", async function () {
 
   showNote("Uploading your profile photo... Please wait.");
 
-  // Keep the old saved photo until the new upload succeeds
   const previousPhoto = currentPhotoURL || DEFAULT_PHOTO;
 
   try {
+
     const formData = new FormData();
 
     formData.append("file", file);
@@ -488,14 +895,15 @@ photoInput.addEventListener("change", async function () {
     const result = await response.json();
 
     if (!response.ok || !result.secure_url) {
+
       throw new Error(
         result.error?.message || "Cloudinary upload failed."
       );
+
     }
 
     const uploadedPhotoURL = result.secure_url;
 
-    // Save only the photo URL in the signed-in user's document
     await setDoc(
       doc(db, "users", currentUser.uid),
       {
@@ -504,7 +912,6 @@ photoInput.addEventListener("change", async function () {
       { merge: true }
     );
 
-    // Show the photo only after Firestore save succeeds
     currentPhotoURL = uploadedPhotoURL;
     profilePhoto.src = uploadedPhotoURL;
 
@@ -513,6 +920,7 @@ photoInput.addEventListener("change", async function () {
     alert("Profile photo saved successfully!");
 
   } catch (error) {
+
     console.error("Profile photo upload error:", error);
 
     profilePhoto.src = previousPhoto;
@@ -522,23 +930,39 @@ photoInput.addEventListener("change", async function () {
     alert("Photo upload failed: " + error.message);
 
   } finally {
+
     cameraLabel.textContent = oldCameraText;
     cameraLabel.style.pointerEvents = "auto";
+
     this.value = "";
+
   }
+
 });
 
+
+// LOGOUT
+
 window.logout = async function () {
-  if (!confirm("Are you sure you want to log out?")) return;
+
+  if (!confirm("Are you sure you want to log out?")) {
+    return;
+  }
 
   try {
+
     await signOut(auth);
+
     window.location.href = "login.html";
 
   } catch (error) {
+
     alert("Logout failed: " + error.message);
+
   }
+
 };
+
 </script>
 
 </body>
