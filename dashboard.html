@@ -4,67 +4,159 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#d9e6fa">
-<title>Alibaba 10D Dashboard</title>
+<meta name="theme-color" content="#020817">
+<title>Alibaba Dashboard</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
 font-family:Arial,sans-serif;
-background:
-radial-gradient(circle at 10% 8%,#a9ccf5 0,transparent 38%),
-radial-gradient(circle at 92% 25%,#d2b8f1 0,transparent 38%),
-radial-gradient(circle at 15% 85%,#f4c8da 0,transparent 40%),
-radial-gradient(circle at 90% 90%,#f1d69b 0,transparent 38%),
-linear-gradient(135deg,#dceafa,#e9ddf8,#f7e0e9,#f9ebd0);
-background-attachment:fixed;
-color:#344363;
+color:#fff;
+background:#020817;
+min-height:100vh;
 padding-bottom:100px;
 overflow-x:hidden;
 }
 :root{
---gold:#a66d20;
---gold2:#e4c477;
---navy:#dceafa;
---muted:#667997;
+--gold:#ffd45b;
+--gold2:#a96b08;
+--blue:#00aaff;
+--purple:#a94cff;
+--panel:rgba(5,17,42,.91);
 }
-body:before{
-content:"";
+.crypto-bg{
 position:fixed;
 inset:0;
-z-index:-1;
+z-index:-3;
+overflow:hidden;
 pointer-events:none;
 background:
-radial-gradient(circle at 15% 10%,#ffffff80,transparent 35%),
-radial-gradient(circle at 90% 45%,#ffffff70,transparent 35%),
-radial-gradient(circle at 50% 100%,#ffffff70,transparent 40%);
+radial-gradient(ellipse at 15% 15%,#003b81 0,transparent 38%),
+radial-gradient(ellipse at 90% 40%,#071d62 0,transparent 40%),
+radial-gradient(ellipse at 40% 90%,#071c42 0,transparent 45%),
+linear-gradient(145deg,#010512,#06142e 55%,#020817);
 }
+.crypto-bg:before,
+.crypto-bg:after{
+content:"";
+position:absolute;
+width:160%;
+height:38%;
+left:-30%;
+border:3px solid transparent;
+border-radius:50%;
+transform:rotate(-18deg);
+filter:drop-shadow(0 0 8px #008dff) drop-shadow(0 0 18px #006aff);
+animation:waveFlow 9s linear infinite;
+}
+.crypto-bg:before{
+top:22%;
+border-top-color:#008dff;
+border-bottom-color:#005bff;
+box-shadow:0 -10px 25px #007bff66,0 10px 25px #006aff55;
+}
+.crypto-bg:after{
+top:62%;
+border-top-color:#ffce46;
+border-bottom-color:#bd790d;
+filter:drop-shadow(0 0 8px #ffb300) drop-shadow(0 0 20px #ff9d00);
+animation-duration:12s;
+animation-direction:reverse;
+}
+@keyframes waveFlow{
+0%{transform:translateX(-5%) rotate(-18deg)}
+50%{transform:translateX(5%) rotate(-12deg)}
+100%{transform:translateX(-5%) rotate(-18deg)}
+}
+.glow-orb{
+position:absolute;
+width:180px;height:180px;
+border-radius:50%;
+filter:blur(55px);
+opacity:.25;
+animation:orbMove 9s ease-in-out infinite alternate;
+}
+.orb-blue{background:#006eff;top:8%;left:-70px}
+.orb-gold{background:#ffb300;right:-80px;top:45%;animation-delay:2s}
+.orb-purple{background:#7b25ff;left:15%;bottom:5%;animation-delay:4s}
+@keyframes orbMove{
+from{transform:translate(0,0) scale(.8)}
+to{transform:translate(50px,35px) scale(1.3)}
+}
+.coin{
+position:fixed;
+z-index:-1;
+width:64px;height:64px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:35px;
+font-weight:1000;
+color:#704000;
+background:radial-gradient(circle at 32% 25%,#fff1a3,#ffc72f 35%,#a96000 72%,#ffe17a);
+border:4px ridge #ffdb66;
+box-shadow:0 0 15px #ffbd27,0 0 35px #ff9d0055,inset 0 0 8px #fff8a0;
+text-shadow:0 2px 2px #fff0a0;
+animation:coinFloat 6s ease-in-out infinite;
+opacity:.9;
+}
+.coin:after{
+content:"";
+position:absolute;
+inset:5px;
+border:1px solid #fff0a0;
+border-radius:50%;
+}
+.coin-one{top:14%;left:-13px}
+.coin-two{top:38%;right:-15px;animation-delay:1.5s}
+.coin-three{top:68%;left:-16px;animation-delay:3s}
+.coin-four{top:83%;right:8px;width:43px;height:43px;font-size:23px;animation-delay:2s}
+.coin-eth{color:#fff;background:radial-gradient(circle at 30% 25%,#d5f3ff,#65b8ff 40%,#173a91 75%,#a8e7ff);border-color:#80caff}
+@keyframes coinFloat{
+0%,100%{transform:translateY(0) rotateY(0deg) rotate(-8deg)}
+50%{transform:translateY(-24px) rotateY(180deg) rotate(8deg)}
+}
+.spark{
+position:fixed;
+z-index:-1;
+width:4px;height:4px;
+border-radius:50%;
+background:#fff4a6;
+box-shadow:0 0 8px 3px #ffcf42;
+animation:sparkle 2s infinite alternate;
+}
+.s1{top:16%;left:35%}.s2{top:42%;left:8%;animation-delay:.5s}
+.s3{top:62%;right:12%;animation-delay:1s}.s4{top:82%;left:45%;animation-delay:1.5s}
+@keyframes sparkle{from{opacity:.2;transform:scale(.5)}to{opacity:1;transform:scale(1.8)}}
+
 .container{
 width:100%;
 max-width:520px;
 margin:auto;
-padding:17px 15px 25px;
+padding:16px 14px 28px;
+position:relative;
 }
 .header{
 display:flex;
-justify-content:space-between;
 align-items:center;
-margin-bottom:23px;
-padding:5px 2px 15px;
-border-bottom:1px solid #c5a45f;
+justify-content:space-between;
+margin-bottom:22px;
+padding-bottom:13px;
+border-bottom:1px solid #d49b2e88;
 }
 .logo{
-font-size:24px;
+font-size:25px;
 font-weight:1000;
 letter-spacing:2px;
-background:linear-gradient(110deg,#815017,#d9ad4e,#fff0b4,#9c681d);
+background:linear-gradient(180deg,#fff9c5,#ffd44d 35%,#a45b00 70%,#fff0a0);
 -webkit-background-clip:text;
 background-clip:text;
 color:transparent;
-filter:drop-shadow(0 2px 2px #9a6d2855);
+filter:drop-shadow(0 2px 2px #ffb000);
 }
-.logo span{color:#7185a8}
+.logo span{color:#fff}
 .profile-icon{
 width:43px;height:43px;
 border-radius:50%;
@@ -72,55 +164,54 @@ display:flex;
 align-items:center;
 justify-content:center;
 text-decoration:none;
-font-size:20px;
-color:#93651f;
-background:linear-gradient(145deg,#fff,#d5e4fb,#e9d9f9);
-border:1px solid #d6b56f;
-box-shadow:0 5px 15px #819acb55,inset 0 2px 5px white,0 0 12px #f0d28a55;
+font-size:21px;
+color:#fff;
+background:linear-gradient(145deg,#173b71,#020817);
+border:2px solid #e4b443;
+box-shadow:0 0 12px #008dff, inset 0 0 9px #fff4;
 }
-.welcome{margin-bottom:19px}
+.welcome{margin-bottom:17px}
 .welcome h2{
-font-size:22px;
-margin-bottom:7px;
-background:linear-gradient(100deg,#344a76,#7856a2,#9b6b29);
+font-size:23px;
+font-weight:1000;
+margin-bottom:6px;
+background:linear-gradient(90deg,#00c8ff,#fff,#e879ff);
 -webkit-background-clip:text;
 background-clip:text;
 color:transparent;
-filter:drop-shadow(0 2px 1px #ffffff);
+filter:drop-shadow(0 0 8px #008dff);
 }
-.welcome p{font-size:12px;color:#687b9b}
+.welcome p{font-size:12px;color:#d7e8ff}
 .balance-card{
 position:relative;
 overflow:hidden;
-padding:23px 20px;
+padding:22px 18px;
 margin-bottom:15px;
-border-radius:20px;
-color:#76501a;
+border-radius:22px;
+color:#241300;
 background:
-radial-gradient(circle at 90% 10%,#ffffffcc,transparent 35%),
-linear-gradient(125deg,#f8e8ad,#efd18b 40%,#dfbd70 78%,#f9e6b2);
-border:1px solid #f5d990;
-box-shadow:0 12px 30px #ad873d55,inset 0 2px 5px #fff,inset 0 -5px 12px #b58b3b55;
+radial-gradient(circle at 80% 15%,#fff6ad99,transparent 35%),
+linear-gradient(135deg,#ffef9b,#e9a51d 32%,#8b4d00 65%,#f5c84b);
+border:2px solid #ffe37a;
+box-shadow:0 0 12px #ffc42d,0 0 32px #e9a51d77,inset 0 2px 8px #fff8c7,inset 0 -8px 16px #6e3900;
 }
 .balance-card:before{
 content:"♛";
 position:absolute;
-right:12px;
-top:10px;
-font-size:100px;
-color:#fff;
-opacity:.48;
-transform:rotate(12deg);
-text-shadow:0 3px 12px #b58c3b55;
+right:8px;top:-4px;
+font-size:105px;
+color:#fff5b7;
+opacity:.22;
+text-shadow:0 0 15px #fff;
 }
 .balance-card:after{
 content:"";
 position:absolute;
-width:180px;height:180px;
-border:1px solid #ffffffbb;
+width:220px;height:220px;
+border:1px solid #fff7b0;
 border-radius:50%;
-right:-70px;bottom:-115px;
-box-shadow:0 0 0 15px #fff3,0 0 0 30px #fff2;
+right:-100px;bottom:-150px;
+box-shadow:0 0 0 13px #fff2,0 0 0 27px #fff1;
 }
 .balance-card p{
 position:relative;
@@ -128,350 +219,240 @@ z-index:1;
 font-size:12px;
 font-weight:1000;
 letter-spacing:1px;
-text-shadow:0 1px 2px #fff;
+color:#352000;
 }
 .balance{
 position:relative;
 z-index:1;
-font-size:34px;
+font-size:36px;
 font-weight:1000;
-margin:11px 0 19px;
-background:linear-gradient(180deg,#795018,#b47b25 35%,#f8e6a9 55%,#98621b 78%,#d8ad55);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-filter:drop-shadow(0 2px 1px #ffffff);
+margin:12px 0 20px;
+color:#fff1a6;
+-webkit-text-stroke:.6px #9c5900;
+text-shadow:0 2px 0 #9a5700,0 4px 0 #6d3900,0 0 12px #fff5a0;
+overflow-wrap:anywhere;
 }
-.balance-actions{
-position:relative;
-z-index:2;
-display:flex;
-gap:10px;
-}
+.balance-actions{position:relative;z-index:2;display:flex;gap:10px}
 .balance-actions a{
 flex:1;
 text-align:center;
-padding:12px 7px;
-border-radius:10px;
+padding:13px 7px;
+border-radius:30px;
 text-decoration:none;
-font-size:12px;
+font-size:13px;
 font-weight:1000;
-transition:.25s;
+transition:.2s;
 }
-.balance-actions a:hover{transform:translateY(-3px)}
+.balance-actions a:active{transform:scale(.96)}
 .recharge-btn{
-background:linear-gradient(145deg,#f5f9ff,#cbdff8,#eaf3ff);
-color:#365d91;
-border:1px solid #a9c5e9;
-box-shadow:0 5px 15px #718ebc55,inset 0 1px 4px white;
-text-shadow:0 1px 1px white;
+color:white;
+background:linear-gradient(180deg,#39d7ff,#008bff 50%,#003fbb);
+border:2px solid #78e7ff;
+box-shadow:0 0 12px #00aaff, inset 0 2px 5px #fff8;
+text-shadow:0 2px 3px #002f8a;
 }
 .withdraw-btn{
-background:linear-gradient(145deg,#fff6dc,#edcf8d,#fff0c7);
-color:#80591e;
-border:1px solid #d7b66d;
-box-shadow:0 5px 15px #b18b4655,inset 0 1px 4px white;
-text-shadow:0 1px 1px white;
+color:#251400;
+background:linear-gradient(180deg,#fff3a4,#ffca32 50%,#bd7600);
+border:2px solid #fff0a0;
+box-shadow:0 0 12px #ffbd26,inset 0 2px 5px #fff8;
+text-shadow:0 1px 1px #fff4a4;
 }
-.stats{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-bottom:15px;
-}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}
 .stat-card{
 position:relative;
 overflow:hidden;
-padding:17px 14px;
-border-radius:16px;
-background:linear-gradient(145deg,#c9def8,#e4edfc 75%);
-border:1px solid #ffffff;
-box-shadow:0 9px 22px #718dbd45,inset 0 1px 5px white;
+padding:16px 13px;
+border-radius:18px;
+background:linear-gradient(145deg,#092b58ed,#06132bee 70%,#020a1b);
+border:1px solid #168dff;
+box-shadow:0 0 10px #008cff88,0 8px 22px #0009,inset 0 1px 7px #75caff44;
 }
 .stat-card:nth-child(2){
-background:linear-gradient(145deg,#dfcdf5,#f1e4fa 75%);
+border-color:#bd4dff;
+box-shadow:0 0 12px #a52bff88,0 8px 22px #0009,inset 0 1px 7px #e1a0ff44;
 }
 .stat-card:after{
 content:"";
 position:absolute;
-width:90px;height:90px;
-right:-55px;top:-55px;
+width:100px;height:100px;
+right:-60px;top:-60px;
 border-radius:50%;
-background:#ffffffa0;
-filter:blur(5px);
+background:#fff;
+opacity:.07;
+filter:blur(8px);
 }
-.stat-card p{
-font-size:11px;
-color:#526789;
-font-weight:800;
-margin-bottom:10px;
-}
+.stat-card p{font-size:11px;color:#e6f3ff;font-weight:800;margin-bottom:10px}
 .stat-card h3{
 font-size:23px;
-background:linear-gradient(180deg,#76501c,#d3a44b,#95651e);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-filter:drop-shadow(0 1px 1px white);
+font-weight:1000;
+color:#ffd85c;
+text-shadow:0 0 9px #ffb000;
 overflow-wrap:anywhere;
 }
-.stat-card small{
-display:block;
-font-size:9px;
-color:#657897;
-margin-top:7px;
-line-height:1.5;
-}
+.stat-card small{display:block;font-size:9px;color:#c4d9f5;margin-top:7px;line-height:1.5}
 .vip-card{
 position:relative;
 overflow:hidden;
-background:
-radial-gradient(circle at 100% 0%,#f3d18c80,transparent 45%),
-linear-gradient(135deg,#f4e2b9,#e4d5f5 70%);
-border:1px solid #d9bd7d;
-border-radius:17px;
+background:linear-gradient(120deg,#291a06,#101a2d 50%,#050b18);
+border:1px solid #e9b83e;
+border-radius:19px;
 padding:18px;
 margin-bottom:15px;
-box-shadow:0 10px 25px #9381b54a,inset 0 1px 5px white;
+box-shadow:0 0 12px #d69b28aa,0 9px 22px #0009,inset 0 1px 7px #ffe18a33;
 }
-.vip-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:13px;
+.vip-card:after{
+content:"♛";
+position:absolute;
+right:12px;top:0;
+font-size:95px;
+color:#ffd65b;
+opacity:.12;
 }
-.vip-label{
-font-size:10px;
-letter-spacing:1.5px;
-color:#657797;
-font-weight:900;
-margin-bottom:6px;
-}
-.vip-level{
-font-size:22px;
-font-weight:1000;
-background:linear-gradient(180deg,#795018,#d0a04b,#93611c);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-filter:drop-shadow(0 1px 1px white);
-}
-.vip-info{
-font-size:11px;
-color:#657694;
-margin-bottom:12px;
-}
+.vip-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;position:relative;z-index:1}
+.vip-label{font-size:10px;letter-spacing:1.5px;color:#fff0bd;font-weight:900;margin-bottom:6px}
+.vip-level{font-size:24px;font-weight:1000;color:#ffda59;text-shadow:0 0 10px #ffb000}
+.vip-info{font-size:11px;color:#fff0ca;margin-bottom:12px;position:relative;z-index:1}
 .progress-bar{
-width:100%;
-height:10px;
-background:#d2dced;
-border:1px solid #bac9e0;
+width:100%;height:11px;
+background:#080d19;
+border:1px solid #d6a83b;
 border-radius:20px;
 overflow:hidden;
-box-shadow:inset 0 2px 5px #8798b855;
+box-shadow:inset 0 2px 5px #000;
 }
 .progress-fill{
-width:0%;
-height:100%;
-background:linear-gradient(90deg,#7eade8,#b49be6,#e9a9c4,#dfbd6c);
+width:0%;height:100%;
+background:linear-gradient(90deg,#ff9d00,#ffe96b,#fff2ad);
 border-radius:20px;
-box-shadow:0 0 12px #b99ae8;
+box-shadow:0 0 12px #ffbd24;
 transition:width .5s;
 }
 .task-counter{
-background:linear-gradient(145deg,#cbdff8,#e2d8f5);
-border:1px solid #ffffff;
-border-radius:17px;
-padding:17px;
+background:linear-gradient(145deg,#071a37f5,#071022f5);
+border:1px solid #287dcc;
+border-radius:18px;
+padding:16px;
 margin-bottom:21px;
-box-shadow:0 10px 25px #718dbd45,inset 0 1px 4px white;
+box-shadow:0 0 12px #087dff66,0 10px 24px #0009,inset 0 1px 8px #6bcaff22;
 }
-.section-heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-margin-bottom:14px;
-}
-.section-heading h3{
-font-size:15px;
-background:linear-gradient(100deg,#354c75,#73569b,#946625);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-filter:drop-shadow(0 1px 1px white);
-}
-.section-heading a{
-font-size:11px;
-color:#8c6428;
-font-weight:900;
-text-decoration:none;
-white-space:nowrap;
-}
-.task-numbers{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
-}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.section-heading h3{font-size:15px;color:#ffda62;text-shadow:0 0 8px #ffb000}
+.section-heading a{font-size:11px;color:#ffd65a;font-weight:900;text-decoration:none;white-space:nowrap}
+.task-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .task-number{
-background:linear-gradient(145deg,#fff,#cbdff8);
-border:1px solid #ffffff;
-border-radius:12px;
+background:linear-gradient(145deg,#17283e,#09111f);
+border:1px solid #53718c;
+border-radius:13px;
 padding:13px 5px;
 text-align:center;
-box-shadow:inset 0 1px 4px white,0 5px 12px #7f96bf45;
+box-shadow:inset 0 1px 6px #ffffff16,0 5px 12px #0008;
 }
-.task-number:nth-child(2){
-background:linear-gradient(145deg,#fff,#dfcff5);
-}
-.task-number:nth-child(3){
-background:linear-gradient(145deg,#fff,#f3d2df);
-}
-.task-number h2{
-font-size:23px;
-background:linear-gradient(180deg,#75501b,#d0a04a,#94621d);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-filter:drop-shadow(0 1px 1px white);
-margin-bottom:6px;
-}
-.task-number p{font-size:9px;color:#607494;font-weight:800}
-.task-progress-text{
-font-size:11px;
-color:#5e7192;
-margin-top:13px;
-}
+.task-number:nth-child(1){border-color:#20d9bb;box-shadow:0 0 8px #00d5ad55}
+.task-number:nth-child(2){border-color:#159dff;box-shadow:0 0 8px #008dff55}
+.task-number:nth-child(3){border-color:#a75aff;box-shadow:0 0 8px #9c43ff55}
+.task-number h2{font-size:23px;color:#fff;text-shadow:0 0 9px #4abaff;margin-bottom:6px}
+.task-number p{font-size:9px;color:#d8e8ff;font-weight:800}
+.task-progress-text{font-size:11px;color:#d4e5ff;margin-top:13px}
 .task-card{
 position:relative;
 overflow:hidden;
-background:linear-gradient(145deg,#f5f9ff,#d3e3f8);
-border:1px solid #ffffff;
-padding:13px;
-border-radius:14px;
+background:linear-gradient(145deg,#0c2345f5,#07101ff5);
+border:1px solid #286ba8;
+padding:12px;
+border-radius:15px;
 display:flex;
 align-items:center;
 gap:11px;
 margin-bottom:10px;
-box-shadow:0 8px 20px #718dbd45,inset 0 1px 3px white;
+box-shadow:0 0 8px #007dff44,0 7px 18px #0008,inset 0 1px 5px #8bd4ff22;
 }
 .task-icon{
 width:48px;height:48px;
 flex-shrink:0;
-background:linear-gradient(145deg,#f8e9bd,#c9ddf8);
-border:1px solid #d9bd7d;
+background:linear-gradient(145deg,#087dff,#061c55);
+border:1px solid #36cfff;
 border-radius:12px;
 display:flex;
 align-items:center;
 justify-content:center;
 font-size:21px;
 overflow:hidden;
-box-shadow:0 5px 13px #8a9cbd55,inset 0 1px 3px white;
+box-shadow:0 0 12px #008cff88,inset 0 1px 5px #fff4;
 }
 .task-icon img{width:100%;height:100%;object-fit:cover}
 .task-info{flex:1;min-width:0}
-.task-info h4{
-font-size:12px;
-margin-bottom:5px;
-overflow-wrap:anywhere;
-color:#3d5277;
-text-shadow:0 1px 1px white;
-}
-.task-info p{
-font-size:10px;
-color:#687d9e;
-margin-top:4px;
-}
-.task-price{
-background:linear-gradient(180deg,#79521c,#d0a04b,#94621d);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-font-size:12px;
-font-weight:1000;
-text-align:right;
-white-space:nowrap;
-filter:drop-shadow(0 1px 1px white);
-}
-.task-profit{
-font-size:10px;
-color:#21835e!important;
-font-weight:900;
-margin-top:5px;
-}
+.task-info h4{font-size:12px;margin-bottom:5px;overflow-wrap:anywhere;color:#fff;text-shadow:0 1px 4px #008cff}
+.task-info p{font-size:10px;color:#c5d9f3;margin-top:4px}
+.task-price{color:#ffdb5b;font-size:12px;font-weight:1000;text-align:right;white-space:nowrap;text-shadow:0 0 8px #ffae00}
+.task-profit{font-size:10px;color:#31f4a4!important;font-weight:900;margin-top:5px}
 .empty-tasks{
-background:linear-gradient(145deg,#f5f9ff,#cbdff8,#e6dafa);
-border:1px dashed #9caed0;
+background:linear-gradient(145deg,#071b39,#07101f);
+border:1px dashed #388bd1;
 border-radius:13px;
 padding:20px;
 text-align:center;
-color:#657897;
+color:#c5d9f3;
 font-size:11px;
 margin-bottom:12px;
 }
-.daily-card{
-border:1px solid #d8bc7b;
-background:linear-gradient(145deg,#f5e5bc,#e5d7f6);
-}
-.daily-card .task-icon{color:#986b24}
+.daily-card{border-color:#d4a12f;background:linear-gradient(145deg,#261b08,#10192b)}
+.daily-card .task-icon{background:linear-gradient(145deg,#ffdb5b,#9a5800);border-color:#ffe58b;box-shadow:0 0 12px #ffb000}
 .bottom-nav{
 position:fixed;
-bottom:0;
-left:0;
-width:100%;
-background:linear-gradient(90deg,#f4f8fffa,#e1eafbfa,#eee2fafa);
-border-top:1px solid #ffffff;
+bottom:0;left:0;width:100%;
+background:linear-gradient(90deg,#020713f7,#101a2cf7,#020713f7);
+border-top:1px solid #d7a83d;
 display:flex;
 justify-content:space-around;
-padding:10px 3px max(10px,env(safe-area-inset-bottom));
+padding:9px 3px max(10px,env(safe-area-inset-bottom));
 z-index:20;
 backdrop-filter:blur(18px);
-box-shadow:0 -8px 25px #7188b344;
+box-shadow:0 -5px 22px #007bff55,0 0 12px #ffb00033;
 }
 .bottom-nav a{
 text-decoration:none;
-color:#687c9d;
+color:#d5dff0;
 font-size:9px;
 font-weight:800;
 text-align:center;
 flex:1;
+padding:5px 1px;
+border-radius:12px;
 transition:.2s;
 }
-.bottom-nav a span{
-display:block;
-font-size:19px;
-margin-bottom:4px;
-}
+.bottom-nav a span{display:block;font-size:19px;margin-bottom:4px}
 .bottom-nav a.active{
-color:#93651f;
-text-shadow:0 1px 7px #d9bd7d;
+color:#171000;
+background:linear-gradient(180deg,#fff2a2,#ffc52c,#a96100);
+border:1px solid #fff0a0;
+box-shadow:0 0 12px #ffbd2d;
+text-shadow:0 1px 1px #fff3a3;
 }
 .chat-btn{
 position:fixed;
-right:17px;
-bottom:90px;
+right:16px;bottom:88px;
 width:49px;height:49px;
 border-radius:50%;
-background:linear-gradient(145deg,#fff4d3,#d7e6fb,#e4d2f5);
-color:#8d6424;
-border:1px solid #ffffff;
+background:linear-gradient(145deg,#29d5ff,#0064ed,#071d5e);
+color:white;
+border:2px solid #79e5ff;
 display:flex;
 align-items:center;
 justify-content:center;
 text-decoration:none;
 font-size:21px;
-box-shadow:0 5px 22px #8197c455,inset 0 2px 4px white;
+box-shadow:0 0 14px #008cff,0 0 25px #008cff77,inset 0 2px 5px #fff8;
 z-index:15;
-transition:.25s;
 }
-.chat-btn:hover{transform:scale(1.08)}
 @media(max-width:370px){
 .container{padding:13px 10px}
 .logo{font-size:21px}
-.welcome h2{font-size:19px}
+.welcome h2{font-size:20px}
 .balance{font-size:29px}
 .stat-card h3{font-size:19px}
 .task-number h2{font-size:20px}
+.coin{width:48px;height:48px;font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{animation:none!important;transition:none!important}
@@ -480,92 +461,106 @@ transition:.25s;
 </head>
 
 <body>
+
+<div class="crypto-bg">
+ <div class="glow-orb orb-blue"></div>
+ <div class="glow-orb orb-gold"></div>
+ <div class="glow-orb orb-purple"></div>
+</div>
+
+<div class="coin coin-one">₿</div>
+<div class="coin coin-two coin-eth">◆</div>
+<div class="coin coin-three">₿</div>
+<div class="coin coin-four">₿</div>
+<div class="spark s1"></div>
+<div class="spark s2"></div>
+<div class="spark s3"></div>
+<div class="spark s4"></div>
+
 <div class="container">
 
 <div class="header">
-<div class="logo">♛ ALIBABA<span>.</span></div>
-<a href="profile.html" class="profile-icon">👤</a>
+ <div class="logo">♛ ALIBABA<span>.</span></div>
+ <a href="profile.html" class="profile-icon">👤</a>
 </div>
 
 <div class="welcome">
-<h2 id="welcomeName">Welcome Back!</h2>
-<p>✦ Your premium dashboard is ready</p>
+ <h2 id="welcomeName">Welcome Back!</h2>
+ <p>✦ Your premium dashboard is ready</p>
 </div>
 
 <div class="balance-card">
-<p>✦ AVAILABLE BALANCE</p>
-<div class="balance" id="balance">$0.00</div>
-<div class="balance-actions">
-<a href="recharge.html" class="recharge-btn">＋ Recharge</a>
-<a href="withdraw.html" class="withdraw-btn">↗ Withdraw</a>
-</div>
+ <p>✦ AVAILABLE BALANCE</p>
+ <div class="balance" id="balance">$0.00</div>
+ <div class="balance-actions">
+  <a href="recharge.html" class="recharge-btn">＋ Recharge</a>
+  <a href="withdraw.html" class="withdraw-btn">↗ Withdraw</a>
+ </div>
 </div>
 
 <div class="stats">
-<div class="stat-card">
-<p>Today's Earning</p>
-<h3 id="todayEarning">$0.00</h3>
-<small>Today's completed task income</small>
-</div>
-<div class="stat-card">
-<p>Lifetime Earning</p>
-<h3 id="lifetimeEarning">$0.00</h3>
-<small>Total all-time income</small>
-</div>
+ <div class="stat-card">
+  <p>Today's Earning</p>
+  <h3 id="todayEarning">$0.00</h3>
+  <small>Today's completed task income</small>
+ </div>
+ <div class="stat-card">
+  <p>Lifetime Earning</p>
+  <h3 id="lifetimeEarning">$0.00</h3>
+  <small>Total all-time income</small>
+ </div>
 </div>
 
 <div class="vip-card">
-<div class="vip-top">
-<div>
-<div class="vip-label">YOUR MEMBERSHIP</div>
-<div class="vip-level" id="vipLevel">👑 VIP 1</div>
-</div>
-<div class="vip-level" id="vipNumber">01</div>
-</div>
-<div class="vip-info" id="vipInfo">Complete 10 tasks to upgrade to VIP 2</div>
-<div class="progress-bar">
-<div class="progress-fill" id="vipProgress"></div>
-</div>
+ <div class="vip-top">
+  <div>
+   <div class="vip-label">YOUR MEMBERSHIP</div>
+   <div class="vip-level" id="vipLevel">👑 VIP 1</div>
+  </div>
+  <div class="vip-level" id="vipNumber">01</div>
+ </div>
+ <div class="vip-info" id="vipInfo">Complete 10 tasks to upgrade to VIP 2</div>
+ <div class="progress-bar"><div class="progress-fill" id="vipProgress"></div></div>
 </div>
 
 <div class="task-counter">
-<div class="section-heading">
-<h3>✦ Task Counter</h3>
-<a href="tasks.html">View Tasks →</a>
-</div>
-<div class="task-numbers">
-<div class="task-number">
-<h2 id="completedTasks">0</h2>
-<p>Completed</p>
-</div>
-<div class="task-number">
-<h2 id="totalTasks">0</h2>
-<p>Total Tasks</p>
-</div>
-<div class="task-number">
-<h2 id="remainingTasks">0</h2>
-<p>Remaining</p>
-</div>
-</div>
-<div class="task-progress-text" id="taskProgressText">Your progress: 0 tasks completed</div>
+ <div class="section-heading">
+  <h3>✦ Task Counter</h3>
+  <a href="task.html">View Tasks →</a>
+ </div>
+ <div class="task-numbers">
+  <div class="task-number">
+   <h2 id="completedTasks">0</h2>
+   <p>Completed</p>
+  </div>
+  <div class="task-number">
+   <h2 id="totalTasks">0</h2>
+   <p>Total Tasks</p>
+  </div>
+  <div class="task-number">
+   <h2 id="remainingTasks">0</h2>
+   <p>Remaining</p>
+  </div>
+ </div>
+ <div class="task-progress-text" id="taskProgressText">Your progress: 0 tasks completed</div>
 </div>
 
 <div class="section-heading">
-<h3>✦ Today's Tasks</h3>
-<a href="tasks.html">View All →</a>
+ <h3>✦ Today's Tasks</h3>
+ <a href="task.html">View All →</a>
 </div>
 
 <div id="globalTaskPreview">
-<div class="empty-tasks">Loading admin tasks...</div>
+ <div class="empty-tasks">Loading admin tasks...</div>
 </div>
 
 <div class="task-card daily-card">
-<div class="task-icon">⭐</div>
-<div class="task-info">
-<h4>Daily Rewards</h4>
-<p>Check your daily earning progress</p>
-</div>
-<div class="task-price" id="dailyReward">$0.00</div>
+ <div class="task-icon">⭐</div>
+ <div class="task-info">
+  <h4>Daily Rewards</h4>
+  <p>Check your daily earning progress</p>
+ </div>
+ <div class="task-price" id="dailyReward">$0.00</div>
 </div>
 
 </div>
@@ -573,19 +568,18 @@ transition:.25s;
 <a href="support.html" class="chat-btn">✉</a>
 
 <div class="bottom-nav">
-<a href="dashboard.html" class="active"><span>⌂</span>Home</a>
-<a href="recharge.html"><span>＋</span>Recharge</a>
-<a href="orders.html"><span>▤</span>Orders</a>
-<a href="withdraw.html"><span>↗</span>Withdraw</a>
-<a href="profile.html"><span>♙</span>Profile</a>
+ <a href="dashboard.html" class="active"><span>⌂</span>Home</a>
+ <a href="recharge.html"><span>＋</span>Recharge</a>
+ <a href="orders.html"><span>▤</span>Orders</a>
+ <a href="withdraw.html"><span>↗</span>Withdraw</a>
+ <a href="profile.html"><span>♙</span>Profile</a>
 </div>
 
 <script type="module">
 import {auth,db} from "./firebase.js";
 
-import {
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
  doc,onSnapshot,collection,query,where,orderBy
@@ -735,19 +729,4 @@ function updateVIP(completed){
  const progress=Math.min(100,(completed/10)*100);
 
  $("vipProgress").style.width=progress+"%";
- $("vipLevel").textContent=completed>=10?"👑 VIP 2":"👑 VIP 1";
- $("vipNumber").textContent=completed>=10?"02":"01";
-
- $("vipInfo").textContent=completed>=10
-  ?"VIP 2 membership unlocked"
-  :"Complete "+(10-completed)+" more tasks to upgrade to VIP 2";
-}
-
-window.addEventListener("pagehide",()=>{
- if(stopUserListener)stopUserListener();
- if(stopTasksListener)stopTasksListener();
- if(stopAuthListener)stopAuthListener();
-});
-</script>
-</body>
-</html>
+ $("v
