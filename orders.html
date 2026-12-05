@@ -8,45 +8,177 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;padding-bottom:75px}
-.container{max-width:430px;margin:auto;padding:14px}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.logo{font-size:21px;font-weight:900;color:#f3cf69;letter-spacing:1px}
-.back{color:#f3cf69;text-decoration:none;font-size:12px}
-.heading{margin-bottom:16px}
-.heading h2{font-size:19px;margin-bottom:5px}
-.heading p{font-size:11px;color:#9ca6bd}
-.summary{background:linear-gradient(135deg,#e8c45e,#b88a28,#f7dfa0);color:#171717;padding:15px;border-radius:12px;margin-bottom:14px}
-.summary p{font-size:11px;font-weight:bold}
-.summary h2{font-size:25px;margin:7px 0}
-.summary small{font-size:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
-.stat{background:#171f33;border:1px solid #29334b;border-radius:10px;padding:12px}
-.stat p{font-size:10px;color:#9ca6bd;margin-bottom:6px}
-.stat h3{font-size:17px;color:#f3cf69}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
-.section-title h3{font-size:14px}
-.order-card{background:#171f33;border:1px solid #29334b;border-radius:10px;padding:13px;margin-bottom:10px}
-.order-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
-.order-name{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
-.order-id{font-size:9px;color:#9ca6bd;margin-top:4px;overflow-wrap:anywhere}
-.completed{background:#183b30;color:#72d5a8;padding:5px 8px;border-radius:20px;font-size:9px;white-space:nowrap}
-.order-image{width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-bottom:11px}
-.order-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #29334b;padding-top:11px}
-.detail p{font-size:9px;color:#9ca6bd;margin-bottom:5px}
-.detail h4{font-size:13px;color:#f3cf69;overflow-wrap:anywhere}
-.order-rating{font-size:12px;color:#f3cf69;margin-top:10px}
-.order-comment{font-size:11px;color:#c0c8d6;line-height:1.5;margin-top:8px;overflow-wrap:anywhere}
-.order-date{font-size:9px;color:#9ca6bd;margin-top:11px;padding-top:9px;border-top:1px solid #29334b}
-.empty{background:#171f33;border:1px dashed #46516a;border-radius:11px;padding:30px 15px;text-align:center}
-.empty-icon{font-size:30px;margin-bottom:10px}
-.empty h3{font-size:14px;margin-bottom:6px}
-.empty p{font-size:11px;line-height:1.6;color:#9ca6bd}
-.status-message{font-size:11px;color:#9ca6bd;text-align:center;padding:14px 5px;line-height:1.6}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#11182a;border-top:1px solid #29334b;display:flex;justify-content:space-around;padding:9px 3px;z-index:10}
-.bottom-nav a{text-decoration:none;color:#9ca6bd;font-size:9px;text-align:center;flex:1}
-.bottom-nav a span{display:block;font-size:17px;margin-bottom:3px}
-.bottom-nav a.active{color:#f3cf69}
+
+body{
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(circle at 10% 5%,#e5f4ff 0,transparent 32%),
+ radial-gradient(circle at 95% 20%,#f0e8ff 0,transparent 30%),
+ radial-gradient(circle at 50% 85%,#fff0f2 0,transparent 35%),
+ linear-gradient(135deg,#fffdf7,#f5f8ff,#fff7fb);
+ color:#29334b;
+ padding-bottom:82px;
+ min-height:100vh;
+}
+
+.container{max-width:430px;margin:auto;padding:16px}
+
+.header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:23px;
+}
+
+.logo{
+ font-size:22px;font-weight:900;
+ background:linear-gradient(110deg,#c28a24,#f2d58a,#bd8524);
+ -webkit-background-clip:text;
+ background-clip:text;color:transparent;
+ letter-spacing:1.2px;
+}
+
+.back{
+ color:#9a711e;text-decoration:none;
+ font-size:12px;font-weight:bold;
+ background:#fff8e8;padding:9px 12px;
+ border:1px solid #f1dfb6;border-radius:20px;
+ box-shadow:0 4px 12px #d6bd7c25;
+}
+
+.heading{margin-bottom:17px}
+.heading h2{font-size:21px;margin-bottom:6px;color:#303b58}
+.heading p{font-size:11px;color:#8490a7}
+
+.summary{
+ background:linear-gradient(125deg,#fff0c5,#ffe5a0,#fff8df);
+ color:#614716;padding:18px;
+ border-radius:17px;margin-bottom:14px;
+ border:1px solid #f3d88e;
+ box-shadow:0 8px 22px #d5ad5730,inset 0 1px 0 #fff;
+ position:relative;overflow:hidden;
+}
+.summary:after{
+ content:"";position:absolute;width:130px;height:130px;
+ border-radius:50%;background:#fff9df80;
+ right:-35px;top:-65px;
+}
+.summary p{font-size:11px;font-weight:bold;letter-spacing:.5px}
+.summary h2{font-size:29px;margin:8px 0;color:#986b17}
+.summary small{font-size:10px;color:#8a713f}
+
+.stats{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin-bottom:19px;
+}
+
+.stat{
+ background:linear-gradient(145deg,#fff,#f8faff);
+ border:1px solid #e5e9f4;border-radius:14px;
+ padding:14px;
+ box-shadow:0 5px 16px #8297bd18;
+}
+.stat p{font-size:10px;color:#8792a8;margin-bottom:7px}
+.stat h3{font-size:18px;color:#a47a27;overflow-wrap:anywhere}
+
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:12px;
+}
+.section-title h3{font-size:15px;color:#303b58}
+
+.order-card{
+ background:linear-gradient(145deg,#fff,#fbfcff);
+ border:1px solid #e6eaf4;border-radius:15px;
+ padding:14px;margin-bottom:12px;
+ box-shadow:0 6px 18px #8297bd20;
+}
+
+.order-top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;margin-bottom:12px;
+}
+.order-name{
+ font-size:13px;font-weight:bold;
+ color:#34415e;overflow-wrap:anywhere;
+}
+.order-id{
+ font-size:9px;color:#99a2b4;
+ margin-top:5px;overflow-wrap:anywhere;
+}
+.completed{
+ background:linear-gradient(120deg,#e4f8ed,#d9f3e8);
+ color:#26845b;padding:6px 10px;
+ border:1px solid #c4ead7;border-radius:20px;
+ font-size:9px;white-space:nowrap;font-weight:bold;
+}
+.order-image{
+ width:100%;max-height:180px;object-fit:cover;
+ border-radius:11px;margin-bottom:12px;
+ border:1px solid #e8eaf2;
+}
+.order-details{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;border-top:1px solid #edf0f6;
+ padding-top:12px;
+}
+.detail{
+ background:linear-gradient(135deg,#f5f8ff,#fff8f0);
+ border:1px solid #edf0f6;
+ border-radius:10px;padding:10px;
+ min-width:0;
+}
+.detail p{font-size:9px;color:#8792a8;margin-bottom:6px}
+.detail h4{font-size:13px;color:#a47a27;overflow-wrap:anywhere}
+
+.order-rating{
+ font-size:12px;color:#d49a28;margin-top:11px;
+}
+.order-comment{
+ font-size:11px;color:#758098;
+ line-height:1.6;margin-top:9px;overflow-wrap:anywhere;
+}
+.order-date{
+ font-size:9px;color:#8993a8;
+ margin-top:12px;padding-top:10px;
+ border-top:1px solid #edf0f6;
+}
+
+.empty{
+ background:linear-gradient(145deg,#fff,#f8faff);
+ border:1px dashed #cbd5e8;border-radius:16px;
+ padding:32px 15px;text-align:center;
+ box-shadow:0 6px 18px #8297bd16;
+}
+.empty-icon{font-size:34px;margin-bottom:11px}
+.empty h3{font-size:15px;margin-bottom:7px;color:#34415e}
+.empty p{font-size:11px;line-height:1.7;color:#8993a8}
+
+.status-message{
+ font-size:11px;color:#8993a8;
+ text-align:center;padding:17px 5px;line-height:1.7;
+}
+
+.bottom-nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#ffffffed;
+ backdrop-filter:blur(15px);
+ border-top:1px solid #e7eaf2;
+ display:flex;justify-content:space-around;
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+ z-index:10;
+ box-shadow:0 -5px 20px #8da0c21a;
+}
+.bottom-nav a{
+ text-decoration:none;color:#929bb0;
+ font-size:9px;text-align:center;flex:1;
+ font-weight:bold;
+}
+.bottom-nav a span{
+ display:block;font-size:19px;margin-bottom:4px;
+}
+.bottom-nav a.active{color:#bd8b2b}
+.bottom-nav a.active span{
+ text-shadow:0 2px 10px #e8c76b90;
+}
 </style>
 </head>
 
@@ -93,7 +225,7 @@ body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;padding-bottom:7
 <div class="bottom-nav">
 <a href="dashboard.html"><span>⌂</span>Home</a>
 <a href="recharge.html"><span>＋</span>Recharge</a>
-<a href="orders.html" class="active"><span>▤</span>Orders</a>
+<a href="oder.html" class="active"><span>▤</span>Orders</a>
 <a href="withdraw.html"><span>↗</span>Withdraw</a>
 <a href="profile.html"><span>♙</span>Profile</a>
 </div>
