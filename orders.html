@@ -4,230 +4,446 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alibaba - Orders</title>
+<title>Alibaba - My Orders</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
 body{
  font-family:Arial,sans-serif;
- background:
- radial-gradient(circle at 10% 5%,#e5f4ff 0,transparent 32%),
- radial-gradient(circle at 95% 20%,#f0e8ff 0,transparent 30%),
- radial-gradient(circle at 50% 85%,#fff0f2 0,transparent 35%),
- linear-gradient(135deg,#fffdf7,#f5f8ff,#fff7fb);
- color:#29334b;
- padding-bottom:82px;
+ color:#35415e;
  min-height:100vh;
+ padding-bottom:90px;
+ background:
+ radial-gradient(ellipse at 5% 5%,#b9dcff 0,transparent 38%),
+ radial-gradient(ellipse at 95% 10%,#e4caff 0,transparent 36%),
+ radial-gradient(ellipse at 90% 55%,#ffd5e5 0,transparent 38%),
+ radial-gradient(ellipse at 5% 80%,#ffe6b6 0,transparent 38%),
+ linear-gradient(135deg,#eaf5ff,#f4eaff,#fff0f5,#fff4dc);
+ background-attachment:fixed;
+ overflow-x:hidden;
 }
 
-.container{max-width:430px;margin:auto;padding:16px}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ background:
+ radial-gradient(circle at 20% 30%,#ffffff90 0 2px,transparent 3px),
+ radial-gradient(circle at 80% 45%,#ffffff90 0 3px,transparent 4px),
+ radial-gradient(circle at 45% 80%,#ffffff80 0 2px,transparent 3px);
+ background-size:150px 150px,210px 210px,180px 180px;
+}
+
+.container{
+ max-width:440px;
+ margin:auto;
+ padding:17px 15px;
+}
 
 .header{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:23px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:23px;
 }
 
 .logo{
- font-size:22px;font-weight:900;
- background:linear-gradient(110deg,#c28a24,#f2d58a,#bd8524);
+ font-size:24px;
+ font-weight:1000;
+ letter-spacing:1.5px;
+ background:linear-gradient(110deg,#a66b16,#f1d17a,#b77b20,#f5df9f);
  -webkit-background-clip:text;
- background-clip:text;color:transparent;
- letter-spacing:1.2px;
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 2px 3px #c89a3d55);
 }
 
 .back{
- color:#9a711e;text-decoration:none;
- font-size:12px;font-weight:bold;
- background:#fff8e8;padding:9px 12px;
- border:1px solid #f1dfb6;border-radius:20px;
- box-shadow:0 4px 12px #d6bd7c25;
+ text-decoration:none;
+ color:#84601e;
+ font-size:11px;
+ font-weight:bold;
+ padding:10px 14px;
+ border-radius:22px;
+ border:1px solid #f3d89c;
+ background:linear-gradient(135deg,#fffdf3,#ffedc5);
+ box-shadow:0 5px 13px #b48a3b35,inset 0 1px 3px white;
 }
 
-.heading{margin-bottom:17px}
-.heading h2{font-size:21px;margin-bottom:6px;color:#303b58}
-.heading p{font-size:11px;color:#8490a7}
+.heading{
+ margin-bottom:18px;
+}
+.heading h2{
+ font-size:23px;
+ color:#38476a;
+ margin-bottom:6px;
+ text-shadow:0 2px 5px #ffffff;
+}
+.heading p{
+ color:#7586a7;
+ font-size:11px;
+}
 
 .summary{
- background:linear-gradient(125deg,#fff0c5,#ffe5a0,#fff8df);
- color:#614716;padding:18px;
- border-radius:17px;margin-bottom:14px;
- border:1px solid #f3d88e;
- box-shadow:0 8px 22px #d5ad5730,inset 0 1px 0 #fff;
- position:relative;overflow:hidden;
+ position:relative;
+ overflow:hidden;
+ padding:20px;
+ border-radius:21px;
+ margin-bottom:15px;
+ color:#74521c;
+ border:1px solid #f3d38c;
+ background:
+ linear-gradient(120deg,#fff1bd 0%,#ffe1a0 35%,#fff3d1 65%,#f8dfaa 100%);
+ box-shadow:
+ 0 10px 25px #bd974a35,
+ inset 0 2px 5px #ffffff,
+ inset 0 -2px 5px #e4c47755;
 }
+
+.summary:before{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ border-radius:50%;
+ right:-65px;
+ top:-95px;
+ background:radial-gradient(circle,#ffffffb8,#ffffff00 70%);
+}
+
 .summary:after{
- content:"";position:absolute;width:130px;height:130px;
- border-radius:50%;background:#fff9df80;
- right:-35px;top:-65px;
+ content:"✦";
+ position:absolute;
+ right:22px;
+ bottom:12px;
+ font-size:34px;
+ color:#fff9df;
+ text-shadow:0 0 15px #d2a441;
 }
-.summary p{font-size:11px;font-weight:bold;letter-spacing:.5px}
-.summary h2{font-size:29px;margin:8px 0;color:#986b17}
-.summary small{font-size:10px;color:#8a713f}
+
+.summary-label{
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+.summary h2{
+ font-size:34px;
+ margin:10px 0 7px;
+ color:#a67520;
+ text-shadow:0 2px 5px #ffffff;
+}
+.summary small{
+ font-size:10px;
+ color:#927343;
+}
 
 .stats{
- display:grid;grid-template-columns:1fr 1fr;
- gap:10px;margin-bottom:19px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+ margin-bottom:23px;
 }
 
 .stat{
- background:linear-gradient(145deg,#fff,#f8faff);
- border:1px solid #e5e9f4;border-radius:14px;
- padding:14px;
- box-shadow:0 5px 16px #8297bd18;
+ position:relative;
+ overflow:hidden;
+ border-radius:17px;
+ padding:15px 13px;
+ border:1px solid #ffffff;
+ box-shadow:0 8px 19px #829acb30,inset 0 1px 4px #ffffff;
 }
-.stat p{font-size:10px;color:#8792a8;margin-bottom:7px}
-.stat h3{font-size:18px;color:#a47a27;overflow-wrap:anywhere}
+.stat:first-child{
+ background:linear-gradient(140deg,#d8eaff,#edf5ff,#d9e7ff);
+}
+.stat:last-child{
+ background:linear-gradient(140deg,#f1e0ff,#f8edff,#e8dcff);
+}
+.stat:after{
+ content:"";
+ position:absolute;
+ width:90px;
+ height:90px;
+ right:-35px;
+ top:-45px;
+ border-radius:50%;
+ background:#ffffff70;
+}
+.stat p{
+ font-size:10px;
+ font-weight:bold;
+ color:#7885a3;
+ margin-bottom:9px;
+}
+.stat h3{
+ font-size:19px;
+ color:#80642b;
+ overflow-wrap:anywhere;
+ text-shadow:0 1px 3px #ffffff;
+}
 
 .section-title{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:12px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:13px;
+ padding:0 3px;
 }
-.section-title h3{font-size:15px;color:#303b58}
+.section-title h3{
+ font-size:16px;
+ color:#3d4968;
+}
+.section-title span{
+ font-size:18px;
+}
 
 .order-card{
- background:linear-gradient(145deg,#fff,#fbfcff);
- border:1px solid #e6eaf4;border-radius:15px;
- padding:14px;margin-bottom:12px;
- box-shadow:0 6px 18px #8297bd20;
+ position:relative;
+ overflow:hidden;
+ border-radius:19px;
+ padding:15px;
+ margin-bottom:14px;
+ background:linear-gradient(145deg,#ffffffed,#f5f5ffed,#fff1f7ed);
+ border:1px solid #ffffff;
+ box-shadow:
+ 0 9px 22px #829acb30,
+ inset 0 1px 5px #ffffff,
+ 0 0 0 1px #dce5f755;
+}
+
+.order-card:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:4px;
+ background:linear-gradient(90deg,#8dc8ff,#c6a0ff,#ffb9d3,#f4d28b);
 }
 
 .order-top{
- display:flex;justify-content:space-between;
- align-items:center;gap:8px;margin-bottom:12px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin:5px 0 13px;
 }
+
 .order-name{
- font-size:13px;font-weight:bold;
- color:#34415e;overflow-wrap:anywhere;
+ font-size:13px;
+ font-weight:900;
+ color:#394868;
+ overflow-wrap:anywhere;
 }
 .order-id{
- font-size:9px;color:#99a2b4;
- margin-top:5px;overflow-wrap:anywhere;
+ font-size:9px;
+ color:#8994ad;
+ margin-top:5px;
+ overflow-wrap:anywhere;
 }
+
 .completed{
- background:linear-gradient(120deg,#e4f8ed,#d9f3e8);
- color:#26845b;padding:6px 10px;
- border:1px solid #c4ead7;border-radius:20px;
- font-size:9px;white-space:nowrap;font-weight:bold;
+ flex-shrink:0;
+ color:#26815c;
+ font-size:9px;
+ font-weight:bold;
+ padding:7px 10px;
+ border-radius:20px;
+ border:1px solid #bdebd4;
+ background:linear-gradient(135deg,#e3fff0,#c9f4df);
+ box-shadow:0 3px 9px #65c99a30;
 }
+
 .order-image{
- width:100%;max-height:180px;object-fit:cover;
- border-radius:11px;margin-bottom:12px;
- border:1px solid #e8eaf2;
+ width:100%;
+ max-height:190px;
+ object-fit:cover;
+ border-radius:13px;
+ margin-bottom:13px;
+ border:2px solid #ffffff;
+ box-shadow:0 5px 14px #829acb30;
 }
+
 .order-details{
- display:grid;grid-template-columns:1fr 1fr;
- gap:10px;border-top:1px solid #edf0f6;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ border-top:1px solid #e6e9f5;
  padding-top:12px;
 }
+
 .detail{
- background:linear-gradient(135deg,#f5f8ff,#fff8f0);
- border:1px solid #edf0f6;
- border-radius:10px;padding:10px;
+ padding:12px 10px;
+ border-radius:13px;
  min-width:0;
+ box-shadow:inset 0 1px 3px #ffffff;
 }
-.detail p{font-size:9px;color:#8792a8;margin-bottom:6px}
-.detail h4{font-size:13px;color:#a47a27;overflow-wrap:anywhere}
+.detail:nth-child(1){
+ background:linear-gradient(135deg,#e4f2ff,#f1f7ff);
+ border:1px solid #d7e8ff;
+}
+.detail:nth-child(2){
+ background:linear-gradient(135deg,#fff0d9,#fff8e9);
+ border:1px solid #f4e2bd;
+}
+.detail p{
+ font-size:9px;
+ color:#8190aa;
+ margin-bottom:7px;
+ font-weight:bold;
+}
+.detail h4{
+ font-size:14px;
+ color:#a3782d;
+ overflow-wrap:anywhere;
+}
 
 .order-rating{
- font-size:12px;color:#d49a28;margin-top:11px;
+ font-size:12px;
+ color:#d59b2c;
+ margin-top:12px;
+ text-shadow:0 1px 2px #ffe5a8;
 }
+
 .order-comment{
- font-size:11px;color:#758098;
- line-height:1.6;margin-top:9px;overflow-wrap:anywhere;
+ font-size:11px;
+ color:#74819c;
+ line-height:1.6;
+ margin-top:10px;
+ overflow-wrap:anywhere;
+ background:#f5f0ff;
+ border-radius:10px;
+ padding:10px;
 }
+
 .order-date{
- font-size:9px;color:#8993a8;
- margin-top:12px;padding-top:10px;
- border-top:1px solid #edf0f6;
+ font-size:9px;
+ color:#8793aa;
+ margin-top:12px;
+ padding-top:10px;
+ border-top:1px solid #e8eaf4;
 }
 
 .empty{
- background:linear-gradient(145deg,#fff,#f8faff);
- border:1px dashed #cbd5e8;border-radius:16px;
- padding:32px 15px;text-align:center;
- box-shadow:0 6px 18px #8297bd16;
+ text-align:center;
+ padding:34px 17px;
+ border-radius:20px;
+ background:linear-gradient(140deg,#ffffffed,#eaf3ffed,#f7edffed);
+ border:1px dashed #c8d6f0;
+ box-shadow:0 9px 23px #829acb28,inset 0 1px 4px #ffffff;
 }
-.empty-icon{font-size:34px;margin-bottom:11px}
-.empty h3{font-size:15px;margin-bottom:7px;color:#34415e}
-.empty p{font-size:11px;line-height:1.7;color:#8993a8}
+.empty-icon{
+ font-size:39px;
+ margin-bottom:12px;
+ filter:drop-shadow(0 4px 5px #b8c6e8);
+}
+.empty h3{
+ font-size:15px;
+ color:#465574;
+ margin-bottom:8px;
+}
+.empty p{
+ font-size:11px;
+ color:#8490a8;
+ line-height:1.7;
+}
 
 .status-message{
- font-size:11px;color:#8993a8;
- text-align:center;padding:17px 5px;line-height:1.7;
+ text-align:center;
+ font-size:11px;
+ line-height:1.7;
+ color:#7887a4;
+ padding:20px 8px;
 }
 
 .bottom-nav{
- position:fixed;bottom:0;left:0;width:100%;
- background:#ffffffed;
- backdrop-filter:blur(15px);
- border-top:1px solid #e7eaf2;
- display:flex;justify-content:space-around;
- padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
  z-index:10;
- box-shadow:0 -5px 20px #8da0c21a;
+ display:flex;
+ justify-content:space-around;
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+ background:linear-gradient(110deg,#ffffffed,#eef5ffed,#f9edffed);
+ backdrop-filter:blur(18px);
+ border-top:1px solid #ffffff;
+ box-shadow:0 -7px 24px #8c9ecb30;
 }
+
 .bottom-nav a{
- text-decoration:none;color:#929bb0;
- font-size:9px;text-align:center;flex:1;
+ flex:1;
+ text-align:center;
+ text-decoration:none;
+ color:#8793aa;
+ font-size:9px;
  font-weight:bold;
 }
 .bottom-nav a span{
- display:block;font-size:19px;margin-bottom:4px;
+ display:block;
+ font-size:20px;
+ margin-bottom:4px;
 }
-.bottom-nav a.active{color:#bd8b2b}
+.bottom-nav a.active{
+ color:#b1842e;
+ text-shadow:0 2px 8px #f3d78d;
+}
 .bottom-nav a.active span{
- text-shadow:0 2px 10px #e8c76b90;
+ filter:drop-shadow(0 2px 4px #e9c46b);
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <div class="header">
-<div class="logo">ALIBABA</div>
-<a href="dashboard.html" class="back">← Dashboard</a>
+ <div class="logo">ALIBABA</div>
+ <a href="dashboard.html" class="back">← Dashboard</a>
 </div>
 
 <div class="heading">
-<h2>My Orders</h2>
-<p>Your completed task history</p>
+ <h2>My Orders ✨</h2>
+ <p>Your completed task history</p>
 </div>
 
 <div class="summary">
-<p>TOTAL COMPLETED ORDERS</p>
-<h2 id="totalOrders">0</h2>
-<small>All successfully completed tasks</small>
+ <div class="summary-label">TOTAL COMPLETED ORDERS</div>
+ <h2 id="totalOrders">0</h2>
+ <small>All successfully completed tasks</small>
 </div>
 
 <div class="stats">
-<div class="stat">
-<p>Total Task Earnings</p>
-<h3 id="totalEarnings">$0.00</h3>
-</div>
-<div class="stat">
-<p>Today's Orders</p>
-<h3 id="todayOrders">0</h3>
-</div>
+ <div class="stat">
+  <p>💎 Total Task Earnings</p>
+  <h3 id="totalEarnings">$0.00</h3>
+ </div>
+ <div class="stat">
+  <p>🌸 Today's Orders</p>
+  <h3 id="todayOrders">0</h3>
+ </div>
 </div>
 
 <div class="section-title">
-<h3>Order History</h3>
+ <h3>Order History</h3>
+ <span>📦</span>
 </div>
 
 <div id="ordersList">
-<div class="status-message">Loading your orders...</div>
+ <div class="status-message">Loading your orders...</div>
 </div>
 
 </div>
 
 <div class="bottom-nav">
-<a href="dashboard.html"><span>⌂</span>Home</a>
-<a href="recharge.html"><span>＋</span>Recharge</a>
-<a href="oder.html" class="active"><span>▤</span>Orders</a>
-<a href="withdraw.html"><span>↗</span>Withdraw</a>
-<a href="profile.html"><span>♙</span>Profile</a>
+ <a href="dashboard.html"><span>⌂</span>Home</a>
+ <a href="recharge.html"><span>＋</span>Recharge</a>
+ <a href="orders.html" class="active"><span>▤</span>Orders</a>
+ <a href="withdraw.html"><span>↗</span>Withdraw</a>
+ <a href="profile.html"><span>♙</span>Profile</a>
 </div>
 
 <script type="module">
@@ -345,7 +561,7 @@ function renderOrders(snapshot){
 
   const badge=document.createElement("span");
   badge.className="completed";
-  badge.textContent="Completed";
+  badge.textContent="✓ Completed";
 
   top.append(info,badge);
   card.append(top);
