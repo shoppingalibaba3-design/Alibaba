@@ -53,6 +53,25 @@ input,select{width:100%;background:#0a1326;border:1px solid #394862;border-radiu
 .popup h3{font-size:19px;color:#f4d47e;margin-bottom:10px}
 .popup p{font-size:13px;line-height:1.7;color:#cbd4e2}
 .popup button{margin-top:19px;width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(120deg,#f6df9a,#c69a38);font-weight:900;color:#11182a}
+
+/* Colorful withdrawal confirmation */
+.withdraw-confirm-overlay{position:fixed;inset:0;background:rgba(3,7,18,.86);display:none;align-items:center;justify-content:center;padding:20px;z-index:120;backdrop-filter:blur(7px)}
+.withdraw-confirm-overlay.show{display:flex}
+.withdraw-confirm-card{width:100%;max-width:365px;overflow:hidden;border:1px solid rgba(255,221,133,.85);border-radius:22px;background:linear-gradient(145deg,#172b49 0%,#24203d 52%,#3a2140 100%);box-shadow:0 18px 65px #000b,0 0 30px #d9a83e33;text-align:center;animation:withdrawPop .3s ease-out}
+.withdraw-confirm-top{padding:25px 20px 18px;background:linear-gradient(120deg,#f7d982,#e6a84a,#e78c75);color:#1b1b2b}
+.withdraw-confirm-icon{font-size:39px;margin-bottom:8px}
+.withdraw-confirm-top h3{font-size:20px;font-weight:900}
+.withdraw-confirm-body{padding:20px}
+.withdraw-confirm-body p{font-size:12px;line-height:1.6;color:#d5d9e7}
+.withdraw-confirm-amount{font-size:34px;font-weight:900;color:#ffe39a;margin:10px 0;text-shadow:0 0 18px #f5cb6a66;overflow-wrap:anywhere}
+.withdraw-confirm-method{display:inline-block;margin-top:5px;padding:8px 13px;border-radius:30px;background:#ffffff14;border:1px solid #ffffff30;color:#f4d78d;font-size:11px}
+.withdraw-confirm-actions{display:flex;gap:10px;margin-top:20px}
+.withdraw-confirm-actions button{flex:1;border:0;border-radius:11px;padding:13px 8px;font-size:11px;font-weight:900;cursor:pointer}
+.withdraw-cancel{background:#34435e;color:#fff}
+.withdraw-approve{background:linear-gradient(120deg,#ffe7a2,#e9b94e,#f08e80);color:#21182a;box-shadow:0 5px 18px #e5b65033}
+@keyframes withdrawPop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.withdraw-confirm-card{animation:none}}
+
 </style>
 </head>
 
@@ -115,6 +134,25 @@ input,select{width:100%;background:#0a1326;border:1px solid #394862;border-radiu
  </div>
 
 </main>
+
+
+<div class="withdraw-confirm-overlay" id="withdrawConfirmPopup" role="dialog" aria-modal="true" aria-labelledby="withdrawConfirmTitle">
+ <div class="withdraw-confirm-card">
+  <div class="withdraw-confirm-top">
+   <div class="withdraw-confirm-icon">💸✨</div>
+   <h3 id="withdrawConfirmTitle">Confirm Withdrawal</h3>
+  </div>
+  <div class="withdraw-confirm-body">
+   <p>Please confirm that you want to submit this withdrawal request.</p>
+   <div class="withdraw-confirm-amount" id="confirmWithdrawAmount">$0.00</div>
+   <div class="withdraw-confirm-method" id="confirmWithdrawMethod">Payment method</div>
+   <div class="withdraw-confirm-actions">
+    <button class="withdraw-cancel" type="button" id="cancelWithdrawConfirm">CANCEL</button>
+    <button class="withdraw-approve" type="button" id="approveWithdrawConfirm">YES, SUBMIT</button>
+   </div>
+  </div>
+ </div>
+</div>
 
 <div class="popup-overlay" id="successPopup" role="dialog" aria-modal="true" aria-labelledby="successTitle">
  <div class="popup">
@@ -220,7 +258,25 @@ let currentProfit=0;
 let totalWithdrawable=0;
 let balanceLoaded=false;
 let submitting=false;
+let withdrawConfirmResolver=null;
 
+
+
+function askWithdrawConfirmation(amount,method){
+ document.getElementById("confirmWithdrawAmount").textContent="$"+amount.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById("confirmWithdrawMethod").textContent=method;
+ document.getElementById("withdrawConfirmPopup").classList.add("show");
+ return new Promise(resolve=>{withdrawConfirmResolver=resolve;});
+}
+function closeWithdrawConfirmation(result){
+ document.getElementById("withdrawConfirmPopup").classList.remove("show");
+ if(withdrawConfirmResolver){withdrawConfirmResolver(result);withdrawConfirmResolver=null;}
+}
+document.getElementById("cancelWithdrawConfirm").addEventListener("click",()=>closeWithdrawConfirmation(false));
+document.getElementById("approveWithdrawConfirm").addEventListener("click",()=>closeWithdrawConfirmation(true));
+document.getElementById("withdrawConfirmPopup").addEventListener("click",e=>{
+ if(e.target.id==="withdrawConfirmPopup")closeWithdrawConfirmation(false);
+});
 
 function showMessage(text,success=false){
  message.style.display="block";
@@ -541,9 +597,7 @@ submitBtn.onclick=async()=>{
   return;
  }
 
- const confirmed=window.confirm(
-  "Submit withdrawal request for $"+amount.toFixed(2)+" using "+chosen.n+"?"
- );
+ const confirmed=await askWithdrawConfirmation(amount,chosen.n);
 
  if(!confirmed)return;
 
@@ -558,9 +612,6 @@ submitBtn.onclick=async()=>{
    userId:currentUser.uid,
    userEmail:currentUser.email||"",
    amount:amount,
-
-   balanceAmount:Math.min(currentBalance,amount),
-   profitAmount:Math.max(0,amount-Math.min(currentBalance,amount)),
 
    currency:"USD",
    paymentMethod:chosen.n,
@@ -586,7 +637,7 @@ submitBtn.onclick=async()=>{
   console.error("Withdrawal request error:",error);
 
   showMessage(
-   "Request could not be submitted. Please try again after account security rules are configured."
+   "Request failed ("+(error.code||"unknown")+"). "+(error.message||"Please try again.")
   );
 
   submitting=false;
