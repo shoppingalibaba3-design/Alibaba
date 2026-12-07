@@ -604,7 +604,7 @@ submitBtn.onclick=async()=>{
 
   const pendingSnapshot=await getDocs(pendingQuery);
 
-  if(pendingSnapshot.docs.some(d=>d.data().status==="pending")){
+  if(pendingSnapshot.docs.some(d=>["pending","processing"].includes(String(d.data().status||"").toLowerCase()))){
    showMessage("You already have a pending withdrawal request. Please wait for it to be processed.");
    return;
   }
