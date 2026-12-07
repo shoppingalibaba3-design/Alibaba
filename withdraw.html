@@ -72,6 +72,19 @@ input,select{width:100%;background:#0a1326;border:1px solid #394862;border-radiu
 @keyframes withdrawPop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.withdraw-confirm-card{animation:none}}
 
+
+.withdraw-history{margin-top:18px;background:#111a30;border:1px solid #293954;border-radius:15px;padding:15px}
+.withdraw-history-title{font-size:16px;font-weight:900;margin-bottom:12px;color:#f4d47e}
+.withdraw-history-item{background:#0a1326;border:1px solid #34425b;border-radius:11px;padding:12px;margin-bottom:9px}
+.withdraw-history-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.withdraw-history-amount{font-size:16px;font-weight:900;color:#ffe39a}
+.withdraw-status{font-size:10px;font-weight:900;padding:6px 9px;border-radius:20px;text-transform:capitalize;background:#51401d;color:#ffe39a}
+.withdraw-status.processing{background:#183d62;color:#9bd4ff}
+.withdraw-status.approved{background:#174a35;color:#a5f0c2}
+.withdraw-status.rejected{background:#54252e;color:#ffb2bd}
+.withdraw-history-meta{font-size:10px;color:#9ba9bf;line-height:1.7;overflow-wrap:anywhere}
+.withdraw-history-empty{font-size:11px;color:#9ba9bf;padding:15px;text-align:center;background:#0a1326;border-radius:10px}
+
 </style>
 </head>
 
@@ -128,6 +141,11 @@ input,select{width:100%;background:#0a1326;border:1px solid #394862;border-radiu
    </p>
   </div>
  </div>
+
+ <section class="withdraw-history">
+  <div class="withdraw-history-title">📜 Withdrawal History</div>
+  <div id="withdrawHistoryList"><div class="withdraw-history-empty">Loading withdrawal history...</div></div>
+ </section>
 
  <div class="note warning">
   Security notice: Never share your wallet password, bank PIN, OTP, crypto seed phrase or private key. Only enter the receiving details requested.
@@ -255,6 +273,7 @@ let chosen=null;
 let currentUser=null;
 let currentBalance=0;
 let currentProfit=0;
+let pendingWithdrawTotal=0;
 let totalWithdrawable=0;
 let balanceLoaded=false;
 let submitting=false;
@@ -277,6 +296,419 @@ document.getElementById("approveWithdrawConfirm").addEventListener("click",()=>c
 document.getElementById("withdrawConfirmPopup").addEventListener("click",e=>{
  if(e.target.id==="withdrawConfirmPopup")closeWithdrawConfirmation(false);
 });
+
+
+function updateWithdrawableDisplay(){
+ totalWithdrawable=Math.max(0,currentBalance+currentProfit-pendingWithdrawTotal);
+ const fmt=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ balanceElement.textContent=fmt(totalWithdrawable);
+ document.getElementById("cashBalance").textContent=fmt(Math.max(0,currentBalance-Math.min(currentBalance,pendingWithdrawTotal)));
+ document.getElementById("taskEarnings").textContent=fmt(Math.max(0,currentProfit-Math.max(0,pendingWithdrawTotal-currentBalance)));
+ balanceStatus.textContent=pendingWithdrawTotal>0
+  ?"USD · Includes pending withdrawal reservation"
+  :"USD · Balance + task earnings";
+}
+function renderWithdrawHistory(snapshot){
+ const list=document.getElementById("withdrawHistoryList");
+ const requests=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+ requests.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ pendingWithdrawTotal=requests.reduce((sum,r)=>{
+  const status=String(r.status||"").toLowerCase();
+  return sum+(status==="pending"||status==="processing"?Math.max(0,Number(r.amount)||0):0);
+ },0);
+ updateWithdrawableDisplay();
+ if(!requests.length){
+  list.innerHTML='<div class="withdraw-history-empty">No withdrawal requests yet.</div>';
+  return;
+ }
+ list.innerHTML=requests.map(r=>{
+  const status=String(r.status||"pending").toLowerCase();
+  const date=r.createdAt?.toDate?r.createdAt.toDate().toLocaleString():"Date pending";
+  const safeStatus=["pending","processing","approved","rejected"].includes(status)?status:"pending";
+  return '<div class="withdraw-history-item"><div class="withdraw-history-top"><span class="withdraw-history-amount">
+ message.style.display="block";
+ message.style.color=success?"#8de0a6":"#ff9999";
+ message.textContent=text;
+}
+
+
+function render(){
+ list.innerHTML="";
+ const q=search.value.toLowerCase();
+
+ const items=data.filter(x=>{
+  const categoryMatch=activeCategory==="All"||
+   (activeCategory==="Crypto"&&x.t==="Crypto")||
+   (activeCategory==="UPI"&&x.t==="UPI")||
+   (activeCategory==="Pakistan"&&x.c==="Pakistan")||
+   (activeCategory==="International"&&x.t==="International");
+
+  return categoryMatch&&(x.n+" "+x.t+" "+x.c).toLowerCase().includes(q);
+ });
+
+ if(!items.length){
+  list.innerHTML='<div class="empty">No matching bank or wallet found.</div>';
+  return;
+ }
+
+ items.forEach(x=>{
+  const b=document.createElement("button");
+  b.className="method"+(chosen===x?" active":"");
+  b.type="button";
+
+  const logo=document.createElement("span");
+  logo.className="method-logo";
+  logo.textContent=x.l;
+
+  const info=document.createElement("span");
+
+  const name=document.createElement("div");
+  name.className="method-name";
+  name.textContent=x.n;
+
+  const type=document.createElement("div");
+  type.className="method-type";
+  type.textContent=x.c+" · "+x.t;
+
+  info.append(name,type);
+  b.append(logo,info);
+  b.onclick=()=>select(x);
+
+  list.appendChild(b);
+ });
+}
+
+
+document.querySelectorAll(".category button").forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll(".category button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  activeCategory=b.dataset.cat;
+  render();
+ };
+});
+
+search.addEventListener("input",render);
+
+
+function addInput(label,id,placeholder,type="text"){
+ const wrap=document.createElement("div");
+
+ const lab=document.createElement("label");
+ lab.textContent=label;
+
+ const inp=document.createElement("input");
+ inp.id=id;
+ inp.placeholder=placeholder;
+ inp.type=type;
+
+ if(type==="number"){
+  inp.min="0.01";
+  inp.step="0.01";
+ }
+
+ wrap.append(lab,inp);
+ fields.appendChild(wrap);
+}
+
+
+function addSelect(label,id,options){
+ const wrap=document.createElement("div");
+
+ const lab=document.createElement("label");
+ lab.textContent=label;
+
+ const sel=document.createElement("select");
+ sel.id=id;
+
+ options.forEach(x=>{
+  const op=document.createElement("option");
+  op.value=x;
+  op.textContent=x;
+  sel.appendChild(op);
+ });
+
+ wrap.append(lab,sel);
+ fields.appendChild(wrap);
+}
+
+
+function select(x){
+ chosen=x;
+ render();
+
+ detail.classList.remove("hidden");
+
+ document.getElementById("methodTitle").textContent=x.n+" Details";
+ document.getElementById("methodHint").textContent="Enter the correct receiving details for "+x.n+".";
+
+ fields.innerHTML="";
+ message.style.display="none";
+
+ addInput("Withdrawal Amount (USD)","withdrawAmount","Enter amount in USD","number");
+
+ if(x.k==="usdt"){
+  const network=x.n.replace("USDT ","");
+  addSelect("Network","network",[network]);
+  addInput("USDT Wallet Address","walletAddress","Paste your public USDT address");
+ }
+ else if(x.k==="crypto"){
+  addInput("Wallet Address","walletAddress","Paste your public wallet address");
+ }
+ else if(x.k==="upi"){
+  addInput("UPI ID","upiId","example@upi");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+ else if(x.k==="phone"){
+  addInput("Mobile Wallet Number","mobileNumber","+92 3XX XXXXXXX");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+ else if(x.k==="raast"){
+  addInput("Raast ID / Mobile Number","raastId","Enter Raast ID or mobile");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+ else if(x.k==="bank"){
+  addInput("Account Holder Name","holderName","Full name on bank account");
+  addInput("Account Number / IBAN","accountNumber","Enter account number or IBAN");
+  addInput("SWIFT / BIC Code","swiftCode","If required by your bank");
+  addInput("Bank Country","bankCountry",x.c);
+ }
+ else if(x.k==="email"){
+  addInput("Registered Email","walletEmail","Enter account email","email");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+ else if(x.k==="wise"){
+  addInput("Wise Email","walletEmail","Enter Wise email","email");
+  addInput("Account Holder Name","holderName","Registered full name");
+  addInput("IBAN / Account Number","accountNumber","Enter receiving account details");
+ }
+ else{
+  addInput("Bank / Wallet Name","customName","Enter payment method name");
+  addInput("Account / Wallet Details","customDetails","Enter receiving details");
+  addInput("Account Holder Name","holderName","Registered full name");
+ }
+
+ detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+
+onAuthStateChanged(auth,user=>{
+
+ if(!user){
+  window.location.href="login.html";
+  return;
+ }
+
+ currentUser=user;
+
+ onSnapshot(query(collection(db,"withdraws"),where("userId","==",user.uid)),renderWithdrawHistory,error=>{
+  console.error("Withdrawal history error:",error);
+  document.getElementById("withdrawHistoryList").innerHTML='<div class="withdraw-history-empty">Could not load withdrawal history.</div>';
+ });
+
+ const userRef=doc(db,"users",user.uid);
+
+ onSnapshot(userRef,snapshot=>{
+
+  if(!snapshot.exists()){
+   balanceLoaded=false;
+   balanceStatus.textContent="Account profile not found.";
+   return;
+  }
+
+  const userData=snapshot.data();
+
+  currentBalance=Number(userData.balance||0);
+  currentProfit=Number(userData.profit||0);
+
+  if(!Number.isFinite(currentBalance)||currentBalance<0)currentBalance=0;
+  if(!Number.isFinite(currentProfit)||currentProfit<0)currentProfit=0;
+
+  balanceLoaded=true;
+  updateWithdrawableDisplay();
+
+ },error=>{
+  console.error(error);
+  balanceLoaded=false;
+  balanceStatus.textContent="Could not load balance. Please try again.";
+ });
+
+});
+
+
+submitBtn.onclick=async()=>{
+
+ if(submitting)return;
+
+ if(!currentUser){
+  showMessage("Please login first.");
+  return;
+ }
+
+ if(!balanceLoaded){
+  showMessage("Your balance is not loaded yet. Please try again.");
+  return;
+ }
+
+ if(!chosen){
+  showMessage("Please select a payment method first.");
+  return;
+ }
+
+ const amountInput=document.getElementById("withdrawAmount");
+ const amount=Number(amountInput.value);
+
+ if(!amountInput.value.trim()||!Number.isFinite(amount)||amount<=0){
+  showMessage("Please enter a valid withdrawal amount.");
+  amountInput.focus();
+  return;
+ }
+
+ if(amount>totalWithdrawable){
+  showMessage("Insufficient withdrawable amount. Your total available amount is $"+totalWithdrawable.toFixed(2));
+  return;
+ }
+
+ // Verify completed tasks from this user's own order records.
+ let completedCount=0;
+
+ try{
+  const orderQuery=query(
+   collection(db,"orders"),
+   where("userId","==",currentUser.uid)
+  );
+
+  const orderSnapshot=await getDocs(orderQuery);
+
+  completedCount=orderSnapshot.docs.filter(d=>
+   d.data().status==="completed"
+  ).length;
+
+ }catch(error){
+  console.error("Completed task check failed:",error);
+  showMessage("Could not verify your completed tasks. Please try again.");
+  return;
+ }
+
+ if(completedCount<10){
+  showMessage("You cannot withdraw before completing 10 tasks.");
+  return;
+ }
+
+ // Prevent a second pending withdrawal request.
+ try{
+  const pendingQuery=query(
+   collection(db,"withdraws"),
+   where("userId","==",currentUser.uid)
+  );
+
+  const pendingSnapshot=await getDocs(pendingQuery);
+
+  if(pendingSnapshot.docs.some(d=>d.data().status==="pending")){
+   showMessage("You already have a pending withdrawal request. Please wait for it to be processed.");
+   return;
+  }
+
+ }catch(error){
+  console.error("Pending withdrawal check failed:",error);
+  showMessage("Could not check your pending requests. Please try again.");
+  return;
+ }
+
+ const all=fields.querySelectorAll("input,select");
+ const paymentDetails={};
+ let missing=false;
+
+ all.forEach(el=>{
+
+  if(!el.value.trim()){
+   el.style.borderColor="#e36b6b";
+   missing=true;
+  }else{
+   el.style.borderColor="#394862";
+
+   if(el.id!=="withdrawAmount"){
+    paymentDetails[el.id]=el.value.trim();
+   }
+  }
+
+ });
+
+ if(missing){
+  showMessage("Please complete all required details.");
+  return;
+ }
+
+ const confirmed=await askWithdrawConfirmation(amount,chosen.n);
+
+ if(!confirmed)return;
+
+ submitting=true;
+ submitBtn.disabled=true;
+ submitBtn.textContent="SUBMITTING...";
+
+ try{
+
+  await addDoc(collection(db,"withdraws"),{
+
+   userId:currentUser.uid,
+   userEmail:currentUser.email||"",
+   amount:amount,
+
+   currency:"USD",
+   paymentMethod:chosen.n,
+   paymentCategory:chosen.t,
+   paymentDetails:paymentDetails,
+   status:"pending",
+   createdAt:serverTimestamp()
+
+  });
+
+  document.getElementById("successPopup").classList.add("show");
+
+  showMessage("Withdrawal request submitted successfully.",true);
+
+  fields.querySelectorAll("input,select").forEach(el=>{
+   el.disabled=true;
+  });
+
+  submitBtn.textContent="REQUEST SUBMITTED";
+
+ }catch(error){
+
+  console.error("Withdrawal request error:",error);
+
+  showMessage(
+   "Request failed ("+(error.code||"unknown")+"). "+(error.message||"Please try again.")
+  );
+
+  submitting=false;
+  submitBtn.disabled=false;
+  submitBtn.textContent="SUBMIT WITHDRAWAL REQUEST";
+
+ }
+
+};
+
+
+document.getElementById("popupOk").addEventListener("click",()=>{
+ document.getElementById("successPopup").classList.remove("show");
+});
+
+document.getElementById("successPopup").addEventListener("click",e=>{
+ if(e.target.id==="successPopup"){
+  e.currentTarget.classList.remove("show");
+ }
+});
+
+render();
+
+</script>
+</body>
+</html>
++(Number(r.amount)||0).toFixed(2)+'</span><span class="withdraw-status '+safeStatus+'">'+safeStatus+'</span></div><div class="withdraw-history-meta">'+String(r.paymentMethod||"Payment method")+' · '+date+'</div></div>';
+ }).join("");
+}
 
 function showMessage(text,success=false){
  message.style.display="block";
