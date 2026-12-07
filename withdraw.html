@@ -1,83 +1,72 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EliteTask Pro - Withdraw</title>
-
+<title>Alibaba - Withdraw</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f7fb;color:#172033;padding-bottom:90px}
-.topbar{height:70px;background:linear-gradient(135deg,#07152f,#1454a3);display:flex;align-items:center;justify-content:space-between;padding:0 17px;color:white}
-.back-btn{width:43px;height:43px;border-radius:50%;background:#ffffff24;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;font-size:22px}
-.logo-area{display:flex;align-items:center;gap:9px}
-.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2d8cff,#55c8ff);display:flex;align-items:center;justify-content:center;font-weight:bold}
-.logo-text{font-size:16px;font-weight:bold}
-.container{max-width:600px;margin:auto;padding:18px 15px}
-.page-title{margin:5px 2px 18px}
-.page-title h2{font-size:22px}
-.page-title p{color:#8992a2;font-size:13px;margin-top:5px}
-.balance-card{background:linear-gradient(135deg,#081a3c,#1454a3);color:white;border-radius:22px;padding:22px;margin-bottom:16px}
-.balance-card span{font-size:12px;opacity:.8}
-.balance-card h2{font-size:30px;margin-top:7px}
-.form-card,.history-card,.empty{background:white;border-radius:18px;padding:18px;box-shadow:0 5px 20px #14285012;margin-bottom:12px}
-.form-title{font-size:16px;margin-bottom:15px;font-weight:bold}
-label{display:block;font-size:12px;color:#737e8f;margin-bottom:7px}
-select,input{width:100%;height:48px;border:1px solid #e1e6ee;border-radius:12px;padding:0 13px;outline:none;font-size:13px;background:white;margin-bottom:14px}
-select:focus,input:focus{border-color:#2588ed}
-input[readonly],select:disabled{background:#eef2f7;color:#555}
-.withdraw-btn{width:100%;height:49px;border:0;border-radius:13px;background:linear-gradient(135deg,#1478ed,#25a5ff);color:white;font-size:14px;font-weight:bold;cursor:pointer}
-.withdraw-btn:disabled{opacity:.6;cursor:not-allowed}
-.history-title{margin:22px 2px 12px;font-size:17px}
-.history-card{padding:15px}
-.history-top,.history-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.method{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
-.amount{font-size:15px;font-weight:bold;color:#e58b00;white-space:nowrap}
-.history-bottom{margin-top:8px;font-size:10px;color:#8992a2}
-.status{font-weight:bold}
-.pending{color:#e58b00}
-.approved{color:#16a05d}
-.rejected{color:#e23b3b}
-.empty{text-align:center;color:#8992a2;font-size:13px;padding:25px}
-.fixed-account{margin-top:16px;padding:13px 12px;background:#f1f6ff;border:1px solid #d7e6ff;border-radius:12px;color:#1454a3}
-.fixed-account small{display:block;font-size:11px;color:#66758b;margin-bottom:6px}
-.fixed-account strong{font-size:20px;letter-spacing:1px;overflow-wrap:anywhere}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:73px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -5px 25px #00000019;z-index:1000}
-.nav-item{text-decoration:none;color:#8992a2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:25%;font-size:10px}
-.nav-item span{font-size:21px}
-.nav-item.active{color:#1677e8;font-weight:bold}
-.nav-center{width:55px;height:55px;margin-top:-25px;border-radius:50%;background:linear-gradient(135deg,#1478ed,#36b4ff);color:white;display:flex;align-items:center;justify-content:center;font-size:24px;border:5px solid #f4f7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#07111f;color:#fff}
+header{padding:18px 16px;background:#0d1b2d;border-bottom:1px solid #b99542;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:#e8c56d;letter-spacing:2px}
+.back{color:#e8c56d;text-decoration:none;font-size:14px}
+.container{max-width:520px;margin:auto;padding:16px}
+h2{font-size:20px;color:#f0cf78;margin:10px 0 16px}
+.total{background:linear-gradient(135deg,#34270e,#98752b,#3d2d10);border:1px solid #e8c56d;border-radius:16px;padding:22px;text-align:center;margin-bottom:16px}
+.total small{color:#f8e6ae}
+.total h1{font-size:32px;margin:10px 0;color:#fff}
+.balances{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.balance{background:#112238;border:1px solid #34465d;border-radius:12px;padding:15px;text-align:center}
+.balance small{color:#b8c3d1;font-size:12px}
+.balance strong{display:block;margin-top:9px;color:#f0cf78;font-size:19px;overflow-wrap:anywhere}
+.panel{background:#102036;border:1px solid #34465d;border-radius:15px;padding:17px;margin-bottom:18px}
+label{display:block;margin:14px 0 7px;color:#e8d59e;font-size:13px}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #52647b;background:#071525;color:#fff;font-size:15px;outline:none}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:linear-gradient(135deg,#f8df91,#b88b2d);color:#17120a;font-weight:800;font-size:16px;margin-top:18px}
+button:disabled{opacity:.6}
+.note{font-size:12px;color:#b7c2d0;line-height:1.6;margin-top:12px}
+.history-item{background:#0a192b;border:1px solid #34465d;border-radius:10px;padding:13px;margin:10px 0;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.status{color:#e8c56d;font-weight:bold}
+.empty{text-align:center;color:#aab6c5;padding:18px}
+nav{display:flex;justify-content:space-around;background:#0d1b2d;border-top:1px solid #34465d;padding:14px 4px;position:sticky;bottom:0}
+nav a{color:#d9c17d;text-decoration:none;font-size:12px}
+#message{font-size:13px;margin-top:12px;line-height:1.5}
+@media(max-width:360px){.balances{grid-template-columns:1fr}.total h1{font-size:27px}}
 </style>
 </head>
-
 <body>
 
-<div class="topbar">
-<a href="dashboard.html" class="back-btn">←</a>
-<div class="logo-area">
-<div class="logo">ET</div>
-<div class="logo-text">EliteTask Pro</div>
-</div>
-</div>
+<header>
+<div class="logo">ALIBABA</div>
+<a class="back" href="dashboard.html">← Dashboard</a>
+</header>
 
 <div class="container">
+<h2>Withdraw Funds</h2>
 
-<div class="page-title">
-<h2>Withdraw</h2>
-<p>Withdraw your available balance and commission.</p>
+<div class="total">
+<small>TOTAL WITHDRAWABLE BALANCE</small>
+<h1 id="totalBalance">$0.00</h1>
+<small>Available Balance + Task Earnings</small>
 </div>
 
-<div class="balance-card">
-<span>Total Withdrawable Amount (Balance + Profit)</span>
-<h2 id="balance">$0.00</h2>
+<div class="balances">
+<div class="balance">
+<small>AVAILABLE BALANCE</small>
+<strong id="availableBalance">$0.00</strong>
+</div>
+<div class="balance">
+<small>TOTAL TASK EARNINGS</small>
+<strong id="taskEarnings">$0.00</strong>
+</div>
 </div>
 
-<div class="form-card" id="withdrawForm">
-<div class="form-title">Withdrawal Details</div>
+<div class="panel">
+<h2>Withdrawal Details</h2>
 
+<form id="withdrawForm">
 <label>Payment Method</label>
-<select id="method">
+<select id="paymentMethod" required>
 <option value="">Select payment method</option>
 <option value="EasyPaisa">EasyPaisa</option>
 <option value="JazzCash">JazzCash</option>
@@ -85,294 +74,241 @@ input[readonly],select:disabled{background:#eef2f7;color:#555}
 <option value="USDT">USDT</option>
 </select>
 
-<label>Account / Wallet Number</label>
-<input type="text" id="account" value="03331714610" readonly autocomplete="off" aria-label="Fixed withdrawal account number">
+<label>Account Title</label>
+<input id="accountTitle" type="text" placeholder="Enter account title" required>
 
-<label>Withdrawal Amount</label>
-<input type="number" id="amount" placeholder="Enter amount" min="0.01" step="any">
+<label>Account Number / Wallet Address</label>
+<input id="accountDetails" type="text" placeholder="Enter account number or address" required>
 
-<button class="withdraw-btn" id="withdrawBtn" type="button">Submit Withdrawal</button>
+<label>Withdrawal Amount ($)</label>
+<input id="withdrawAmount" type="number" min="1" step="0.01" placeholder="Enter amount" required>
+
+<button id="submitBtn" type="submit">SUBMIT WITHDRAWAL</button>
+<div id="message"></div>
+<p class="note">Your task earnings will be added to your available balance when you submit a withdrawal request. Only one pending withdrawal request is allowed at a time. Your lifetime earnings history will remain unchanged.</p>
+</form>
 </div>
 
-<h3 class="history-title">Withdrawal History</h3>
-<div id="history">
-<div class="empty">Loading history...</div>
+<div class="panel">
+<h2>Withdrawal History</h2>
+<div id="history"><div class="empty">Loading history...</div></div>
+</div>
 </div>
 
-</div>
-
-<div class="bottom-nav">
-<a href="dashboard.html" class="nav-item"><span>⌂</span>Home</a>
-<a href="orders.html" class="nav-item"><span>▣</span>Tasks</a>
-<a href="support.html" class="nav-item"><div class="nav-center">💬</div>Support</a>
-<a href="withdraw.html" class="nav-item active"><span>💳</span>Withdraw</a>
-</div>
+<nav>
+<a href="dashboard.html">Home</a>
+<a href="orders.html">Tasks</a>
+<a href="earning-history.html">Earnings</a>
+<a href="profile.html">Profile</a>
+</nav>
 
 <script type="module">
 import {auth,db} from "./firebase.js";
-
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
- doc,
- getDoc,
- collection,
- query,
- where,
- getDocs,
- runTransaction,
- serverTimestamp
+ doc,getDoc,collection,query,where,getDocs,
+ runTransaction,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
 
-const FIXED_WITHDRAW_ACCOUNT="03331714610";
-
 let currentUser=null;
 let currentBalance=0;
-let currentCommission=0;
-let withdrawableBalance=0;
-let submitting=false;
-
-$("account").value=FIXED_WITHDRAW_ACCOUNT;
+let currentProfit=0;
+let busy=false;
 
 function money(value){
- const n=Number(value);
- return "$"+(Number.isFinite(n)?n:0).toFixed(2);
+ return "$"+(Number(value)||0).toFixed(2);
 }
 
-function updateBalanceDisplay(){
- withdrawableBalance=currentBalance+currentCommission;
- $("balance").textContent=money(withdrawableBalance);
- $("amount").max=String(Math.max(0,withdrawableBalance));
+function showMessage(message,success=false){
+ $("message").textContent=message;
+ $("message").style.color=success?"#8ee6a2":"#ff9999";
+}
+
+function updateBalances(balance,profit){
+ currentBalance=Number(balance)||0;
+ currentProfit=Number(profit)||0;
+
+ $("availableBalance").textContent=money(currentBalance);
+ $("taskEarnings").textContent=money(currentProfit);
+ $("totalBalance").textContent=money(currentBalance+currentProfit);
+}
+
+async function loadUser(){
+ const snap=await getDoc(doc(db,"users",currentUser.uid));
+
+ if(!snap.exists()){
+  throw new Error("User profile not found.");
+ }
+
+ const data=snap.data();
+ updateBalances(data.balance,data.profit);
+}
+
+async function loadHistory(){
+ const q=query(
+  collection(db,"withdraws"),
+  where("userId","==",currentUser.uid)
+ );
+
+ const snap=await getDocs(q);
+ const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+
+ items.sort((a,b)=>{
+  const at=a.createdAt?.seconds||0;
+  const bt=b.createdAt?.seconds||0;
+  return bt-at;
+ });
+
+ if(items.length===0){
+  $("history").innerHTML='<div class="empty">No withdrawal history yet.</div>';
+  return;
+ }
+
+ $("history").innerHTML="";
+
+ items.forEach(item=>{
+  const date=item.createdAt?.toDate
+   ?item.createdAt.toDate().toLocaleString()
+   :"Date pending";
+
+  const div=document.createElement("div");
+  div.className="history-item";
+
+  const amount=document.createElement("strong");
+  amount.textContent=money(item.amount);
+
+  const method=document.createElement("div");
+  method.textContent="Method: "+(item.paymentMethod||"Not specified");
+
+  const details=document.createElement("div");
+  details.textContent="Account: "+(item.paymentDetails||"Not specified");
+
+  const status=document.createElement("div");
+  status.className="status";
+  status.textContent="Status: "+(item.status||"pending");
+
+  const dateEl=document.createElement("div");
+  dateEl.textContent="Date: "+date;
+
+  div.append(amount,method,details,status,dateEl);
+  $("history").appendChild(div);
+ });
 }
 
 onAuthStateChanged(auth,async user=>{
  if(!user){
-  window.location.replace("login.html");
+  location.href="login.html";
   return;
  }
 
  currentUser=user;
- await loadUserData();
- await loadHistory();
+
+ try{
+  await loadUser();
+  await loadHistory();
+ }catch(error){
+  showMessage(error.message);
+ }
 });
 
-async function loadUserData(){
- try{
-  const userRef=doc(db,"users",currentUser.uid);
-  const snap=await getDoc(userRef);
+$("withdrawForm").addEventListener("submit",async event=>{
+ event.preventDefault();
 
-  if(!snap.exists()){
-   currentBalance=0;
-   currentCommission=0;
-   updateBalanceDisplay();
-   return;
-  }
+ if(!currentUser||busy)return;
 
-  const data=snap.data();
+ const method=$("paymentMethod").value;
+ const title=$("accountTitle").value.trim();
+ const details=$("accountDetails").value.trim();
+ const amount=Number($("withdrawAmount").value);
 
-  currentBalance=Number(data.balance)||0;
-  currentCommission=Number(data.commission)||0;
-
-  updateBalanceDisplay();
-
- }catch(error){
-  console.error("User data error:",error);
-  $("balance").textContent="Unable to load";
-  alert("Balance load nahi ho saka. Firebase permissions check karein.");
- }
-}
-
-async function loadHistory(){
- try{
-  if(!currentUser)return;
-
-  const historyQuery=query(
-   collection(db,"withdraws"),
-   where("userId","==",currentUser.uid)
-  );
-
-  const snapshot=await getDocs(historyQuery);
-
-  if(snapshot.empty){
-   $("history").innerHTML='<div class="empty">No withdrawal history yet.</div>';
-   return;
-  }
-
-  const records=snapshot.docs.map(item=>({
-   id:item.id,
-   ...item.data()
-  }));
-
-  records.sort((a,b)=>{
-   const ta=a.createdAt?.toMillis?a.createdAt.toMillis():0;
-   const tb=b.createdAt?.toMillis?b.createdAt.toMillis():0;
-   return tb-ta;
-  });
-
-  $("history").replaceChildren();
-
-  records.forEach(record=>{
-   const card=document.createElement("div");
-   card.className="history-card";
-
-   const top=document.createElement("div");
-   top.className="history-top";
-
-   const method=document.createElement("div");
-   method.className="method";
-   method.textContent=(record.method||"Payment")+" • "+(record.account||"");
-
-   const amount=document.createElement("div");
-   amount.className="amount";
-   amount.textContent=money(record.amount);
-
-   top.append(method,amount);
-
-   const bottom=document.createElement("div");
-   bottom.className="history-bottom";
-
-   const dateText=document.createElement("span");
-   const date=record.createdAt?.toDate?record.createdAt.toDate():null;
-   dateText.textContent=date?date.toLocaleString():"Date pending";
-
-   const status=document.createElement("span");
-   const statusValue=String(record.status||"pending").toLowerCase();
-
-   status.className="status "+(
-    statusValue==="approved"?"approved":
-    statusValue==="rejected"?"rejected":"pending"
-   );
-
-   status.textContent=statusValue.charAt(0).toUpperCase()+statusValue.slice(1);
-
-   bottom.append(dateText,status);
-   card.append(top,bottom);
-   $("history").appendChild(card);
-  });
-
- }catch(error){
-  console.error("History error:",error);
-  $("history").innerHTML='<div class="empty">Could not load withdrawal history.</div>';
- }
-}
-
-$("withdrawBtn").addEventListener("click",async()=>{
- if(submitting)return;
-
- const method=$("method").value;
- const account=$("account").value.trim();
- const amount=Number($("amount").value);
-
- if(!method){
-  alert("Payment method select karo.");
-  return;
- }
-
- if(!account){
-  alert("Account number enter karo.");
+ if(!method||!title||!details){
+  showMessage("Please complete all payment details.");
   return;
  }
 
  if(!Number.isFinite(amount)||amount<=0){
-  alert("Valid withdrawal amount enter karo.");
+  showMessage("Enter a valid withdrawal amount.");
   return;
  }
 
- if(amount>withdrawableBalance){
-  alert("Aapka total withdrawable balance kam hai.");
+ if(amount>currentBalance+currentProfit){
+  showMessage("Insufficient withdrawable balance.");
   return;
  }
 
- submitting=true;
- $("withdrawBtn").disabled=true;
- $("withdrawBtn").textContent="Submitting...";
+ busy=true;
+ $("submitBtn").disabled=true;
+ $("submitBtn").textContent="PLEASE WAIT...";
+ showMessage("Submitting your request...");
 
  try{
   const userRef=doc(db,"users",currentUser.uid);
   const withdrawRef=doc(collection(db,"withdraws"));
 
-  const result=await runTransaction(db,async transaction=>{
+  await runTransaction(db,async transaction=>{
    const userSnap=await transaction.get(userRef);
 
    if(!userSnap.exists()){
-    throw new Error("User account data nahi mila.");
+    throw new Error("User profile not found.");
    }
 
-   const data=userSnap.data();
+   const pendingQuery=query(
+    collection(db,"withdraws"),
+    where("userId","==",currentUser.uid),
+    where("status","==","pending")
+   );
 
-   const latestBalance=Number(data.balance)||0;
-   const latestCommission=Number(data.commission)||0;
-   const latestTotal=latestBalance+latestCommission;
+   const pendingSnap=await transaction.get(pendingQuery);
 
-   if(amount>latestTotal){
-    throw new Error("Aapka total withdrawable balance kam hai. Page refresh karke dobara check karein.");
+   if(!pendingSnap.empty){
+    throw new Error("You already have a pending withdrawal request.");
    }
 
-   let remaining=amount;
-   let newBalance=latestBalance;
-   let newCommission=latestCommission;
+   const userData=userSnap.data();
+   const balance=Number(userData.balance)||0;
+   const profit=Number(userData.profit)||0;
+   const total=balance+profit;
 
-   // Pehle Available Balance se deduction.
-   const balanceDeduction=Math.min(newBalance,remaining);
-   newBalance-=balanceDeduction;
-   remaining-=balanceDeduction;
-
-   // Baqi amount Commission/Profit se deduction.
-   if(remaining>0){
-    newCommission-=remaining;
-    remaining=0;
+   if(amount>total){
+    throw new Error("Insufficient withdrawable balance.");
    }
 
    transaction.update(userRef,{
-    balance:newBalance,
-    commission:newCommission
+    balance:balance+profit,
+    profit:0
    });
 
    transaction.set(withdrawRef,{
     userId:currentUser.uid,
-    email:currentUser.email||"",
-    method:method,
-    account:account,
+    userEmail:currentUser.email||"",
     amount:amount,
+    paymentMethod:method,
+    paymentDetails:title+" | "+details,
     status:"pending",
-    balanceUsed:balanceDeduction,
-    commissionUsed:amount-balanceDeduction,
     createdAt:serverTimestamp()
    });
-
-   return {
-    balance:newBalance,
-    commission:newCommission
-   };
   });
 
-  currentBalance=result.balance;
-  currentCommission=result.commission;
-  updateBalanceDisplay();
+  $("withdrawForm").reset();
+  showMessage("Request submitted successfully.",true);
 
-  $("amount").value="";
-  $("notice")?.remove();
-
-  alert("Withdrawal request submit ho gayi.");
-
+  await loadUser();
   await loadHistory();
 
  }catch(error){
-  console.error("Withdrawal error:",error);
-  alert(error.message||"Withdrawal submit nahi ho saki.");
-  await loadUserData();
-
+  showMessage(error.message||"Withdrawal request failed.");
+  try{
+   await loadUser();
+   await loadHistory();
+  }catch(e){}
  }finally{
-  submitting=false;
-  $("withdrawBtn").disabled=false;
-  $("withdrawBtn").textContent="Submit Withdrawal";
+  busy=false;
+  $("submitBtn").disabled=false;
+  $("submitBtn").textContent="SUBMIT WITHDRAWAL";
  }
 });
 </script>
-
 </body>
 </html>
