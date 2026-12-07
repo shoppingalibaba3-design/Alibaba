@@ -448,7 +448,7 @@ $("tasksContainer").addEventListener("click",async event=>{
   submit.disabled=true;
   submit.textContent="COMPLETING...";
 
-  const orderRef=doc(collection(db,"orders"));
+  const orderRef=doc(db,"orders",currentUser.uid+"_"+taskId);
   const userRef=doc(db,"users",currentUser.uid);
   const today=pakistanDate();
 
