@@ -56,7 +56,7 @@ onAuthStateChanged(auth,user=>{
  let savedLifetime=null,completedOrderTotal=0;
  const render=()=>{
   // lifetimeProfit is a permanent cumulative field; it is never read from withdrawable balance.
-  const total=savedLifetime!==null?savedLifetime:completedOrderTotal;
+  const total=Math.max(savedLifetime===null?0:savedLifetime,completedOrderTotal);
   document.getElementById("lifetimeEarning").textContent=money(total);
   document.getElementById("earningMessage").textContent="Your lifetime earning is a permanent record. It is not part of your withdraw balance.";
  };
