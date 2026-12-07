@@ -519,6 +519,9 @@ const money=value=>"$"+(Number(value)||0).toFixed(2);
 let stopUser=null;
 let stopTasks=null;
 let stopOrders=null;
+let stopWithdraws=null;
+let pendingWithdrawTotal=0;
+let latestUserData=null;
 let userOrders=[];
 let currentCompleted=0;
 let displayedCompleted=0;
@@ -666,7 +669,7 @@ function pakistanDate(){
  }).format(new Date());
 }
 
-function refreshEarnings(data){
+function refreshEarnings(data,availableProfit=Number(data.profit)||0){
  const today=pakistanDate();
  const todayAmount=String(data.todayProfitDate||"")===today
   ?Number(data.todayProfit)||0
@@ -674,7 +677,18 @@ function refreshEarnings(data){
 
  $("todayEarning").textContent=money(todayAmount);
  $("dailyReward").textContent=money(todayAmount);
- $("totalTaskEarning").textContent=money(data.profit);
+ $("totalTaskEarning").textContent=money(availableProfit);
+}
+
+function updateAvailableDisplay(){
+ if(!latestUserData)return;
+ const base=Math.max(0,Number(latestUserData.balance)||0);
+ const earnings=Math.max(0,Number(latestUserData.profit)||0);
+ const reserved=Math.max(0,pendingWithdrawTotal);
+ const fromBalance=Math.min(base,reserved);
+ const fromProfit=Math.max(0,reserved-fromBalance);
+ $("balance").textContent=money(Math.max(0,base-fromBalance));
+ refreshEarnings(latestUserData,Math.max(0,earnings-fromProfit));
 }
 
 function stopListeners(){
@@ -691,12 +705,22 @@ onAuthStateChanged(auth,user=>{
  }
  currentUser=user;
 
+ stopWithdraws=onSnapshot(query(collection(db,"withdraws"),where("userId","==",user.uid)),snapshot=>{
+  pendingWithdrawTotal=snapshot.docs.reduce((sum,d)=>{
+   const item=d.data();
+   const status=String(item.status||"").toLowerCase();
+   return sum+((status==="pending"||status==="processing")?Math.max(0,Number(item.amount)||0):0);
+  },0);
+  updateAvailableDisplay();
+ },error=>console.error("Withdrawal reservation error:",error));
+
  stopUser=onSnapshot(doc(db,"users",user.uid),snapshot=>{
   if(!snapshot.exists()){
    $("welcomeName").textContent="Welcome!";
    return;
   }
   const data=snapshot.data();
+  latestUserData=data;
 
   currentCompleted=Math.max(0,Number(data.completedTasks)||0);
   const customDisplay=Number(data.displayCompletedTasks);
@@ -704,9 +728,7 @@ onAuthStateChanged(auth,user=>{
    ?customDisplay:currentCompleted;
 
   $("welcomeName").textContent="Welcome "+(data.name||user.displayName||"User")+"!";
-  $("balance").textContent=money(data.balance);
-
-  refreshEarnings(data);
+  updateAvailableDisplay();
   updateTaskCounter();
   updateVIP(currentCompleted,data);
   showAdminMessage(data);
