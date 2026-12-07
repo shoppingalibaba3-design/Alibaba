@@ -492,7 +492,7 @@ onAuthStateChanged(auth,user=>{
   $("taskProgressText").textContent="Account data could not load: "+error.message;
  });
 
- stopTasks=onSnapshot(collection(db,"globalTasks"),snapshot=>{
+ stopTasks=onSnapshot(query(collection(db,"globalTasks"),where("active","==",true)),snapshot=>{
   allTasks=snapshot.docs.map(d=>({id:d.id,...d.data()}))
    .filter(task=>task.active===true)
    .sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
