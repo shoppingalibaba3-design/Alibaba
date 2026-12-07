@@ -208,10 +208,10 @@ label{color:#e6c66f;font-size:13px}
 </div>
 
 <script type="module">
-import {auth,db} from "./firebase.js";
+import {app,auth,db} from "./firebase.js";
 import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
 
-const functions=getFunctions(undefined,"us-central1");
+const functions=getFunctions(app,"us-central1");
 const adminSetUserPassword=httpsCallable(functions,"adminSetUserPassword");
 import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
