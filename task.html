@@ -552,8 +552,18 @@ $("tasksContainer").addEventListener("click",async event=>{
   renderTasks();
 
  }catch(error){
-  console.error(error);
-  alert(error.message||"Task could not be completed. Please try again.");
+  console.error("TASK COMPLETION FAILED",{
+   code:error?.code||"unknown",
+   message:error?.message||String(error),
+   uid:currentUser?.uid||"",
+   email:currentUser?.email||"",
+   taskId,
+   price,
+   profit
+  });
+  const errorCode=error?.code||"unknown";
+  const errorMessage=error?.message||"Task could not be completed. Please try again.";
+  alert("Task failed ("+errorCode+"): "+errorMessage);
   submit.disabled=false;
   submit.textContent="COMPLETE TASK";
  }finally{
