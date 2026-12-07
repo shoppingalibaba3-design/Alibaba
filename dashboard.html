@@ -288,13 +288,15 @@ document.getElementById("searchForm").addEventListener("submit",function(e){
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {doc,onSnapshot,collection,updateDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {doc,onSnapshot,collection,updateDoc,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
 const money=value=>"$"+(Number(value)||0).toFixed(2);
 
 let stopUser=null;
 let stopTasks=null;
+let stopOrders=null;
+let userOrders=[];
 let currentCompleted=0;
 let displayedCompleted=0;
 let allTasks=[];
@@ -324,7 +326,7 @@ function renderTasks(tasks){
   showTaskError("No active tasks found. Please check the admin task list.");
   return;
  }
- tasks.slice(0,5).forEach(task=>{
+ tasks.slice(0,1).forEach(task=>{
   const card=document.createElement("article");
   card.className="task-card";
   const imageBox=document.createElement("div");
@@ -455,6 +457,7 @@ function refreshEarnings(data){
 function stopListeners(){
  if(stopUser){stopUser();stopUser=null;}
  if(stopTasks){stopTasks();stopTasks=null;}
+ if(stopOrders){stopOrders();stopOrders=null;}
 }
 
 onAuthStateChanged(auth,user=>{
@@ -493,7 +496,11 @@ onAuthStateChanged(auth,user=>{
   allTasks=snapshot.docs.map(d=>({id:d.id,...d.data()}))
    .filter(task=>task.active===true)
    .sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
-  renderTasks(allTasks);
+  const completedIds=new Set(userOrders
+   .filter(order=>order.status==="completed")
+   .map(order=>order.taskId));
+  const currentTask=allTasks.find(task=>!completedIds.has(task.id));
+  renderTasks(currentTask?[currentTask]:[]);
   updateTaskCounter();
  },error=>{
   console.error("Global tasks error:",error);
@@ -501,6 +508,20 @@ onAuthStateChanged(auth,user=>{
   $("totalTasks").textContent="—";
   $("remainingTasks").textContent="—";
   $("taskProgressText").textContent="Please check Firestore permissions for globalTasks.";
+ });
+
+ const ordersQuery=query(collection(db,"orders"),where("userId","==",user.uid));
+ stopOrders=onSnapshot(ordersQuery,snapshot=>{
+  userOrders=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  const completedIds=new Set(userOrders
+   .filter(order=>order.status==="completed")
+   .map(order=>order.taskId));
+  const currentTask=allTasks.find(task=>!completedIds.has(task.id));
+  renderTasks(currentTask?[currentTask]:[]);
+  updateTaskCounter();
+ },error=>{
+  console.error("Orders error:",error);
+  showTaskError("Your task progress could not load. Firebase error: "+error.message);
  });
 });
 
