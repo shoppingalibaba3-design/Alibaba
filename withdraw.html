@@ -5,205 +5,485 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<title>Alibaba - Withdraw</title>
+<title>Alibaba - Withdraw Funds</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
  font-family:Arial,sans-serif;
- color:#f4f7fc;
+ background:
+ radial-gradient(circle at 10% 10%,#173c60 0,transparent 35%),
+ radial-gradient(circle at 90% 35%,#28234e 0,transparent 35%),
+ linear-gradient(145deg,#071426,#0b1930,#081321);
+ color:#fff;
  min-height:100vh;
  padding-bottom:100px;
  overflow-x:hidden;
- background:
- radial-gradient(circle at 10% 10%,#17385b 0,transparent 35%),
- radial-gradient(circle at 90% 40%,#172c4b 0,transparent 35%),
- linear-gradient(145deg,#06101e,#0a192c,#071321);
 }
-.container{max-width:520px;margin:auto;padding:18px 16px}
+
+.container{
+ max-width:540px;
+ margin:auto;
+ padding:18px 16px;
+}
+
 header{
- height:68px;padding:0 18px;
- display:flex;align-items:center;justify-content:space-between;
- background:#0b192b;border-bottom:1px solid #29425f;
+ height:68px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 18px;
+ background:linear-gradient(110deg,#101f36,#142744);
+ border-bottom:1px solid #344b68;
+ box-shadow:0 5px 20px #0004;
 }
+
 .logo{
- display:flex;align-items:center;gap:10px;
- font-size:23px;font-weight:900;letter-spacing:1.5px;
- color:#f5f8ff;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ font-size:23px;
+ font-weight:1000;
+ letter-spacing:1px;
+ color:white;
 }
+
 .logo-mark{
- width:37px;height:37px;border-radius:10px;
- display:grid;place-items:center;
- background:linear-gradient(145deg,#f6a04a,#ed642e);
- color:white;font-size:21px;font-weight:1000;
- box-shadow:0 4px 13px #ed642e55;
+ width:37px;
+ height:37px;
+ display:grid;
+ place-items:center;
+ border-radius:11px;
+ background:linear-gradient(145deg,#ff9b45,#f15a24);
+ color:white;
+ font-size:21px;
+ font-weight:1000;
+ box-shadow:0 4px 13px #f15a2460;
 }
-.logo span{color:#f18a49}
+
+.logo span{color:#ff9b52}
+
 .header-icon{
- width:40px;height:40px;border-radius:13px;
- display:grid;place-items:center;
- background:#172b45;border:1px solid #314a68;
- color:#ff9857;font-size:20px;
+ width:41px;
+ height:41px;
+ display:grid;
+ place-items:center;
+ border-radius:13px;
+ background:#263d5c;
+ border:1px solid #49617f;
+ font-size:20px;
 }
-.intro{margin:12px 0 19px}
-.intro h2{font-size:24px;margin-bottom:8px}
-.intro p{font-size:12px;line-height:1.7;color:#a9bad0}
+
+.heading{
+ margin:15px 0 18px;
+}
+
+.heading h2{
+ font-size:25px;
+ margin-bottom:8px;
+}
+
+.heading p{
+ font-size:12px;
+ color:#a8bad0;
+ line-height:1.7;
+}
+
 .balance{
- position:relative;overflow:hidden;
- padding:23px 20px;margin-bottom:25px;
- border-radius:22px;border:1px solid #e8793d;
- background:linear-gradient(125deg,#142d48,#102239,#182a40);
- box-shadow:0 10px 28px #0005,inset 0 1px 3px #ffffff18;
+ position:relative;
+ overflow:hidden;
+ padding:22px 19px;
+ border-radius:21px;
+ background:linear-gradient(125deg,#163a5c,#172b49,#26314e);
+ border:1px solid #ed8750;
+ box-shadow:0 10px 25px #0004,inset 0 1px 5px #ffffff17;
+ margin-bottom:24px;
 }
+
 .balance:after{
- content:"$";position:absolute;right:22px;top:18px;
- font-size:95px;font-weight:900;color:#ffffff08;
+ content:"$";
+ position:absolute;
+ right:20px;
+ top:15px;
+ font-size:110px;
+ font-weight:1000;
+ color:#ffffff08;
 }
-.balance-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.balance small{font-size:11px;color:#b7c8dc;font-weight:bold}
-.account-tag{
- font-size:10px!important;color:#ffae78!important;
- border:1px solid #a85a35;background:#56322266;
- border-radius:20px;padding:8px 11px;
+
+.balance-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
 }
-.balance h1{font-size:42px;margin:19px 0 9px;position:relative;z-index:1}
-.balance-status{font-size:11px;color:#a9bad0}
+
+.balance small{
+ font-size:11px;
+ font-weight:bold;
+ color:#b8c9dc;
+}
+
+.account-badge{
+ font-size:10px;
+ color:#ffad79;
+ padding:8px 11px;
+ border-radius:20px;
+ background:#f0783520;
+ border:1px solid #d87548;
+}
+
+.balance h1{
+ position:relative;
+ z-index:1;
+ font-size:39px;
+ margin:18px 0 9px;
+ overflow-wrap:anywhere;
+}
+
+.balance-status{
+ color:#b6c7d9;
+ font-size:11px;
+}
+
 .step-heading{
- display:flex;align-items:center;gap:13px;
- margin:27px 0 17px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin:25px 4px 16px;
 }
+
 .step-number{
- width:48px;height:48px;flex-shrink:0;
- display:grid;place-items:center;border-radius:15px;
- background:linear-gradient(145deg,#ff9b51,#ef612b);
- box-shadow:0 5px 15px #ed682f55;
- font-size:19px;font-weight:900;
+ width:42px;
+ height:42px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border-radius:13px;
+ background:linear-gradient(145deg,#ff9a4b,#f15a24);
+ font-size:18px;
+ font-weight:1000;
+ box-shadow:0 5px 15px #f15a2445;
 }
-.step-heading h3{font-size:19px}
+
+.step-heading h3{
+ font-size:17px;
+}
+
 .section{
- padding:17px 15px 19px;
- border:1px solid #304965;border-radius:21px;
- background:linear-gradient(145deg,#132943,#0e2035);
- box-shadow:0 9px 24px #0003,inset 0 1px 2px #ffffff12;
+ padding:17px 15px;
+ border-radius:21px;
+ background:linear-gradient(145deg,#142a46,#102039);
+ border:1px solid #344d6c;
+ box-shadow:0 9px 25px #0004,inset 0 1px 3px #ffffff12;
 }
-.section-title{font-size:17px;font-weight:900;margin-bottom:9px}
-.hint{font-size:12px;color:#a8bad0;line-height:1.7;margin-bottom:15px}
+
+.section-title{
+ font-size:18px;
+ font-weight:900;
+ margin-bottom:9px;
+}
+
+.hint{
+ font-size:12px;
+ color:#b0c0d4;
+ line-height:1.8;
+ margin-bottom:15px;
+}
+
 .search{
- width:100%;padding:15px 14px;
- background:#071629;border:1px solid #405675;
- border-radius:14px;color:#fff;font-size:14px;outline:none;
+ width:100%;
+ padding:15px;
+ border-radius:14px;
+ background:#09172a;
+ border:1px solid #435975;
+ color:white;
+ font-size:14px;
+ outline:none;
 }
-.search:focus,input:focus,select:focus{border-color:#ff9655}
+
+.search:focus,input:focus,select:focus{
+ border-color:#ff9854;
+ box-shadow:0 0 0 3px #ff985420;
+}
+
 .category{
- display:flex;gap:9px;overflow-x:auto;
- padding:14px 0 12px;scrollbar-width:thin;
- scrollbar-color:#526d8a transparent;
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:15px 0 12px;
+ scrollbar-width:thin;
+ scrollbar-color:#526c89 transparent;
 }
+
 .category button{
- flex-shrink:0;white-space:nowrap;
- background:#203650;color:#c4d2e3;
- border:1px solid #3c5572;border-radius:25px;
- padding:11px 16px;font-size:11px;font-weight:bold;
+ flex-shrink:0;
+ white-space:nowrap;
+ padding:11px 17px;
+ border-radius:30px;
+ border:1px solid #435975;
+ background:linear-gradient(145deg,#263d5c,#172b46);
+ color:#c5d3e4;
+ font-size:12px;
+ font-weight:bold;
  cursor:pointer;
 }
+
 .category button.active{
- background:linear-gradient(135deg,#ff9b51,#ef682f);
- color:white;border-color:#ff9b51;
- box-shadow:0 4px 12px #ed682f44;
+ background:linear-gradient(120deg,#ffad63,#f15a24);
+ border-color:#ffb276;
+ color:white;
+ box-shadow:0 4px 13px #f15a2445;
 }
+
 .methods{
- display:grid;grid-template-columns:1fr 1fr;
- gap:11px;margin-top:8px;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin-top:10px;
 }
+
 .method{
- min-height:83px;width:100%;min-width:0;
- display:flex;align-items:center;gap:11px;
- padding:12px 10px;text-align:left;
- background:linear-gradient(145deg,#0a192d,#101f34);
- color:white;border:1px solid #354d69;
- border-radius:17px;cursor:pointer;
- transition:.18s;
+ position:relative;
+ min-height:103px;
+ padding:13px 10px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ text-align:left;
+ overflow:hidden;
+ border-radius:18px;
+ color:white;
+ cursor:pointer;
+ border:1px solid #ffffff30;
+ box-shadow:0 7px 17px #0004,inset 0 1px 3px #ffffff20;
+ transition:transform .18s,border .18s,box-shadow .18s;
 }
-.method:active{transform:scale(.97)}
+
+.method:before{
+ content:"";
+ position:absolute;
+ width:90px;
+ height:90px;
+ right:-37px;
+ top:-43px;
+ border-radius:50%;
+ background:#ffffff19;
+}
+
+.method:active{
+ transform:scale(.97);
+}
+
+.method:nth-child(6n+1){
+ background:linear-gradient(135deg,#164f78,#102c4c);
+}
+.method:nth-child(6n+2){
+ background:linear-gradient(135deg,#503b7e,#292d59);
+}
+.method:nth-child(6n+3){
+ background:linear-gradient(135deg,#176b61,#123b4d);
+}
+.method:nth-child(6n+4){
+ background:linear-gradient(135deg,#75432f,#402c42);
+}
+.method:nth-child(6n+5){
+ background:linear-gradient(135deg,#315a75,#263552);
+}
+.method:nth-child(6n+6){
+ background:linear-gradient(135deg,#694b78,#333153);
+}
+
 .method.active{
- border:1.5px solid #ff9854;
- background:linear-gradient(145deg,#26364a,#382b2b);
- box-shadow:0 0 0 2px #ff985422;
+ border:2px solid #ff9b59;
+ box-shadow:0 0 0 3px #ff9b5930,0 8px 20px #0006;
+ transform:translateY(-2px);
 }
+
 .method-logo{
- width:48px;height:48px;min-width:48px;
- display:grid;place-items:center;
- border-radius:14px;
- background:linear-gradient(145deg,#263d5d,#1a2c46);
- border:1px solid #405775;
- color:#f4a36b;font-size:14px;font-weight:1000;
- letter-spacing:-.4px;
+ position:relative;
+ z-index:1;
+ width:49px;
+ height:49px;
+ min-width:49px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ color:white;
+ font-size:14px;
+ font-weight:1000;
+ border:1px solid #ffffff45;
+ background:linear-gradient(145deg,#ffffff35,#ffffff0b);
+ box-shadow:inset 0 1px 5px #ffffff35,0 4px 10px #0003;
 }
-.method-info{min-width:0}
+
+.method:nth-child(6n+1) .method-logo{color:#79d8ff}
+.method:nth-child(6n+2) .method-logo{color:#e0b4ff}
+.method:nth-child(6n+3) .method-logo{color:#83ffcf}
+.method:nth-child(6n+4) .method-logo{color:#ffc18d}
+.method:nth-child(6n+5) .method-logo{color:#a8d7ff}
+.method:nth-child(6n+6) .method-logo{color:#ffb9e7}
+
+.method-info{
+ position:relative;
+ z-index:1;
+ min-width:0;
+}
+
 .method-name{
- font-size:12px;font-weight:900;
- line-height:1.35;overflow-wrap:anywhere;
+ font-size:12px;
+ font-weight:900;
+ line-height:1.4;
+ overflow-wrap:anywhere;
 }
-.method-type{font-size:10px;color:#9fb1c8;margin-top:5px}
+
+.method-type{
+ font-size:10px;
+ color:#d0deef;
+ margin-top:5px;
+ line-height:1.4;
+}
+
 .empty{
- grid-column:1/-1;text-align:center;
- color:#a9bad0;padding:24px 10px;font-size:12px;
+ grid-column:1/-1;
+ text-align:center;
+ padding:25px 10px;
+ border-radius:15px;
+ color:#c4d3e8;
+ background:#172a45;
+ border:1px dashed #52708f;
+ font-size:12px;
 }
-.details{
- margin-top:22px;padding-top:19px;
- border-top:1px solid #344b66;
-}
-.details-heading{
- display:flex;align-items:center;gap:10px;margin-bottom:8px;
-}
-.details-logo{
- width:43px;height:43px;border-radius:13px;
- display:grid;place-items:center;
- background:#263d5d;color:#ffad75;
- font-size:13px;font-weight:900;
-}
-.details-heading h3{font-size:16px}
-label{display:block;font-size:12px;color:#d2deec;margin:14px 0 7px}
-input,select{
- width:100%;background:#071629;
- border:1px solid #405675;border-radius:11px;
- padding:14px;color:white;font-size:13px;outline:none;
-}
-input::placeholder{color:#71859f}
-.gold-btn{
- width:100%;padding:15px;border:0;border-radius:12px;
- background:linear-gradient(120deg,#ff9b53,#ef682f);
- color:white;font-size:13px;font-weight:900;
- margin-top:19px;cursor:pointer;
- box-shadow:0 5px 15px #ed682f44;
-}
-.gold-btn:disabled{opacity:.6}
-.note{
- margin-top:15px;padding:14px;border-radius:13px;
- background:#1b2d42;border:1px solid #3a5069;
- color:#c0cee0;font-size:11px;line-height:1.7;
-}
-.warning{background:#302b2a;border-color:#8d5939;color:#e9c4a8}
-.warning strong{display:block;color:#ff9b69;margin-bottom:5px}
+
 .hidden{display:none!important}
-#message{font-size:12px;line-height:1.6;margin-top:13px;display:none}
+
+.details{
+ margin-top:22px;
+ padding-top:18px;
+ border-top:1px solid #405773;
+}
+
+.details-title{
+ font-size:17px;
+ font-weight:900;
+ margin-bottom:7px;
+}
+
+label{
+ display:block;
+ font-size:12px;
+ color:#d0dceb;
+ margin:14px 0 7px;
+ font-weight:bold;
+}
+
+input,select{
+ width:100%;
+ background:#09172a;
+ border:1px solid #435975;
+ border-radius:12px;
+ padding:14px;
+ color:white;
+ font-size:13px;
+ outline:none;
+}
+
+select option{
+ background:#102039;
+ color:white;
+}
+
+.submit-btn{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(120deg,#ffad65,#f36b32,#e94e28);
+ color:white;
+ font-size:13px;
+ font-weight:1000;
+ margin-top:19px;
+ box-shadow:0 6px 16px #ef682e45;
+ cursor:pointer;
+}
+
+.submit-btn:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
+
+.note{
+ margin-top:15px;
+ padding:14px;
+ border-radius:13px;
+ background:linear-gradient(120deg,#263a53,#202d43);
+ border:1px solid #52677f;
+ color:#c5d2e2;
+ font-size:11px;
+ line-height:1.8;
+}
+
+.warning{
+ background:linear-gradient(120deg,#44312e,#292c42);
+ border-color:#b66b46;
+}
+
+.warning strong{
+ display:block;
+ color:#ffad7b;
+ font-size:13px;
+ margin-bottom:5px;
+}
+
+#message{
+ display:none;
+ font-size:12px;
+ line-height:1.6;
+ margin-top:13px;
+ padding:11px;
+ border-radius:10px;
+ background:#09172a;
+}
+
 .bottom{
- position:fixed;bottom:0;left:0;width:100%;z-index:10;
- display:flex;justify-content:space-around;
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ z-index:10;
+ display:flex;
+ justify-content:space-around;
  padding:12px 3px calc(12px + env(safe-area-inset-bottom));
- background:#101d31;border-top:1px solid #304762;
+ background:linear-gradient(110deg,#101f36ee,#142744ee);
+ backdrop-filter:blur(18px);
+ border-top:1px solid #3b526e;
+ box-shadow:0 -6px 22px #0005;
 }
+
 .bottom a{
- flex:1;text-align:center;font-size:10px;
- color:#aabbd0;text-decoration:none;font-weight:bold;
+ flex:1;
+ text-align:center;
+ color:#aabbd0;
+ text-decoration:none;
+ font-size:10px;
+ font-weight:bold;
 }
-.bottom a span{display:block;font-size:21px;margin-bottom:5px}
-.bottom a.active{color:#ff9958}
+
+.bottom a.active{color:#ff9a59}
+
+.bottom span{
+ display:block;
+ font-size:21px;
+ margin-bottom:5px;
+}
+
 @media(max-width:360px){
+ .container{padding:14px 11px}
  .methods{gap:8px}
  .method{padding:10px 7px;gap:7px}
- .method-logo{width:40px;height:40px;min-width:40px}
+ .method-logo{width:41px;height:41px;min-width:41px}
  .method-name{font-size:11px}
+ .method-type{font-size:9px}
 }
 </style>
 </head>
@@ -220,15 +500,15 @@ input::placeholder{color:#71859f}
 
 <main class="container">
 
- <div class="intro">
+ <div class="heading">
   <h2>Withdraw Funds</h2>
-  <p>Choose your preferred bank or wallet and securely receive your funds.</p>
+  <p>Manage your withdrawal and choose a secure destination for your funds.</p>
  </div>
 
  <div class="balance">
   <div class="balance-top">
    <small>AVAILABLE BALANCE</small>
-   <small class="account-tag">USD ACCOUNT</small>
+   <span class="account-badge">USD ACCOUNT</span>
   </div>
   <h1 id="balance">$0.00</h1>
   <div class="balance-status" id="balanceStatus">Connecting account...</div>
@@ -240,11 +520,11 @@ input::placeholder{color:#71859f}
  </div>
 
  <div class="section">
-  <div class="section-title">Choose Your Destination</div>
-  <p class="hint">Search and select your bank, wallet or payment service below.</p>
 
-  <input class="search" id="search" type="search"
-   placeholder="⌕  Search bank, wallet or country...">
+  <div class="section-title">Choose Your Destination</div>
+  <p class="hint">Search your bank or wallet below. Select one to enter your receiving details.</p>
+
+  <input class="search" id="search" type="search" placeholder="⌕  Search bank, wallet or country...">
 
   <div class="category" id="categories">
    <button type="button" class="active" data-cat="All">All</button>
@@ -257,15 +537,12 @@ input::placeholder{color:#71859f}
   <div class="methods" id="methods"></div>
 
   <div id="details" class="details hidden">
-   <div class="details-heading">
-    <div class="details-logo" id="selectedLogo">A</div>
-    <h3 id="methodTitle">Payment Details</h3>
-   </div>
+   <div class="details-title" id="methodTitle">Payment Details</div>
    <p class="hint" id="methodHint">Enter your receiving account details.</p>
 
    <div id="fields"></div>
 
-   <button type="button" class="gold-btn" id="submitBtn">
+   <button type="button" class="submit-btn" id="submitBtn">
     SUBMIT WITHDRAWAL REQUEST
    </button>
 
@@ -275,6 +552,7 @@ input::placeholder{color:#71859f}
     Your request will first be reviewed by the admin. Your balance will not be deducted until the request is approved.
    </p>
   </div>
+
  </div>
 
  <div class="note warning">
@@ -292,20 +570,37 @@ input::placeholder{color:#71859f}
  <a href="profile.html"><span>●</span>Profile</a>
 </nav>
 
-<!-- Payment methods display independently from Firebase -->
-<script>
-const paymentMethods=[
+<script type="module">
+
+import {auth,db} from "./firebase.js";
+
+import {
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ doc,
+ onSnapshot,
+ collection,
+ addDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+const data=[
  {n:"USDT TRC20",l:"₮",t:"Crypto",k:"usdt",c:"Global"},
  {n:"USDT ERC20",l:"₮",t:"Crypto",k:"usdt",c:"Global"},
  {n:"USDT BEP20",l:"₮",t:"Crypto",k:"usdt",c:"Global"},
  {n:"Bitcoin BTC",l:"₿",t:"Crypto",k:"crypto",c:"Global"},
  {n:"Ethereum ETH",l:"Ξ",t:"Crypto",k:"crypto",c:"Global"},
+
  {n:"UPI",l:"UPI",t:"UPI",k:"upi",c:"India"},
  {n:"PhonePe",l:"PH",t:"UPI",k:"upi",c:"India"},
  {n:"Google Pay India",l:"G",t:"UPI",k:"upi",c:"India"},
  {n:"Paytm",l:"P",t:"UPI",k:"upi",c:"India"},
  {n:"BHIM UPI",l:"BH",t:"UPI",k:"upi",c:"India"},
  {n:"Amazon Pay India",l:"A",t:"UPI",k:"upi",c:"India"},
+
  {n:"Easypaisa",l:"E",t:"Pakistan",k:"phone",c:"Pakistan"},
  {n:"JazzCash",l:"J",t:"Pakistan",k:"phone",c:"Pakistan"},
  {n:"SadaPay",l:"S",t:"Pakistan",k:"phone",c:"Pakistan"},
@@ -322,6 +617,7 @@ const paymentMethods=[
  {n:"National Bank Pakistan",l:"NBP",t:"Pakistan",k:"bank",c:"Pakistan"},
  {n:"Askari Bank",l:"AB",t:"Pakistan",k:"bank",c:"Pakistan"},
  {n:"Bank of Punjab",l:"BOP",t:"Pakistan",k:"bank",c:"Pakistan"},
+
  {n:"PayPal",l:"P",t:"International",k:"email",c:"Global"},
  {n:"Payoneer",l:"PAY",t:"International",k:"email",c:"Global"},
  {n:"Skrill",l:"S",t:"International",k:"email",c:"Global"},
@@ -342,24 +638,56 @@ const paymentMethods=[
 ];
 
 const $=id=>document.getElementById(id);
-window.withdrawState={chosen:null};
+
+const list=$("methods");
+const search=$("search");
+const detail=$("details");
+const fields=$("fields");
+const balanceElement=$("balance");
+const balanceStatus=$("balanceStatus");
+const message=$("message");
+const submitBtn=$("submitBtn");
 
 let activeCategory="All";
+let chosen=null;
+let currentUser=null;
+let currentBalance=0;
+let balanceLoaded=false;
+let submitting=false;
+let stopBalance=null;
+let stopAuth=null;
 
-function renderMethods(){
- const list=$("methods");
+
+function money(value){
+ const amount=Number(value);
+ return "$"+(Number.isFinite(amount)?amount:0).toLocaleString("en-US",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+
+function showMessage(text,success=false){
+ message.style.display="block";
+ message.style.color=success?"#8de0a6":"#ff9999";
+ message.textContent=text;
+}
+
+
+function render(){
  list.replaceChildren();
 
- const q=$("search").value.toLowerCase().trim();
+ const q=search.value.toLowerCase().trim();
 
- const items=paymentMethods.filter(x=>{
+ const items=data.filter(x=>{
   const categoryMatch=activeCategory==="All"||
    (activeCategory==="Crypto"&&x.t==="Crypto")||
    (activeCategory==="UPI"&&x.t==="UPI")||
    (activeCategory==="Pakistan"&&x.c==="Pakistan")||
    (activeCategory==="International"&&x.t==="International");
 
-  return categoryMatch&&(x.n+" "+x.t+" "+x.c).toLowerCase().includes(q);
+  return categoryMatch&&
+   (x.n+" "+x.t+" "+x.c).toLowerCase().includes(q);
  });
 
  if(!items.length){
@@ -372,9 +700,8 @@ function renderMethods(){
 
  items.forEach(x=>{
   const b=document.createElement("button");
+  b.className="method"+(chosen===x?" active":"");
   b.type="button";
-  b.className="method";
-  if(window.withdrawState.chosen?.n===x.n)b.classList.add("active");
 
   const logo=document.createElement("span");
   logo.className="method-logo";
@@ -389,17 +716,35 @@ function renderMethods(){
 
   const type=document.createElement("div");
   type.className="method-type";
-  type.textContent=x.c+" · "+x.t;
+  type.textContent=x.c+" · "+(x.t==="UPI"?"UPI":x.t);
 
   info.append(name,type);
   b.append(logo,info);
-  b.addEventListener("click",()=>selectMethod(x));
+  b.addEventListener("click",()=>select(x));
+
   list.appendChild(b);
  });
 }
 
+
+document.querySelectorAll(".category button").forEach(b=>{
+ b.addEventListener("click",()=>{
+  document.querySelectorAll(".category button").forEach(x=>{
+   x.classList.remove("active");
+  });
+
+  b.classList.add("active");
+  activeCategory=b.dataset.cat;
+  render();
+ });
+});
+
+search.addEventListener("input",render);
+
+
 function addInput(label,id,placeholder,type="text"){
  const wrap=document.createElement("div");
+
  const lab=document.createElement("label");
  lab.textContent=label;
 
@@ -407,6 +752,7 @@ function addInput(label,id,placeholder,type="text"){
  inp.id=id;
  inp.placeholder=placeholder;
  inp.type=type;
+ inp.autocomplete="off";
 
  if(type==="number"){
   inp.min="0.01";
@@ -414,11 +760,13 @@ function addInput(label,id,placeholder,type="text"){
  }
 
  wrap.append(lab,inp);
- $("fields").appendChild(wrap);
+ fields.appendChild(wrap);
 }
+
 
 function addSelect(label,id,options){
  const wrap=document.createElement("div");
+
  const lab=document.createElement("label");
  lab.textContent=label;
 
@@ -433,24 +781,27 @@ function addSelect(label,id,options){
  });
 
  wrap.append(lab,sel);
- $("fields").appendChild(wrap);
+ fields.appendChild(wrap);
 }
 
-function selectMethod(x){
- window.withdrawState.chosen=x;
- renderMethods();
 
- $("details").classList.remove("hidden");
+function select(x){
+ chosen=x;
+ render();
+
+ detail.classList.remove("hidden");
+
  $("methodTitle").textContent=x.n+" Details";
- $("selectedLogo").textContent=x.l;
  $("methodHint").textContent="Enter the correct receiving details for "+x.n+".";
- $("fields").replaceChildren();
- $("message").style.display="none";
+
+ fields.replaceChildren();
+ message.style.display="none";
 
  addInput("Withdrawal Amount (USD)","withdrawAmount","Enter amount in USD","number");
 
  if(x.k==="usdt"){
-  addSelect("Network","network",[x.n.replace("USDT ","")]);
+  const network=x.n.replace("USDT ","");
+  addSelect("Network","network",[network]);
   addInput("USDT Wallet Address","walletAddress","Paste your public USDT address");
  }
  else if(x.k==="crypto"){
@@ -489,56 +840,12 @@ function selectMethod(x){
   addInput("Account Holder Name","holderName","Registered full name");
  }
 
- $("details").scrollIntoView({behavior:"smooth",block:"start"});
+ detail.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-document.querySelectorAll(".category button").forEach(b=>{
- b.addEventListener("click",()=>{
-  document.querySelectorAll(".category button").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  activeCategory=b.dataset.cat;
-  renderMethods();
- });
-});
 
-$("search").addEventListener("input",renderMethods);
+stopAuth=onAuthStateChanged(auth,user=>{
 
-// Display all payment methods immediately
-renderMethods();
-</script>
-
-<!-- Firebase and withdrawal request system -->
-<script type="module">
-import {auth,db} from "./firebase.js";
-
-import {onAuthStateChanged}
- from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
- doc,onSnapshot,collection,addDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const $=id=>document.getElementById(id);
-
-let currentUser=null;
-let currentBalance=0;
-let balanceLoaded=false;
-let submitting=false;
-let stopBalance=null;
-
-function showMessage(text,success=false){
- $("message").style.display="block";
- $("message").style.color=success?"#8de0a6":"#ff9999";
- $("message").textContent=text;
-}
-
-function money(value){
- return "$"+Number(value||0).toLocaleString("en-US",{
-  minimumFractionDigits:2,maximumFractionDigits:2
- });
-}
-
-onAuthStateChanged(auth,user=>{
  if(stopBalance){
   stopBalance();
   stopBalance=null;
@@ -550,17 +857,19 @@ onAuthStateChanged(auth,user=>{
  }
 
  currentUser=user;
- balanceLoaded=false;
- $("balanceStatus").textContent="Loading your account balance...";
 
- stopBalance=onSnapshot(doc(db,"users",user.uid),snapshot=>{
+ const userRef=doc(db,"users",user.uid);
+
+ stopBalance=onSnapshot(userRef,snapshot=>{
+
   if(!snapshot.exists()){
    balanceLoaded=false;
-   $("balanceStatus").textContent="Account profile not found.";
+   balanceStatus.textContent="Account profile not found.";
    return;
   }
 
   const userData=snapshot.data();
+
   currentBalance=Number(userData.balance||0);
 
   if(!Number.isFinite(currentBalance)||currentBalance<0){
@@ -568,84 +877,10 @@ onAuthStateChanged(auth,user=>{
   }
 
   balanceLoaded=true;
-  $("balance").textContent=money(currentBalance);
-  $("balanceStatus").textContent="USD · Your available balance";
+  balanceElement.textContent=money(currentBalance);
+  balanceStatus.textContent="USD · Your available balance";
+
  },error=>{
   console.error("Balance error:",error);
   balanceLoaded=false;
-  $("balanceStatus").textContent="Could not load balance. Please try again.";
- });
-});
-
-$("submitBtn").addEventListener("click",async()=>{
- if(submitting)return;
-
- if(!currentUser){
-  showMessage("Please login first.");
-  return;
- }
-
- if(!balanceLoaded){
-  showMessage("Your balance is not loaded yet. Please try again.");
-  return;
- }
-
- const chosen=window.withdrawState.chosen;
-
- if(!chosen){
-  showMessage("Please select a payment method first.");
-  return;
- }
-
- const amountInput=$("withdrawAmount");
- const amount=Number(amountInput.value);
-
- if(!amountInput.value.trim()||!Number.isFinite(amount)||amount<=0){
-  showMessage("Please enter a valid withdrawal amount.");
-  amountInput.focus();
-  return;
- }
-
- if(amount>currentBalance){
-  showMessage("Insufficient balance. Your available balance is "+money(currentBalance));
-  return;
- }
-
- const paymentDetails={};
- let missing=false;
-
- $("fields").querySelectorAll("input,select").forEach(el=>{
-  if(!el.value.trim()){
-   el.style.borderColor="#e36b6b";
-   missing=true;
-  }else{
-   el.style.borderColor="#405675";
-   if(el.id!=="withdrawAmount"){
-    paymentDetails[el.id]=el.value.trim();
-   }
-  }
- });
-
- if(missing){
-  showMessage("Please complete all required details.");
-  return;
- }
-
- if(!window.confirm("Submit withdrawal request for "+money(amount)+" using "+chosen.n+"?")){
-  return;
- }
-
- submitting=true;
- $("submitBtn").disabled=true;
- $("submitBtn").textContent="SUBMITTING...";
-
- try{
-  await addDoc(collection(db,"withdraws"),{
-   userId:currentUser.uid,
-   userEmail:currentUser.email||"",
-   amount:amount,
-   currency:"USD",
-   paymentMethod:chosen.n,
-   paymentCategory:chosen.t,
-   paymentDetails:paymentDetails,
-   status:"pending"
+  balanceStatus.textContent="Could not loa
