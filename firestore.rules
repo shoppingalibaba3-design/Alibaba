@@ -1,0 +1,280 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function validChatImage(data) {
+      return (
+        !('imageUrl' in data)
+        || (
+          data.imageUrl is string
+          && data.imageUrl.size() <= 2048
+          && data.imageUrl.matches('https://res[.]cloudinary[.]com/wqiplyqy/image/upload/.*')
+        )
+      )
+      && (
+        !('imageName' in data)
+        || (
+          'imageUrl' in data
+          && data.imageName is string
+          && data.imageName.size() <= 200
+        )
+      )
+      && (
+        !('imageType' in data)
+        || (
+          'imageUrl' in data
+          && data.imageType is string
+          && data.imageType.matches('image/(jpeg|png|webp|gif)')
+        )
+      );
+    }
+
+    function userHasCompletedTenTasks() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.completedTasks is number
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.completedTasks >= 10;
+    }
+
+    function expectedTaskPrice(uid, taskData) {
+      let userData = get(/databases/$(database)/documents/users/$(uid)).data;
+      let override = userData.get('taskPriceOverride', null);
+      return override is number && override >= 0 ? override : taskData.price;
+    }
+
+    function expectedTaskProfit(uid, taskData) {
+      let userData = get(/databases/$(database)/documents/users/$(uid)).data;
+      let override = userData.get('taskProfitOverride', null);
+      return override is number && override >= 0 ? override : taskData.profit;
+    }
+
+    // A user balance/earnings update is permitted only in the same atomic
+    // transaction that creates this user's completed order.
+    function validTaskCompletionUpdate(uid) {
+      let taskId = request.resource.data.get('lastCompletedTaskId', '');
+      let orderPath = /databases/$(database)/documents/orders/$(uid + '_' + taskId);
+      let order = getAfter(orderPath).data;
+      let taskPath = /databases/$(database)/documents/globalTasks/$(taskId);
+      return taskId is string
+        && taskId.size() > 0
+        && existsAfter(orderPath)
+        && order.userId == uid
+        && order.taskId == taskId
+        && order.status == 'completed'
+        && order.completedBy == 'user'
+        && order.createdAt == request.time
+        && order.completedAt == request.time
+        && exists(taskPath)
+        && get(taskPath).data.active == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'balance',
+          'profit',
+          'lifetimeProfit',
+          'todayProfit',
+          'todayProfitDate',
+          'completedTasks',
+          'lastCompletedTaskId'
+        ])
+        && resource.data.balance is number
+        && request.resource.data.balance == resource.data.balance - order.price
+        && request.resource.data.profit == resource.data.get('profit', 0) + order.profit
+        && request.resource.data.lifetimeProfit == resource.data.get('lifetimeProfit', 0) + order.profit
+        && request.resource.data.completedTasks == resource.data.get('completedTasks', 0) + 1
+        && request.resource.data.todayProfitDate is string
+        && request.resource.data.todayProfit == (
+          resource.data.get('todayProfitDate', '') == request.resource.data.todayProfitDate
+            ? resource.data.get('todayProfit', 0) + order.profit
+            : order.profit
+        );
+    }
+
+    // New completed orders must match a live task and the paired user update.
+    function validTaskCompletionOrder(uid, orderId) {
+      let taskId = request.resource.data.taskId;
+      let taskPath = /databases/$(database)/documents/globalTasks/$(taskId);
+      let userPath = /databases/$(database)/documents/users/$(uid);
+      let task = get(taskPath).data;
+      let userBefore = get(userPath).data;
+      let userAfter = getAfter(userPath).data;
+      return taskId is string
+        && orderId == uid + '_' + taskId
+        && exists(taskPath)
+        && task.active == true
+        && request.resource.data.userId == uid
+        && request.resource.data.userEmail == request.auth.token.email
+        && request.resource.data.status == 'completed'
+        && request.resource.data.completedBy == 'user'
+        && request.resource.data.price is number
+        && request.resource.data.price >= 0
+        && request.resource.data.profit is number
+        && request.resource.data.profit >= 0
+        && request.resource.data.price == expectedTaskPrice(uid, task)
+        && request.resource.data.profit == expectedTaskProfit(uid, task)
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 1000
+        && request.resource.data.imageUrl is string
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.completedAt == request.time
+        && request.resource.data.keys().hasAll([
+          'userId', 'userEmail', 'taskId', 'taskName', 'price', 'profit',
+          'imageUrl', 'rating', 'comment', 'status', 'createdAt',
+          'completedAt', 'completedBy'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'userId', 'userEmail', 'taskId', 'taskName', 'price', 'profit',
+          'imageUrl', 'rating', 'comment', 'status', 'createdAt',
+          'completedAt', 'completedBy'
+        ])
+        && userAfter.lastCompletedTaskId == taskId
+        && userAfter.balance == userBefore.balance - request.resource.data.price
+        && userAfter.profit == userBefore.get('profit', 0) + request.resource.data.profit
+        && userAfter.lifetimeProfit == userBefore.get('lifetimeProfit', 0) + request.resource.data.profit
+        && userAfter.completedTasks == userBefore.get('completedTasks', 0) + 1;
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+          'uid', 'name', 'email', 'balance', 'profit', 'completedTasks', 'createdAt'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.balance == 0
+        && request.resource.data.profit == 0
+        && request.resource.data.completedTasks == 0
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isAdmin()
+        || (
+          signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'name', 'photoURL', 'dashboardMessageDismissedId'
+          ])
+          && (
+            !request.resource.data.diff(resource.data).affectedKeys().hasAny(['name'])
+            || (
+              request.resource.data.name is string
+              && request.resource.data.name.size() > 0
+              && request.resource.data.name.size() <= 50
+            )
+          )
+          && (
+            !request.resource.data.diff(resource.data).affectedKeys().hasAny(['photoURL'])
+            || (
+              request.resource.data.photoURL is string
+              && request.resource.data.photoURL.size() <= 2048
+              && request.resource.data.photoURL.matches('https://res[.]cloudinary[.]com/wqiplyqy/image/upload/.*')
+            )
+          )
+          && (
+            !request.resource.data.diff(resource.data).affectedKeys().hasAny(['dashboardMessageDismissedId'])
+            || (
+              request.resource.data.dashboardMessageDismissedId is string
+              && 'dashboardMessage' in resource.data
+              && resource.data.dashboardMessage is map
+              && 'id' in resource.data.dashboardMessage
+              && request.resource.data.dashboardMessageDismissedId == resource.data.dashboardMessage.id
+            )
+          )
+        )
+        || (
+          signedIn()
+          && request.auth.uid == uid
+          && validTaskCompletionUpdate(uid)
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    match /globalTasks/{taskId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.active == true);
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && validTaskCompletionOrder(request.auth.uid, orderId);
+      allow update, delete: if isAdmin();
+    }
+
+    match /withdraws/{withdrawId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if signedIn()
+        && userHasCompletedTenTasks()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.userEmail == request.auth.token.email
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.currency == 'USD'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'userId', 'userEmail', 'amount', 'currency', 'paymentMethod',
+          'paymentCategory', 'paymentDetails', 'status', 'createdAt'
+        ]);
+
+      allow update, delete: if isAdmin();
+    }
+
+    match /supportMessages/{messageId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.userEmail == request.auth.token.email
+        && request.resource.data.sender == 'user'
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'userId', 'userEmail', 'message', 'sender', 'createdAt',
+          'imageUrl', 'imageName', 'imageType'
+        ])
+        && validChatImage(request.resource.data);
+
+      allow create: if isAdmin()
+        && request.resource.data.sender == 'admin'
+        && request.resource.data.userId is string
+        && request.resource.data.userEmail is string
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.adminId == request.auth.uid
+        && request.resource.data.adminEmail == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'userId', 'userEmail', 'message', 'sender', 'adminId',
+          'adminEmail', 'createdAt', 'imageUrl', 'imageName', 'imageType'
+        ])
+        && validChatImage(request.resource.data);
+
+      allow update, delete: if isAdmin();
+    }
+  }
+}
