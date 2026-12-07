@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Alibaba.com - Earning History</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f5f5;color:#222;padding-bottom:85px}
+header{background:#fff;padding:17px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:#ff6a00}
+.back{color:#ff6a00;text-decoration:none;font-size:12px;font-weight:bold;border:1px solid #ff6a00;padding:10px 12px;border-radius:5px}
+.container{max-width:650px;margin:auto;padding:16px}
+h2{font-size:23px;margin:8px 0;color:#222}
+.subtitle{font-size:12px;color:#888;margin-bottom:18px}
+.summary{background:linear-gradient(120deg,#ff6a00,#ff922e);color:#fff;padding:22px;border-radius:10px;margin-bottom:13px}
+.summary small{font-size:11px;font-weight:bold}
+.summary h1{font-size:34px;margin:12px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid #eee;border-radius:9px;padding:16px}
+.stat p{font-size:11px;color:#888;margin-bottom:9px}
+.stat strong{font-size:19px;color:#ff6a00;overflow-wrap:anywhere}
+.section{font-size:17px;margin:20px 0 12px}
+.record{background:#fff;border:1px solid #eee;border-radius:9px;padding:15px;margin-bottom:11px}
+.record-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.record-name{font-weight:bold;font-size:14px;overflow-wrap:anywhere}
+.profit{color:#16834b;font-size:15px;font-weight:bold;white-space:nowrap}
+.meta{font-size:11px;color:#888;margin-top:9px;line-height:1.6}
+.status{display:inline-block;background:#e8f7ee;color:#16834b;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:bold;margin-top:10px}
+.message{background:#fff;border:1px solid #eee;border-radius:9px;padding:25px 15px;text-align:center;color:#888;font-size:13px;line-height:1.7}
+nav{position:fixed;bottom:0;left:0;right:0;height:70px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center}
+nav a{text-decoration:none;color:#777;text-align:center;font-size:10px;flex:1}
+nav span{display:block;font-size:21px;margin-bottom:4px}
+nav .active{color:#ff6a00;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Alibaba.com</div>
+ <a class="back" href="profile.html">← Profile</a>
+</header>
+
+<main class="container">
+ <h2>Earning History</h2>
+ <p class="subtitle">Your completed task earnings and commission records</p>
+
+ <section class="summary">
+  <small>TOTAL EARNINGS</small>
+  <h1 id="totalEarnings">$0.00</h1>
+  <small>Based on completed order records</small>
+ </section>
+
+ <section class="stats">
+  <div class="stat">
+   <p>Today's Earnings</p>
+   <strong id="todayEarnings">$0.00</strong>
+  </div>
+  <div class="stat">
+   <p>Completed Orders</p>
+   <strong id="completedCount">0</strong>
+  </div>
+ </section>
+
+ <h3 class="section">Earning Records</h3>
+ <div id="records">
+  <div class="message">Loading earning history...</div>
+ </div>
+</main>
+
+<nav>
+ <a href="dashboard.html"><span>⌂</span>Home</a>
+ <a href="recharge.html"><span>＋</span>Recharge</a>
+ <a href="orders.html"><span>▤</span>Orders</a>
+ <a href="withdraw.html"><span>↗</span>Withdraw</a>
+ <a href="profile.html" class="active"><span>♙</span>Profile</a>
+</nav>
+
+<script type="module">
+import {auth,db} from "./firebase.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.17.0/firebase-auth.js";
+import {
+ collection,query,where,onSnapshot,doc,onSnapshot as listenDoc
+} from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+let stopOrders=null;
+let stopUser=null;
+
+const money=value=>"$"+(Number(value)||0).toLocaleString("en-US",{
+ minimumFractionDigits:2,maximumFractionDigits:2
+});
+
+function dateValue(value){
+ if(!value)return null;
+ if(typeof value.toDate==="function")return value.toDate();
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?null:d;
+}
+
+function showError(error){
+ console.error(error);
+ $("records").innerHTML='<div class="message">Earning records could not load. Please check Firebase rules and connection.</div>';
+}
+
+onAuthStateChanged(auth,user=>{
+ if(stopOrders){stopOrders();stopOrders=null}
+ if(stopUser){stopUser();stopUser=null}
+
+ if(!user){
+  location.replace("index.html");
+  return;
+ }
+
+ stopUser=listenDoc(doc(db,"users",user.uid),snap=>{
+  if(snap.exists()){
+   const data=snap.data();
+   // This is the account's current total commission, not a transaction history.
+   $("totalEarnings").textContent=money(data.commission||0);
+  }
+ },showError);
+
+ const q=query(collection(db,"orders"),where("userId","==",user.uid));
+
+ stopOrders=onSnapshot(q,snapshot=>{
+  const records=[];
+
+  snapshot.forEach(item=>{
+   const d=item.data();
+   if(String(d.status||"").toLowerCase()==="completed"||d.completed===true){
+    records.push({id:item.id,...d});
+   }
+  });
+
+  records.sort((a,b)=>{
+   const da=dateValue(a.completedAt||a.createdAt||a.date)?.getTime()||0;
+   const dbb=dateValue(b.completedAt||b.createdAt||b.date)?.getTime()||0;
+   return dbb-da;
+  });
+
+  const today=new Date();
+  let todayTotal=0;
+
+  records.forEach(r=>{
+   const p=Number(r.profit??r.commission??0)||0;
+   const d=dateValue(r.completedAt||r.createdAt||r.date);
+   if(d&&d.toDateString()===today.toDateString())todayTotal+=p;
+  });
+
+  const orderTotal=records.reduce((sum,r)=>sum+(Number(r.profit??r.commission??0)||0),0);
+
+  $("completedCount").textContent=records.length;
+  $("todayEarnings").textContent=money(todayTotal);
+
+  // Use order history total when records exist.
+  if(records.length) $("totalEarnings").textContent=money(orderTotal);
+
+  if(!records.length){
+   $("records").innerHTML='<div class="message">No completed earning records found yet.<br>Your completed orders will appear here when they are saved in the orders collection.</div>';
+   return;
+  }
+
+  $("records").replaceChildren();
+
+  records.forEach(r=>{
+   const card=document.createElement("article");
+   card.className="record";
+
+   const top=document.createElement("div");
+   top.className="record-top";
+
+   const name=document.createElement("div");
+   name.className="record-name";
+   name.textContent=r.taskName||r.name||r.title||"Completed Task";
+
+   const profit=document.createElement("div");
+   profit.className="profit";
+   profit.textContent="+"+money(r.profit??r.commission??0);
+
+   top.append(name,profit);
+   card.append(top);
+
+   const meta=document.createElement("div");
+   meta.className="meta";
+   meta.textContent="Order ID: "+r.id;
+
+   const d=dateValue(r.completedAt||r.createdAt||r.date);
+   meta.textContent+="\nCompleted: "+(d?d.toLocaleString():"Date unavailable");
+
+   card.append(meta);
+
+   const badge=document.createElement("span");
+   badge.className="status";
+   badge.textContent="✓ Completed";
+   card.append(badge);
+
+   $("records").append(card);
+  });
+
+ },showError);
+});
+
+window.addEventListener("pagehide",()=>{
+ if(stopOrders)stopOrders();
+ if(stopUser)stopUser();
+});
+</script>
+</body>
+</html>
