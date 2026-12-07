@@ -695,18 +695,24 @@ function renderWithdraws(){
    <div class="small">Details: ${safe(w.paymentDetails||"")}</div>
    ${w.status==="pending"?`
     <div class="row">
+     <button class="gold" data-processing="${safe(w.id)}">Mark Processing</button>
+     <button class="gold" data-approve="${safe(w.id)}">Approve</button>
+     <button class="red" data-reject="${safe(w.id)}">Reject</button>
+    </div>`:w.status==="processing"?`
+    <div class="row">
      <button class="gold" data-approve="${safe(w.id)}">Approve</button>
      <button class="red" data-reject="${safe(w.id)}">Reject</button>
     </div>`:""}
   </div>
  `).join("");
+ list.querySelectorAll("[data-processing]").forEach(btn=>btn.onclick=()=>processWithdrawal(btn.dataset.processing,"processing"));
  list.querySelectorAll("[data-approve]").forEach(btn=>btn.onclick=()=>processWithdrawal(btn.dataset.approve,"approved"));
  list.querySelectorAll("[data-reject]").forEach(btn=>btn.onclick=()=>processWithdrawal(btn.dataset.reject,"rejected"));
 }
 
 async function processWithdrawal(id,newStatus){
  const w=allWithdraws.find(x=>x.id===id);
- if(!w||w.status!=="pending")return;
+ if(!w||!["pending","processing"].includes(w.status))return;
  if(!confirm("Are you sure you want to "+newStatus+" this request?"))return;
  try{
   await runTransaction(db,async transaction=>{
@@ -714,18 +720,24 @@ async function processWithdrawal(id,newStatus){
    const withdrawSnap=await transaction.get(withdrawRef);
    if(!withdrawSnap.exists())throw new Error("Request not found.");
    const fresh=withdrawSnap.data();
-   if(fresh.status!=="pending")throw new Error("This request was already processed.");
+   if(!["pending","processing"].includes(fresh.status))throw new Error("This request was already processed.");
 
    if(newStatus==="approved"){
     const userRef=doc(db,"users",fresh.userId);
     const userSnap=await transaction.get(userRef);
     if(!userSnap.exists())throw new Error("Customer profile not found.");
-    const currentBalance=Number(userSnap.data().balance)||0;
+    const currentBalance=Math.max(0,Number(userSnap.data().balance)||0);
+    const currentProfit=Math.max(0,Number(userSnap.data().profit)||0);
     const amount=Number(fresh.amount);
-    if(!Number.isFinite(amount)||amount<=0||currentBalance<amount){
-     throw new Error("Customer has insufficient balance.");
+    if(!Number.isFinite(amount)||amount<=0||currentBalance+currentProfit<amount){
+     throw new Error("Customer has insufficient available balance and task earnings.");
     }
-    transaction.update(userRef,{balance:currentBalance-amount});
+    const balanceDeduction=Math.min(currentBalance,amount);
+    const profitDeduction=amount-balanceDeduction;
+    transaction.update(userRef,{
+     balance:currentBalance-balanceDeduction,
+     profit:currentProfit-profitDeduction
+    });
    }
    transaction.update(withdrawRef,{
     status:newStatus,
