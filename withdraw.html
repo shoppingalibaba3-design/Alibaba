@@ -174,7 +174,6 @@ select option{background:#10213a}
  <a href="profile.html"><span>●</span>Profile</a>
 </nav>
 
-<!-- UI SCRIPT: Firebase se independent, buttons pehle kaam karenge -->
 <script>
 (function(){
 "use strict";
@@ -369,12 +368,11 @@ render();
 })();
 </script>
 
-<!-- FIREBASE SCRIPT: alag rakha hai, UI buttons ko block nahi karega -->
 <script type="module">
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
- doc,onSnapshot,collection,addDoc,serverTimestamp
+ doc,getDoc,onSnapshot,collection,addDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
@@ -444,6 +442,41 @@ $("submitBtn").addEventListener("click",async()=>{
  });
  if(missing){showMessage("Please complete all payment details.");return}
 
+ /*
+   FINAL TASK CHECK:
+   Check happens only after the user has filled
+   payment details and pressed Submit.
+ */
+ let latestData;
+
+ try{
+  const userSnapshot=await getDoc(doc(db,"users",currentUser.uid));
+
+  if(!userSnapshot.exists()){
+   showMessage("User account data could not be found.");
+   return;
+  }
+
+  latestData=userSnapshot.data();
+
+ }catch(error){
+  console.error("Task check error:",error);
+  showMessage("Could not verify completed tasks. Please try again.");
+  return;
+ }
+
+ const completedTasks=Number(
+  latestData.completedTasks ??
+  latestData.completed ??
+  latestData.tasksCompleted ??
+  0
+ );
+
+ if(!Number.isFinite(completedTasks)||completedTasks<10){
+  alert("Withdrawal Restricted\n\nYou can withdraw your balance after completing 10 tasks. Please complete 10 tasks to unlock withdrawals.");
+  return;
+ }
+
  if(!confirm("Submit withdrawal of "+money(amount)+" using "+chosen.n+"?"))return;
 
  submitting=true;
@@ -459,6 +492,7 @@ $("submitBtn").addEventListener("click",async()=>{
    paymentMethod:chosen.n,
    paymentCategory:chosen.t,
    paymentDetails:paymentDetails,
+   completedTasks:completedTasks,
    status:"pending",
    createdAt:serverTimestamp()
   });
@@ -482,4 +516,3 @@ window.addEventListener("pagehide",()=>{
 </script>
 </body>
 </html>
-
