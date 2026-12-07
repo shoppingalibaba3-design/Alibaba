@@ -4,576 +4,832 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#020817">
+<meta name="theme-color" content="#ff6a00">
 <title>Alibaba Dashboard</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --orange:#ff6a00;
+ --orange-dark:#e65c00;
+ --text:#222;
+ --muted:#777;
+ --border:#e8e8e8;
+ --bg:#f5f5f5;
+ --white:#fff;
+ --green:#16883e;
+}
 html{scroll-behavior:smooth}
 body{
-font-family:Arial,sans-serif;
-color:#fff;
-background:#020817;
-min-height:100vh;
-padding-bottom:100px;
-overflow-x:hidden;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ padding-bottom:90px;
+ overflow-x:hidden;
 }
-:root{
---gold:#ffd45b;
---gold2:#a96b08;
---blue:#00aaff;
---purple:#a94cff;
---panel:rgba(5,17,42,.91);
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.top-strip{
+ background:#333;
+ color:#fff;
+ padding:8px 4%;
+ font-size:11px;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
 }
-.crypto-bg{
-position:fixed;
-inset:0;
-z-index:-3;
-overflow:hidden;
-pointer-events:none;
-background:
-radial-gradient(ellipse at 15% 15%,#003b81 0,transparent 38%),
-radial-gradient(ellipse at 90% 40%,#071d62 0,transparent 40%),
-radial-gradient(ellipse at 40% 90%,#071c42 0,transparent 45%),
-linear-gradient(145deg,#010512,#06142e 55%,#020817);
-}
-.crypto-bg:before,
-.crypto-bg:after{
-content:"";
-position:absolute;
-width:160%;
-height:38%;
-left:-30%;
-border:3px solid transparent;
-border-radius:50%;
-transform:rotate(-18deg);
-filter:drop-shadow(0 0 8px #008dff) drop-shadow(0 0 18px #006aff);
-animation:waveFlow 9s linear infinite;
-}
-.crypto-bg:before{
-top:22%;
-border-top-color:#008dff;
-border-bottom-color:#005bff;
-box-shadow:0 -10px 25px #007bff66,0 10px 25px #006aff55;
-}
-.crypto-bg:after{
-top:62%;
-border-top-color:#ffce46;
-border-bottom-color:#bd790d;
-filter:drop-shadow(0 0 8px #ffb300) drop-shadow(0 0 20px #ff9d00);
-animation-duration:12s;
-animation-direction:reverse;
-}
-@keyframes waveFlow{
-0%{transform:translateX(-5%) rotate(-18deg)}
-50%{transform:translateX(5%) rotate(-12deg)}
-100%{transform:translateX(-5%) rotate(-18deg)}
-}
-.glow-orb{
-position:absolute;
-width:180px;height:180px;
-border-radius:50%;
-filter:blur(55px);
-opacity:.25;
-animation:orbMove 9s ease-in-out infinite alternate;
-}
-.orb-blue{background:#006eff;top:8%;left:-70px}
-.orb-gold{background:#ffb300;right:-80px;top:45%;animation-delay:2s}
-.orb-purple{background:#7b25ff;left:15%;bottom:5%;animation-delay:4s}
-@keyframes orbMove{
-from{transform:translate(0,0) scale(.8)}
-to{transform:translate(50px,35px) scale(1.3)}
-}
-.coin{
-position:fixed;
-z-index:-1;
-width:64px;height:64px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:35px;
-font-weight:1000;
-color:#704000;
-background:radial-gradient(circle at 32% 25%,#fff1a3,#ffc72f 35%,#a96000 72%,#ffe17a);
-border:4px ridge #ffdb66;
-box-shadow:0 0 15px #ffbd27,0 0 35px #ff9d0055,inset 0 0 8px #fff8a0;
-text-shadow:0 2px 2px #fff0a0;
-animation:coinFloat 6s ease-in-out infinite;
-opacity:.9;
-}
-.coin:after{
-content:"";
-position:absolute;
-inset:5px;
-border:1px solid #fff0a0;
-border-radius:50%;
-}
-.coin-one{top:14%;left:-13px}
-.coin-two{top:38%;right:-15px;animation-delay:1.5s}
-.coin-three{top:68%;left:-16px;animation-delay:3s}
-.coin-four{top:83%;right:8px;width:43px;height:43px;font-size:23px;animation-delay:2s}
-.coin-eth{color:#fff;background:radial-gradient(circle at 30% 25%,#d5f3ff,#65b8ff 40%,#173a91 75%,#a8e7ff);border-color:#80caff}
-@keyframes coinFloat{
-0%,100%{transform:translateY(0) rotateY(0deg) rotate(-8deg)}
-50%{transform:translateY(-24px) rotateY(180deg) rotate(8deg)}
-}
-.spark{
-position:fixed;
-z-index:-1;
-width:4px;height:4px;
-border-radius:50%;
-background:#fff4a6;
-box-shadow:0 0 8px 3px #ffcf42;
-animation:sparkle 2s infinite alternate;
-}
-.s1{top:16%;left:35%}.s2{top:42%;left:8%;animation-delay:.5s}
-.s3{top:62%;right:12%;animation-delay:1s}.s4{top:82%;left:45%;animation-delay:1.5s}
-@keyframes sparkle{from{opacity:.2;transform:scale(.5)}to{opacity:1;transform:scale(1.8)}}
-
-.container{
-width:100%;
-max-width:520px;
-margin:auto;
-padding:16px 14px 28px;
-position:relative;
-}
+.top-strip span{opacity:.9}
 .header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:22px;
-padding-bottom:13px;
-border-bottom:1px solid #d49b2e88;
+ background:#fff;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:50;
 }
-.logo{
-font-size:25px;
-font-weight:1000;
-letter-spacing:2px;
-background:linear-gradient(180deg,#fff9c5,#ffd44d 35%,#a45b00 70%,#fff0a0);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-filter:drop-shadow(0 2px 2px #ffb000);
+.header-inner{
+ max-width:1250px;
+ margin:auto;
+ padding:13px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
 }
-.logo span{color:#fff}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ min-width:145px;
+}
+.brand-symbol{
+ width:39px;
+ height:35px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--orange);
+ font-size:33px;
+ font-weight:1000;
+}
+.brand-symbol:before{
+ content:"";
+ position:absolute;
+ width:27px;
+ height:17px;
+ border:4px solid var(--orange);
+ border-top:0;
+ border-radius:0 0 18px 18px;
+ bottom:3px;
+}
+.brand-symbol span{font-size:0}
+.brand-name{
+ font-size:23px;
+ font-weight:1000;
+ letter-spacing:-1px;
+ color:#222;
+}
+.brand-name span{color:var(--orange)}
+.brand-sub{
+ display:block;
+ font-size:9px;
+ color:#777;
+ letter-spacing:2px;
+ margin-top:1px;
+}
+.search-area{
+ flex:1;
+ max-width:560px;
+ display:flex;
+ height:43px;
+ border:2px solid var(--orange);
+ border-radius:25px;
+ overflow:hidden;
+ background:#fff;
+}
+.search-area input{
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ padding:0 15px;
+ font-size:13px;
+}
+.search-area button{
+ width:92px;
+ border:0;
+ background:var(--orange);
+ color:#fff;
+ font-size:13px;
+ font-weight:800;
+ cursor:pointer;
+}
+.header-actions{
+ display:flex;
+ align-items:center;
+ gap:17px;
+}
+.header-action{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:3px;
+ color:#333;
+ font-size:10px;
+ font-weight:700;
+}
+.header-action b{font-size:21px}
 .profile-icon{
-width:43px;height:43px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-text-decoration:none;
-font-size:21px;
-color:#fff;
-background:linear-gradient(145deg,#173b71,#020817);
-border:2px solid #e4b443;
-box-shadow:0 0 12px #008dff, inset 0 0 9px #fff4;
+ width:37px;
+ height:37px;
+ border-radius:50%;
+ background:#fff1e8;
+ border:1px solid #ffd2b5;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--orange);
+ font-size:19px;
 }
-.welcome{margin-bottom:17px}
-.welcome h2{
-font-size:23px;
-font-weight:1000;
-margin-bottom:6px;
-background:linear-gradient(90deg,#00c8ff,#fff,#e879ff);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-filter:drop-shadow(0 0 8px #008dff);
+.main-nav{
+ background:#fff;
+ border-bottom:1px solid var(--border);
 }
-.welcome p{font-size:12px;color:#d7e8ff}
+.nav-inner{
+ max-width:1250px;
+ margin:auto;
+ padding:0 18px;
+ display:flex;
+ align-items:center;
+ gap:27px;
+ min-height:43px;
+ overflow-x:auto;
+ scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-inner a{
+ white-space:nowrap;
+ font-size:12px;
+ color:#444;
+ font-weight:700;
+ padding:14px 0;
+}
+.nav-inner a:first-child{color:var(--orange)}
+.nav-inner a:hover{color:var(--orange)}
+.container{
+ max-width:1250px;
+ margin:auto;
+ padding:20px 18px 35px;
+}
+.breadcrumb{
+ color:#888;
+ font-size:11px;
+ margin-bottom:16px;
+}
+.welcome-banner{
+ background:linear-gradient(110deg,#fff 0%,#fff8f3 65%,#ffeadc 100%);
+ border:1px solid #ffe0cb;
+ border-radius:12px;
+ padding:23px 25px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ margin-bottom:18px;
+}
+.welcome-banner h1{
+ font-size:24px;
+ margin-bottom:7px;
+ color:#222;
+}
+.welcome-banner p{
+ color:#777;
+ font-size:12px;
+ line-height:1.6;
+}
+.welcome-tag{
+ background:#fff;
+ color:var(--orange);
+ border:1px solid #ffd0b2;
+ border-radius:30px;
+ padding:10px 15px;
+ font-size:11px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin:23px 0 13px;
+}
+.section-title h2{
+ font-size:17px;
+ font-weight:800;
+}
+.section-title a{
+ font-size:12px;
+ color:var(--orange);
+ font-weight:700;
+ white-space:nowrap;
+}
 .balance-card{
-position:relative;
-overflow:hidden;
-padding:22px 18px;
-margin-bottom:15px;
-border-radius:22px;
-color:#241300;
-background:
-radial-gradient(circle at 80% 15%,#fff6ad99,transparent 35%),
-linear-gradient(135deg,#ffef9b,#e9a51d 32%,#8b4d00 65%,#f5c84b);
-border:2px solid #ffe37a;
-box-shadow:0 0 12px #ffc42d,0 0 32px #e9a51d77,inset 0 2px 8px #fff8c7,inset 0 -8px 16px #6e3900;
-}
-.balance-card:before{
-content:"♛";
-position:absolute;
-right:8px;top:-4px;
-font-size:105px;
-color:#fff5b7;
-opacity:.22;
-text-shadow:0 0 15px #fff;
+ background:linear-gradient(115deg,#ff6a00,#ff8533);
+ border-radius:13px;
+ padding:23px;
+ color:#fff;
+ position:relative;
+ overflow:hidden;
+ margin-bottom:17px;
+ box-shadow:0 5px 16px #ff6a0022;
 }
 .balance-card:after{
-content:"";
-position:absolute;
-width:220px;height:220px;
-border:1px solid #fff7b0;
-border-radius:50%;
-right:-100px;bottom:-150px;
-box-shadow:0 0 0 13px #fff2,0 0 0 27px #fff1;
+ content:"$";
+ position:absolute;
+ right:35px;
+ top:-35px;
+ font-size:175px;
+ font-weight:900;
+ color:#fff;
+ opacity:.08;
+ pointer-events:none;
 }
-.balance-card p{
-position:relative;
-z-index:1;
-font-size:12px;
-font-weight:1000;
-letter-spacing:1px;
-color:#352000;
+.balance-label{
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:.6px;
+ opacity:.95;
 }
 .balance{
-position:relative;
-z-index:1;
-font-size:36px;
-font-weight:1000;
-margin:12px 0 20px;
-color:#fff1a6;
--webkit-text-stroke:.6px #9c5900;
-text-shadow:0 2px 0 #9a5700,0 4px 0 #6d3900,0 0 12px #fff5a0;
-overflow-wrap:anywhere;
+ font-size:36px;
+ font-weight:900;
+ margin:12px 0 20px;
+ overflow-wrap:anywhere;
+ position:relative;
+ z-index:1;
 }
-.balance-actions{position:relative;z-index:2;display:flex;gap:10px}
+.balance-actions{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ position:relative;
+ z-index:2;
+}
 .balance-actions a{
-flex:1;
-text-align:center;
-padding:13px 7px;
-border-radius:30px;
-text-decoration:none;
-font-size:13px;
-font-weight:1000;
-transition:.2s;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:125px;
+ padding:11px 17px;
+ border-radius:6px;
+ font-size:12px;
+ font-weight:800;
+ transition:.2s;
 }
-.balance-actions a:active{transform:scale(.96)}
+.balance-actions a:active{transform:scale(.97)}
 .recharge-btn{
-color:white;
-background:linear-gradient(180deg,#39d7ff,#008bff 50%,#003fbb);
-border:2px solid #78e7ff;
-box-shadow:0 0 12px #00aaff, inset 0 2px 5px #fff8;
-text-shadow:0 2px 3px #002f8a;
+ background:#fff;
+ color:var(--orange);
 }
 .withdraw-btn{
-color:#251400;
-background:linear-gradient(180deg,#fff3a4,#ffca32 50%,#bd7600);
-border:2px solid #fff0a0;
-box-shadow:0 0 12px #ffbd26,inset 0 2px 5px #fff8;
-text-shadow:0 1px 1px #fff4a4;
+ background:#e95400;
+ color:#fff;
+ border:1px solid #ffffff66;
 }
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ margin-bottom:18px;
+}
 .stat-card{
-position:relative;
-overflow:hidden;
-padding:16px 13px;
-border-radius:18px;
-background:linear-gradient(145deg,#092b58ed,#06132bee 70%,#020a1b);
-border:1px solid #168dff;
-box-shadow:0 0 10px #008cff88,0 8px 22px #0009,inset 0 1px 7px #75caff44;
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:18px;
+ box-shadow:0 2px 8px #00000005;
+ min-width:0;
 }
-.stat-card:nth-child(2){
-border-color:#bd4dff;
-box-shadow:0 0 12px #a52bff88,0 8px 22px #0009,inset 0 1px 7px #e1a0ff44;
+.stat-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:12px;
 }
-.stat-card:after{
-content:"";
-position:absolute;
-width:100px;height:100px;
-right:-60px;top:-60px;
-border-radius:50%;
-background:#fff;
-opacity:.07;
-filter:blur(8px);
+.stat-card p{
+ color:#777;
+ font-size:12px;
+ font-weight:600;
 }
-.stat-card p{font-size:11px;color:#e6f3ff;font-weight:800;margin-bottom:10px}
+.stat-icon{
+ width:35px;
+ height:35px;
+ border-radius:9px;
+ background:#fff0e6;
+ color:var(--orange);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:18px;
+}
 .stat-card h3{
-font-size:23px;
-font-weight:1000;
-color:#ffd85c;
-text-shadow:0 0 9px #ffb000;
-overflow-wrap:anywhere;
+ font-size:24px;
+ font-weight:900;
+ color:#222;
+ overflow-wrap:anywhere;
 }
-.stat-card small{display:block;font-size:9px;color:#c4d9f5;margin-top:7px;line-height:1.5}
+.stat-card small{
+ display:block;
+ color:#999;
+ font-size:10px;
+ margin-top:8px;
+}
 .vip-card{
-position:relative;
-overflow:hidden;
-background:linear-gradient(120deg,#291a06,#101a2d 50%,#050b18);
-border:1px solid #e9b83e;
-border-radius:19px;
-padding:18px;
-margin-bottom:15px;
-box-shadow:0 0 12px #d69b28aa,0 9px 22px #0009,inset 0 1px 7px #ffe18a33;
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:20px;
+ margin-bottom:18px;
 }
-.vip-card:after{
-content:"♛";
-position:absolute;
-right:12px;top:0;
-font-size:95px;
-color:#ffd65b;
-opacity:.12;
+.vip-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:15px;
 }
-.vip-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;position:relative;z-index:1}
-.vip-label{font-size:10px;letter-spacing:1.5px;color:#fff0bd;font-weight:900;margin-bottom:6px}
-.vip-level{font-size:24px;font-weight:1000;color:#ffda59;text-shadow:0 0 10px #ffb000}
-.vip-info{font-size:11px;color:#fff0ca;margin-bottom:12px;position:relative;z-index:1}
+.vip-label{
+ color:#888;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+ margin-bottom:6px;
+}
+.vip-level{
+ color:var(--orange);
+ font-size:22px;
+ font-weight:900;
+}
+.vip-number{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:#fff0e6;
+ color:var(--orange);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:14px;
+ font-weight:900;
+}
+.vip-info{
+ font-size:12px;
+ color:#666;
+ margin-bottom:12px;
+}
 .progress-bar{
-width:100%;height:11px;
-background:#080d19;
-border:1px solid #d6a83b;
-border-radius:20px;
-overflow:hidden;
-box-shadow:inset 0 2px 5px #000;
+ height:10px;
+ background:#eee;
+ border-radius:20px;
+ overflow:hidden;
 }
 .progress-fill{
-width:0%;height:100%;
-background:linear-gradient(90deg,#ff9d00,#ffe96b,#fff2ad);
-border-radius:20px;
-box-shadow:0 0 12px #ffbd24;
-transition:width .5s;
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#ff6a00,#ff9b53);
+ border-radius:20px;
+ transition:width .4s;
+}
+.progress-caption{
+ display:flex;
+ justify-content:space-between;
+ color:#999;
+ font-size:10px;
+ margin-top:8px;
 }
 .task-counter{
-background:linear-gradient(145deg,#071a37f5,#071022f5);
-border:1px solid #287dcc;
-border-radius:18px;
-padding:16px;
-margin-bottom:21px;
-box-shadow:0 0 12px #087dff66,0 10px 24px #0009,inset 0 1px 8px #6bcaff22;
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:20px;
+ margin-bottom:22px;
 }
-.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.section-heading h3{font-size:15px;color:#ffda62;text-shadow:0 0 8px #ffb000}
-.section-heading a{font-size:11px;color:#ffd65a;font-weight:900;text-decoration:none;white-space:nowrap}
-.task-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.task-numbers{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:11px;
+}
 .task-number{
-background:linear-gradient(145deg,#17283e,#09111f);
-border:1px solid #53718c;
-border-radius:13px;
-padding:13px 5px;
-text-align:center;
-box-shadow:inset 0 1px 6px #ffffff16,0 5px 12px #0008;
+ background:#fafafa;
+ border:1px solid #eee;
+ border-radius:9px;
+ padding:15px 5px;
+ text-align:center;
 }
-.task-number:nth-child(1){border-color:#20d9bb;box-shadow:0 0 8px #00d5ad55}
-.task-number:nth-child(2){border-color:#159dff;box-shadow:0 0 8px #008dff55}
-.task-number:nth-child(3){border-color:#a75aff;box-shadow:0 0 8px #9c43ff55}
-.task-number h2{font-size:23px;color:#fff;text-shadow:0 0 9px #4abaff;margin-bottom:6px}
-.task-number p{font-size:9px;color:#d8e8ff;font-weight:800}
-.task-progress-text{font-size:11px;color:#d4e5ff;margin-top:13px}
+.task-number h2{
+ font-size:25px;
+ color:#222;
+ margin-bottom:6px;
+}
+.task-number p{
+ font-size:10px;
+ color:#777;
+ font-weight:700;
+}
+.task-number:nth-child(1) h2{color:var(--green)}
+.task-number:nth-child(2) h2{color:var(--orange)}
+.task-number:nth-child(3) h2{color:#2781c7}
+.task-progress-text{
+ font-size:11px;
+ color:#777;
+ margin-top:13px;
+}
+.task-list{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
 .task-card{
-position:relative;
-overflow:hidden;
-background:linear-gradient(145deg,#0c2345f5,#07101ff5);
-border:1px solid #286ba8;
-padding:12px;
-border-radius:15px;
-display:flex;
-align-items:center;
-gap:11px;
-margin-bottom:10px;
-box-shadow:0 0 8px #007dff44,0 7px 18px #0008,inset 0 1px 5px #8bd4ff22;
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:10px;
+ overflow:hidden;
+ min-width:0;
+ transition:.2s;
 }
-.task-icon{
-width:48px;height:48px;
-flex-shrink:0;
-background:linear-gradient(145deg,#087dff,#061c55);
-border:1px solid #36cfff;
-border-radius:12px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:21px;
-overflow:hidden;
-box-shadow:0 0 12px #008cff88,inset 0 1px 5px #fff4;
+.task-card:hover{
+ border-color:#ffb98f;
+ box-shadow:0 4px 14px #ff6a0010;
 }
-.task-icon img{width:100%;height:100%;object-fit:cover}
-.task-info{flex:1;min-width:0}
-.task-info h4{font-size:12px;margin-bottom:5px;overflow-wrap:anywhere;color:#fff;text-shadow:0 1px 4px #008cff}
-.task-info p{font-size:10px;color:#c5d9f3;margin-top:4px}
-.task-price{color:#ffdb5b;font-size:12px;font-weight:1000;text-align:right;white-space:nowrap;text-shadow:0 0 8px #ffae00}
-.task-profit{font-size:10px;color:#31f4a4!important;font-weight:900;margin-top:5px}
+.task-image{
+ height:125px;
+ background:#f6f6f6;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--orange);
+ font-size:40px;
+ overflow:hidden;
+}
+.task-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.task-content{padding:13px}
+.task-info h4{
+ font-size:13px;
+ line-height:1.5;
+ margin-bottom:7px;
+ overflow-wrap:anywhere;
+}
+.task-info p{
+ color:#777;
+ font-size:11px;
+ margin-top:5px;
+}
+.task-profit{
+ color:var(--green)!important;
+ font-weight:800;
+}
+.task-bottom{
+ border-top:1px solid #eee;
+ padding:10px 13px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.task-price{
+ color:var(--orange);
+ font-size:14px;
+ font-weight:900;
+ overflow-wrap:anywhere;
+}
+.task-badge{
+ font-size:9px;
+ background:#fff1e8;
+ color:var(--orange);
+ padding:5px 8px;
+ border-radius:20px;
+ font-weight:800;
+ white-space:nowrap;
+}
 .empty-tasks{
-background:linear-gradient(145deg,#071b39,#07101f);
-border:1px dashed #388bd1;
-border-radius:13px;
-padding:20px;
-text-align:center;
-color:#c5d9f3;
-font-size:11px;
-margin-bottom:12px;
+ grid-column:1/-1;
+ background:#fff;
+ border:1px dashed #ddd;
+ border-radius:10px;
+ padding:28px 15px;
+ text-align:center;
+ color:#888;
+ font-size:12px;
 }
-.daily-card{border-color:#d4a12f;background:linear-gradient(145deg,#261b08,#10192b)}
-.daily-card .task-icon{background:linear-gradient(145deg,#ffdb5b,#9a5800);border-color:#ffe58b;box-shadow:0 0 12px #ffb000}
-.bottom-nav{
-position:fixed;
-bottom:0;left:0;width:100%;
-background:linear-gradient(90deg,#020713f7,#101a2cf7,#020713f7);
-border-top:1px solid #d7a83d;
-display:flex;
-justify-content:space-around;
-padding:9px 3px max(10px,env(safe-area-inset-bottom));
-z-index:20;
-backdrop-filter:blur(18px);
-box-shadow:0 -5px 22px #007bff55,0 0 12px #ffb00033;
+.daily-card{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:16px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin-top:17px;
 }
-.bottom-nav a{
-text-decoration:none;
-color:#d5dff0;
-font-size:9px;
-font-weight:800;
-text-align:center;
-flex:1;
-padding:5px 1px;
-border-radius:12px;
-transition:.2s;
+.daily-icon{
+ width:43px;
+ height:43px;
+ border-radius:10px;
+ background:#fff0e6;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:21px;
+ flex-shrink:0;
 }
-.bottom-nav a span{display:block;font-size:19px;margin-bottom:4px}
-.bottom-nav a.active{
-color:#171000;
-background:linear-gradient(180deg,#fff2a2,#ffc52c,#a96100);
-border:1px solid #fff0a0;
-box-shadow:0 0 12px #ffbd2d;
-text-shadow:0 1px 1px #fff3a3;
+.daily-info{flex:1;min-width:0}
+.daily-info h4{font-size:13px;margin-bottom:5px}
+.daily-info p{font-size:10px;color:#888;line-height:1.5}
+.daily-value{
+ color:var(--orange);
+ font-weight:900;
+ font-size:15px;
 }
 .chat-btn{
-position:fixed;
-right:16px;bottom:88px;
-width:49px;height:49px;
-border-radius:50%;
-background:linear-gradient(145deg,#29d5ff,#0064ed,#071d5e);
-color:white;
-border:2px solid #79e5ff;
-display:flex;
-align-items:center;
-justify-content:center;
-text-decoration:none;
-font-size:21px;
-box-shadow:0 0 14px #008cff,0 0 25px #008cff77,inset 0 2px 5px #fff8;
-z-index:15;
+ position:fixed;
+ right:18px;
+ bottom:87px;
+ width:49px;
+ height:49px;
+ border-radius:50%;
+ background:var(--orange);
+ color:#fff;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:21px;
+ box-shadow:0 4px 14px #ff6a0055;
+ z-index:40;
+}
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:#fff;
+ border-top:1px solid #e8e8e8;
+ display:flex;
+ justify-content:space-around;
+ padding:8px 3px max(9px,env(safe-area-inset-bottom));
+ z-index:30;
+ box-shadow:0 -3px 12px #00000008;
+}
+.bottom-nav a{
+ flex:1;
+ text-align:center;
+ color:#777;
+ font-size:9px;
+ font-weight:700;
+ padding:5px 1px;
+ border-radius:8px;
+}
+.bottom-nav a span{
+ display:block;
+ font-size:20px;
+ margin-bottom:4px;
+}
+.bottom-nav a.active{color:var(--orange)}
+.bottom-nav a.active span{font-weight:900}
+.footer-note{
+ text-align:center;
+ color:#aaa;
+ font-size:10px;
+ padding:20px 0 5px;
+}
+@media(min-width:850px){
+ .container{padding-top:25px}
+ .welcome-banner{padding:30px}
+ .balance-card{padding:28px}
+ .task-image{height:165px}
+}
+@media(max-width:650px){
+ .top-strip{padding:7px 12px}
+ .header-inner{padding:11px 12px;flex-wrap:wrap}
+ .brand{min-width:0}
+ .brand-name{font-size:20px}
+ .search-area{order:3;flex-basis:100%;max-width:none;height:40px}
+ .header-actions{gap:10px}
+ .header-action{font-size:9px}
+ .header-action b{font-size:18px}
+ .nav-inner{gap:21px;padding:0 13px}
+ .container{padding:14px 12px 28px}
+ .welcome-banner{padding:17px 15px}
+ .welcome-banner h1{font-size:20px}
+ .welcome-tag{font-size:9px;padding:8px}
+ .balance-card{padding:20px}
+ .balance{font-size:32px}
+ .stats{gap:10px}
+ .stat-card{padding:14px}
+ .stat-card h3{font-size:20px}
+ .task-list{gap:10px}
+ .task-image{height:105px}
+ .task-content{padding:10px}
+ .task-bottom{padding:9px 10px}
 }
 @media(max-width:370px){
-.container{padding:13px 10px}
-.logo{font-size:21px}
-.welcome h2{font-size:20px}
-.balance{font-size:29px}
-.stat-card h3{font-size:19px}
-.task-number h2{font-size:20px}
-.coin{width:48px;height:48px;font-size:26px}
+ .brand-name{font-size:18px}
+ .brand-symbol{width:31px}
+ .header-actions{gap:7px}
+ .welcome-banner h1{font-size:18px}
+ .welcome-tag{display:none}
+ .balance{font-size:28px}
+ .balance-actions a{min-width:110px;flex:1}
+ .stat-card h3{font-size:18px}
+ .task-number h2{font-size:21px}
+ .task-image{height:90px}
 }
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;transition:none!important}
+ *,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
 
-<div class="crypto-bg">
- <div class="glow-orb orb-blue"></div>
- <div class="glow-orb orb-gold"></div>
- <div class="glow-orb orb-purple"></div>
+<div class="top-strip">
+ <span>Welcome to Alibaba-style Member Center</span>
+ <span>Secure Account · Member Services</span>
 </div>
 
-<div class="coin coin-one">₿</div>
-<div class="coin coin-two coin-eth">◆</div>
-<div class="coin coin-three">₿</div>
-<div class="coin coin-four">₿</div>
-<div class="spark s1"></div>
-<div class="spark s2"></div>
-<div class="spark s3"></div>
-<div class="spark s4"></div>
+<header class="header">
+ <div class="header-inner">
+  <a href="dashboard.html" class="brand">
+   <div class="brand-symbol"><span>A</span></div>
+   <div>
+    <div class="brand-name">Alibaba<span>.com</span></div>
+    <span class="brand-sub">MEMBER CENTER</span>
+   </div>
+  </a>
 
-<div class="container">
+  <form class="search-area" id="searchForm">
+   <input type="search" id="taskSearch" placeholder="Search tasks..." aria-label="Search tasks">
+   <button type="submit">Search</button>
+  </form>
 
-<div class="header">
- <div class="logo">♛ ALIBABA<span>.</span></div>
- <a href="profile.html" class="profile-icon">👤</a>
-</div>
-
-<div class="welcome">
- <h2 id="welcomeName">Welcome Back!</h2>
- <p>✦ Your premium dashboard is ready</p>
-</div>
-
-<div class="balance-card">
- <p>✦ AVAILABLE BALANCE</p>
- <div class="balance" id="balance">$0.00</div>
- <div class="balance-actions">
-  <a href="recharge.html" class="recharge-btn">＋ Recharge</a>
-  <a href="withdraw.html" class="withdraw-btn">↗ Withdraw</a>
+  <div class="header-actions">
+   <a href="orders.html" class="header-action">
+    <b>▤</b><span>Orders</span>
+   </a>
+   <a href="profile.html" class="header-action">
+    <span class="profile-icon">♙</span><span>Account</span>
+   </a>
+  </div>
  </div>
-</div>
+</header>
 
-<div class="stats">
- <div class="stat-card">
-  <p>Today's Earning</p>
-  <h3 id="todayEarning">$0.00</h3>
-  <small>Today's completed task income</small>
+<nav class="main-nav">
+ <div class="nav-inner">
+  <a href="dashboard.html">Home</a>
+  <a href="task.html">All Tasks</a>
+  <a href="orders.html">My Orders</a>
+  <a href="recharge.html">Recharge</a>
+  <a href="withdraw.html">Withdraw</a>
+  <a href="profile.html">My Profile</a>
+  <a href="support.html">Help Center</a>
  </div>
- <div class="stat-card">
-  <p>Lifetime Earning</p>
-  <h3 id="lifetimeEarning">$0.00</h3>
-  <small>Total all-time income</small>
- </div>
-</div>
+</nav>
 
-<div class="vip-card">
- <div class="vip-top">
+<main class="container">
+
+ <div class="breadcrumb">Home / Member Center / Dashboard</div>
+
+ <section class="welcome-banner">
   <div>
-   <div class="vip-label">YOUR MEMBERSHIP</div>
-   <div class="vip-level" id="vipLevel">👑 VIP 1</div>
+   <h1 id="welcomeName">Welcome Back!</h1>
+   <p>Your member dashboard is ready. Manage your balance, tasks and earnings from here.</p>
   </div>
-  <div class="vip-level" id="vipNumber">01</div>
- </div>
- <div class="vip-info" id="vipInfo">Complete 10 tasks to upgrade to VIP 2</div>
- <div class="progress-bar"><div class="progress-fill" id="vipProgress"></div></div>
-</div>
+  <div class="welcome-tag">MEMBER DASHBOARD</div>
+ </section>
 
-<div class="task-counter">
- <div class="section-heading">
-  <h3>✦ Task Counter</h3>
-  <a href="task.html">View Tasks →</a>
- </div>
- <div class="task-numbers">
-  <div class="task-number">
-   <h2 id="completedTasks">0</h2>
-   <p>Completed</p>
+ <section class="balance-card">
+  <div class="balance-label">AVAILABLE BALANCE</div>
+  <div class="balance" id="balance">$0.00</div>
+  <div class="balance-actions">
+   <a href="recharge.html" class="recharge-btn">＋ Recharge</a>
+   <a href="withdraw.html" class="withdraw-btn">↗ Withdraw</a>
   </div>
-  <div class="task-number">
-   <h2 id="totalTasks">0</h2>
-   <p>Total Tasks</p>
+ </section>
+
+ <section class="stats">
+  <div class="stat-card">
+   <div class="stat-top">
+    <p>Today's Earning</p>
+    <div class="stat-icon">↗</div>
+   </div>
+   <h3 id="todayEarning">$0.00</h3>
+   <small>Today's completed task income</small>
   </div>
-  <div class="task-number">
-   <h2 id="remainingTasks">0</h2>
-   <p>Remaining</p>
+
+  <div class="stat-card">
+   <div class="stat-top">
+    <p>Lifetime Earning</p>
+    <div class="stat-icon">▤</div>
+   </div>
+   <h3 id="lifetimeEarning">$0.00</h3>
+   <small>Total all-time income</small>
   </div>
- </div>
- <div class="task-progress-text" id="taskProgressText">Your progress: 0 tasks completed</div>
-</div>
+ </section>
 
-<div class="section-heading">
- <h3>✦ Today's Tasks</h3>
- <a href="task.html">View All →</a>
-</div>
+ <section class="vip-card">
+  <div class="vip-top">
+   <div>
+    <div class="vip-label">YOUR MEMBERSHIP</div>
+    <div class="vip-level" id="vipLevel">VIP 1</div>
+   </div>
+   <div class="vip-number" id="vipNumber">01</div>
+  </div>
+  <div class="vip-info" id="vipInfo">Complete 10 tasks to upgrade to VIP 2</div>
+  <div class="progress-bar">
+   <div class="progress-fill" id="vipProgress"></div>
+  </div>
+  <div class="progress-caption">
+   <span>Membership progress</span>
+   <span id="vipPercent">0%</span>
+  </div>
+ </section>
 
-<div id="globalTaskPreview">
- <div class="empty-tasks">Loading admin tasks...</div>
-</div>
+ <section class="task-counter">
+  <div class="section-title">
+   <h2>Task Overview</h2>
+   <a href="task.html">View Tasks →</a>
+  </div>
 
-<div class="task-card daily-card">
- <div class="task-icon">⭐</div>
- <div class="task-info">
-  <h4>Daily Rewards</h4>
-  <p>Check your daily earning progress</p>
- </div>
- <div class="task-price" id="dailyReward">$0.00</div>
-</div>
+  <div class="task-numbers">
+   <div class="task-number">
+    <h2 id="completedTasks">0</h2>
+    <p>Completed</p>
+   </div>
+   <div class="task-number">
+    <h2 id="totalTasks">0</h2>
+    <p>Total Tasks</p>
+   </div>
+   <div class="task-number">
+    <h2 id="remainingTasks">0</h2>
+    <p>Remaining</p>
+   </div>
+  </div>
 
-</div>
+  <div class="task-progress-text" id="taskProgressText">
+   Your progress: 0 tasks completed
+  </div>
+ </section>
 
-<a href="support.html" class="chat-btn">✉</a>
+ <section>
+  <div class="section-title">
+   <h2>Today's Tasks</h2>
+   <a href="task.html">View All →</a>
+  </div>
 
-<div class="bottom-nav">
+  <div class="task-list" id="globalTaskPreview">
+   <div class="empty-tasks">Loading admin tasks...</div>
+  </div>
+ </section>
+
+ <section class="daily-card">
+  <div class="daily-icon">🎁</div>
+  <div class="daily-info">
+   <h4>Daily Rewards</h4>
+   <p>Check your daily earning progress</p>
+  </div>
+  <div class="daily-value" id="dailyReward">$0.00</div>
+ </section>
+
+ <div class="footer-note">Alibaba-style Member Dashboard</div>
+</main>
+
+<a href="support.html" class="chat-btn" aria-label="Customer support">✉</a>
+
+<nav class="bottom-nav">
  <a href="dashboard.html" class="active"><span>⌂</span>Home</a>
  <a href="recharge.html"><span>＋</span>Recharge</a>
  <a href="orders.html"><span>▤</span>Orders</a>
  <a href="withdraw.html"><span>↗</span>Withdraw</a>
  <a href="profile.html"><span>♙</span>Profile</a>
-</div>
+</nav>
+
+<script>
+const searchForm=document.getElementById("searchForm");
+searchForm.addEventListener("submit",function(e){
+ e.preventDefault();
+ const search=document.getElementById("taskSearch").value.trim().toLowerCase();
+ document.querySelectorAll("#globalTaskPreview .task-card").forEach(card=>{
+  card.style.display=card.textContent.toLowerCase().includes(search)?"":"none";
+ });
+});
+</script>
 
 <script type="module">
 import {auth,db} from "./firebase.js";
@@ -610,22 +866,28 @@ function renderGlobalTasks(tasks){
  container.replaceChildren();
 
  tasks.slice(0,5).forEach(task=>{
-  const card=document.createElement("div");
+  const card=document.createElement("article");
   card.className="task-card";
 
-  const icon=document.createElement("div");
-  icon.className="task-icon";
-  icon.textContent="📦";
+  const imageBox=document.createElement("div");
+  imageBox.className="task-image";
+  imageBox.textContent="📦";
 
   const image=safeImageUrl(task.imageUrl);
   if(image){
    const img=document.createElement("img");
    img.src=image;
    img.alt=task.name||"Task image";
-   img.onerror=()=>{img.remove();icon.textContent="📦";};
-   icon.textContent="";
-   icon.appendChild(img);
+   img.onerror=()=>{
+    img.remove();
+    imageBox.textContent="📦";
+   };
+   imageBox.textContent="";
+   imageBox.appendChild(img);
   }
+
+  const content=document.createElement("div");
+  content.className="task-content";
 
   const info=document.createElement("div");
   info.className="task-info";
@@ -641,23 +903,66 @@ function renderGlobalTasks(tasks){
   profit.textContent="Profit: "+money(task.profit);
 
   info.append(name,price,profit);
+  content.appendChild(info);
+
+  const bottom=document.createElement("div");
+  bottom.className="task-bottom";
 
   const value=document.createElement("div");
   value.className="task-price";
   value.textContent=money(task.price);
 
-  card.append(icon,info,value);
+  const badge=document.createElement("span");
+  badge.className="task-badge";
+  badge.textContent="ACTIVE";
+
+  bottom.append(value,badge);
+  card.append(imageBox,content,bottom);
   container.appendChild(card);
  });
 }
 
+function updateTaskCounter(completed,tasks){
+ const total=tasks.length;
+ const remaining=Math.max(0,total-completed);
+
+ $("totalTasks").textContent=total;
+ $("remainingTasks").textContent=remaining;
+ $("taskProgressText").textContent=
+  "Your progress: "+completed+" of "+total+" tasks completed";
+}
+
+function updateVIP(completed){
+ const level=Math.floor(completed/10)+1;
+ const progress=(completed%10)*10;
+ const nextLevel=level+1;
+ const remaining=10-(completed%10);
+
+ $("vipLevel").textContent="VIP "+level;
+ $("vipNumber").textContent=String(level).padStart(2,"0");
+ $("vipProgress").style.width=progress+"%";
+ $("vipPercent").textContent=progress+"%";
+
+ if(progress===0 && completed>0){
+  $("vipInfo").textContent="VIP "+level+" unlocked! Complete 10 tasks to upgrade to VIP "+nextLevel;
+ }else{
+  $("vipInfo").textContent=
+   "Complete "+remaining+" more tasks to upgrade to VIP "+nextLevel;
+ }
+}
+
 let stopUserListener=null;
 let stopTasksListener=null;
-let stopAuthListener=null;
 
-stopAuthListener=onAuthStateChanged(auth,user=>{
- if(stopUserListener){stopUserListener();stopUserListener=null;}
- if(stopTasksListener){stopTasksListener();stopTasksListener=null;}
+onAuthStateChanged(auth,user=>{
+ if(stopUserListener){
+  stopUserListener();
+  stopUserListener=null;
+ }
+ if(stopTasksListener){
+  stopTasksListener();
+  stopTasksListener=null;
+ }
 
  if(!user){
   window.location.replace("login.html");
@@ -689,9 +994,8 @@ stopAuthListener=onAuthStateChanged(auth,user=>{
 
  },error=>{
   console.error("Dashboard user error:",error);
-  if(error.code==="permission-denied"){
-   $("globalTaskPreview").textContent="Firebase permission denied. Secure Firestore rules are required.";
-  }
+  $("globalTaskPreview").innerHTML=
+   '<div class="empty-tasks">Unable to load your account. Please check your connection and Firebase permissions.</div>';
  });
 
  const tasksQuery=query(
@@ -711,22 +1015,10 @@ stopAuthListener=onAuthStateChanged(auth,user=>{
  },error=>{
   console.error("Global tasks error:",error);
   $("globalTaskPreview").innerHTML=
-   '<div class="empty-tasks">Admin tasks could not load. Check Firebase rules and globalTasks index if requested.</div>';
+   '<div class="empty-tasks">Admin tasks could not load. Check Firestore rules and the globalTasks query/index.</div>';
  });
 });
+</script>
 
-function updateTaskCounter(completed,tasks){
- const total=tasks.length;
- const remaining=Math.max(0,total-completed);
-
- $("totalTasks").textContent=total;
- $("remainingTasks").textContent=remaining;
- $("taskProgressText").textContent=
-  "Your progress: "+completed+" of "+total+" tasks completed";
-}
-
-function updateVIP(completed){
- const progress=Math.min(100,(completed/10)*100);
-
- $("vipProgress").style.width=progress+"%";
- $("v
+</body>
+</html>
