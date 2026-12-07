@@ -122,9 +122,11 @@ label{color:#e6c66f;font-size:13px}
 
 <div class="profileSection">
 <h3>🔐 Change User Password</h3>
-<input type="password" id="newUserPassword" placeholder="New password" disabled>
-<button class="blue" disabled>Change Password</button>
-<div class="notice">Password change abhi disabled hai. Is feature ke liye secure Firebase backend function banana zaroori hai. Sirf admin.html se doosre user ka password safely change nahi kiya ja sakta.</div>
+<label>New Password (minimum 8 characters)</label>
+<input type="password" id="newUserPassword" placeholder="Enter new password" minlength="8" maxlength="128" autocomplete="new-password">
+<button class="blue" id="changeUserPasswordBtn">Change Password</button>
+<div class="notice">Password secure Firebase backend ke zariye update hoga. Password Firestore mein save nahi hota.</div>
+<div id="passwordChangeStatus" class="small" aria-live="polite"></div>
 </div>
 
 <div class="row">
@@ -207,6 +209,10 @@ label{color:#e6c66f;font-size:13px}
 
 <script type="module">
 import {auth,db} from "./firebase.js";
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
+
+const functions=getFunctions(undefined,"us-central1");
+const adminSetUserPassword=httpsCallable(functions,"adminSetUserPassword");
 import {onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
 collection,doc,getDoc,onSnapshot,addDoc,updateDoc,deleteDoc,
@@ -407,6 +413,42 @@ document.getElementById("cancelEditBtn").onclick=()=>{
 };
 document.getElementById("openUserChatBtn").onclick=()=>{
  if(selectedUser)openChatForUser(selectedUser.uid);
+};
+
+/* SECURE ADMIN PASSWORD CHANGE */
+document.getElementById("changeUserPasswordBtn").onclick=async()=>{
+ const passwordInput=document.getElementById("newUserPassword");
+ const button=document.getElementById("changeUserPasswordBtn");
+ const status=document.getElementById("passwordChangeStatus");
+ const newPassword=passwordInput.value;
+
+ if(!selectedUser){
+  status.textContent="Please select a user first.";
+  return;
+ }
+ if(newPassword.length<8||newPassword.length>128){
+  status.textContent="Password must be 8 to 128 characters long.";
+  return;
+ }
+ if(!confirm("Change password for "+(selectedUser.email||"this user")+"? The user will need the new password to sign in.")){
+  return;
+ }
+
+ try{
+  button.disabled=true;
+  status.textContent="Updating password securely...";
+  await adminSetUserPassword({
+   targetUid:selectedUser.uid,
+   newPassword:newPassword
+  });
+  passwordInput.value="";
+  status.textContent="Password changed successfully ✓";
+ }catch(error){
+  console.error("ADMIN PASSWORD CHANGE FAILED",error);
+  status.textContent=error?.message||"Password change failed. Please try again.";
+ }finally{
+  button.disabled=false;
+ }
 };
 
 /* SAVE USER SETTINGS */
