@@ -41,6 +41,9 @@ label{color:#e6c66f;font-size:13px}
 .msgImage{display:block;width:100%;max-width:230px;max-height:230px;object-fit:contain;border-radius:8px;margin-top:8px;background:#071426}
 .empty{text-align:center;color:#9eafc2;padding:25px}
 .userName{color:#f5d77e;font-weight:bold}
+.profileSection{border-top:1px solid #34445a;margin-top:15px;padding-top:14px}
+.notice{background:#263d56;border-left:3px solid #d6ad45;padding:11px;border-radius:6px;font-size:12px;color:#e3eaf2;margin:10px 0}
+.previewImage{max-width:120px;max-height:120px;object-fit:contain;border-radius:8px;display:block;margin:5px 0 12px}
 @media(min-width:700px){main{padding:22px}.card{padding:19px}}
 </style>
 </head>
@@ -65,46 +68,135 @@ label{color:#e6c66f;font-size:13px}
 
 <main>
 
+<!-- USERS -->
 <section class="panel active" id="users">
+
 <div class="card">
 <h3>👥 Registered Users</h3>
 <input id="userSearch" placeholder="Search name or email">
 <div id="usersList">Loading users...</div>
 </div>
 
+<!-- USER PROFILE -->
 <div class="card" id="editUserCard" style="display:none">
-<h3>✏️ Edit User</h3>
-<div id="editUserName"></div>
+
+<h3>👤 User Profile & Settings</h3>
+<div id="editUserName" class="userName"></div>
+<div id="editUserEmail" class="small"></div>
+<div id="editUserId" class="small"></div>
+
+<div class="profileSection">
+<h3>💰 Balance & Profit</h3>
+
 <label>Available Balance ($)</label>
 <input id="editBalance" type="number" step="0.01">
-<label>Total Profit ($)</label>
+
+<label>Total Profit / Commission ($)</label>
 <input id="editProfit" type="number" step="0.01">
-<label>Completed Tasks</label>
-<input id="editCompleted" type="number" step="1">
-<button class="gold" id="saveUserBtn">Save User</button>
-<button class="blue" id="cancelEditBtn">Cancel</button>
 </div>
+
+<div class="profileSection">
+<h3>📊 Task Count Settings</h3>
+
+<label>Actual Completed Tasks</label>
+<input id="editCompleted" type="number" step="1">
+
+<div class="notice">
+Actual task count real task records aur withdrawal eligibility ko affect kar sakta hai. Sirf zaroorat par change karein.
+</div>
+
+<label>Display Completed Tasks (Dashboard par show hoga)</label>
+<input id="editDisplayCompleted" type="number" step="1">
+
+<div class="notice">
+Display count sirf dashboard par dikhne wala number hai. Ye actual task records ya withdrawal eligibility change nahi karega.
+</div>
+</div>
+
+<div class="profileSection">
+<h3>👑 VIP Level</h3>
+<label>VIP Level Number</label>
+<input id="editVipLevel" type="number" min="1" step="1" placeholder="Example: 3">
+<div class="small">VIP 3 ke liye sirf 3 likhein.</div>
+</div>
+
+<div class="profileSection">
+<h3>🛍️ Personal Task Settings</h3>
+
+<div class="notice">
+Ye settings is user ke profile mein save hongi. Inhein task page par apply karne ke liye task.html mein bhi integration zaroori hai.
+</div>
+
+<label>Personal Task Price ($)</label>
+<input id="editTaskPrice" type="number" min="0" step="0.01" placeholder="Blank = Global Task Price">
+
+<label>Personal Task Profit ($)</label>
+<input id="editTaskProfit" type="number" min="0" step="0.01" placeholder="Blank = Global Task Profit">
+
+<label>Personal Task Image URL</label>
+<input id="editTaskImage" type="url" placeholder="https://...">
+<img id="taskImagePreview" class="previewImage" style="display:none" alt="Task image preview">
+</div>
+
+<div class="profileSection">
+<h3>📢 Personal Dashboard Message</h3>
+
+<label>Message for this user</label>
+<textarea id="editDashboardMessage" placeholder="Write a personal message for this user..."></textarea>
+
+<div class="notice">
+Message user ke dashboard par popup mein show hoga. User OK press karega tabhi popup band hoga. Naya message bhejne par dobara popup show hoga.
+</div>
+</div>
+
+<div class="profileSection">
+<h3>🔐 Change User Password</h3>
+<input type="password" id="newUserPassword" placeholder="New password" disabled>
+<button class="blue" disabled>Change Password</button>
+<div class="notice">
+Password change abhi disabled hai. Is feature ke liye secure Firebase backend function banana zaroori hai. Sirf admin.html se doosre user ka password safely change nahi kiya ja sakta.
+</div>
+</div>
+
+<div class="row">
+<button class="gold" id="saveUserBtn">Save All User Settings</button>
+<button class="blue" id="cancelEditBtn">Close Profile</button>
+<button class="blue" id="openUserChatBtn">Open User Chat</button>
+</div>
+
+<div id="profileSaveStatus" class="small"></div>
+</div>
+
 </section>
 
+<!-- GLOBAL TASKS -->
 <section class="panel" id="tasks">
+
 <div class="card">
 <h3>➕ Add / Edit Global Task</h3>
 <input id="taskId" type="hidden">
+
 <label>Task Name</label>
 <input id="taskName" placeholder="Task name">
+
 <label>Task Price ($)</label>
 <input id="taskPrice" type="number" step="0.01" placeholder="Price">
+
 <label>Profit ($)</label>
 <input id="taskProfit" type="number" step="0.01" placeholder="Profit">
+
 <label>Image URL</label>
 <input id="taskImage" placeholder="https://...">
+
 <label>Task Order Number</label>
 <input id="taskOrder" type="number" placeholder="1">
+
 <label>Task Status</label>
 <select id="taskActive">
 <option value="true">Active</option>
 <option value="false">Inactive</option>
 </select>
+
 <button class="gold" id="saveTaskBtn">Save Task</button>
 <button class="blue" id="clearTaskBtn">Clear Form</button>
 </div>
@@ -113,8 +205,10 @@ label{color:#e6c66f;font-size:13px}
 <h3>📋 All Global Tasks</h3>
 <div id="tasksList">Loading tasks...</div>
 </div>
+
 </section>
 
+<!-- WITHDRAWALS -->
 <section class="panel" id="withdraws">
 <div class="card">
 <h3>💳 Withdrawal Requests</h3>
@@ -122,7 +216,9 @@ label{color:#e6c66f;font-size:13px}
 </div>
 </section>
 
+<!-- LIVE CHAT -->
 <section class="panel" id="chat">
+
 <div class="card">
 <h3>💬 Customer Live Chat</h3>
 <p class="small">Customer select karein. Har customer ki chat alag nazar aayegi.</p>
@@ -142,6 +238,7 @@ label{color:#e6c66f;font-size:13px}
 
 <button class="gold" id="sendReplyBtn">Send Reply</button>
 </div>
+
 </section>
 
 </main>
@@ -158,7 +255,7 @@ signOut
 import {
 collection,doc,getDoc,onSnapshot,addDoc,
 updateDoc,deleteDoc,query,where,orderBy,
-serverTimestamp,runTransaction
+serverTimestamp,runTransaction,deleteField
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const statusBox=document.getElementById("status");
@@ -183,6 +280,17 @@ function safe(value){
 
 function money(value){
  return "$"+(Number(value)||0).toFixed(2);
+}
+
+function validNumber(value){
+ return Number.isFinite(Number(value)) && Number(value)>=0;
+}
+
+function makeMessageId(){
+ if(crypto && typeof crypto.randomUUID==="function"){
+  return crypto.randomUUID();
+ }
+ return Date.now().toString()+"_"+Math.random().toString(36).slice(2);
 }
 
 /* ADMIN SECURITY CHECK */
@@ -279,17 +387,19 @@ function renderUsers(){
    <div class="row">
     <span class="tag">Balance: ${money(u.balance)}</span>
     <span class="tag">Profit: ${money(u.profit)}</span>
-    <span class="tag">Tasks: ${Number(u.completedTasks)||0}</span>
+    <span class="tag">Actual Tasks: ${Number(u.completedTasks)||0}</span>
+    <span class="tag">Display Tasks: ${Number(u.displayCompletedTasks??u.completedTasks)||0}</span>
+    <span class="tag">VIP: ${Number(u.vipLevel)||1}</span>
    </div>
    <div class="row">
-    <button class="gold" data-edit="${safe(u.id)}">Edit Balance</button>
+    <button class="gold" data-profile="${safe(u.id)}">Open Profile</button>
     <button class="blue" data-chat="${safe(u.id)}">Open Chat</button>
    </div>
   </div>
  `).join("");
 
- list.querySelectorAll("[data-edit]").forEach(btn=>{
-  btn.onclick=()=>editUser(btn.dataset.edit);
+ list.querySelectorAll("[data-profile]").forEach(btn=>{
+  btn.onclick=()=>editUser(btn.dataset.profile);
  });
 
  list.querySelectorAll("[data-chat]").forEach(btn=>{
@@ -299,45 +409,178 @@ function renderUsers(){
 
 document.getElementById("userSearch").addEventListener("input",renderUsers);
 
+/* OPEN USER PROFILE */
 function editUser(id){
  const u=allUsers.find(x=>x.id===id);
  if(!u)return;
 
+ selectedUser={uid:id,email:u.email||"Customer"};
+
  document.getElementById("editUserCard").style.display="block";
- document.getElementById("editUserName").textContent=(u.name||"User")+" — "+(u.email||"");
+ document.getElementById("editUserName").textContent=u.name||"User";
+ document.getElementById("editUserEmail").textContent=u.email||"";
+ document.getElementById("editUserId").textContent="User ID: "+id;
+
  document.getElementById("editBalance").value=Number(u.balance)||0;
  document.getElementById("editProfit").value=Number(u.profit)||0;
+
  document.getElementById("editCompleted").value=Number(u.completedTasks)||0;
 
- document.getElementById("saveUserBtn").dataset.id=id;
+ document.getElementById("editDisplayCompleted").value=
+  Number(u.displayCompletedTasks??u.completedTasks)||0;
+
+ document.getElementById("editVipLevel").value=Number(u.vipLevel)||1;
+
+ document.getElementById("editTaskPrice").value=
+  u.taskPriceOverride??"";
+
+ document.getElementById("editTaskProfit").value=
+  u.taskProfitOverride??"";
+
+ document.getElementById("editTaskImage").value=
+  u.taskImageOverride||"";
+
+ const preview=document.getElementById("taskImagePreview");
+ if(u.taskImageOverride){
+  preview.src=u.taskImageOverride;
+  preview.style.display="block";
+ }else{
+  preview.style.display="none";
+  preview.removeAttribute("src");
+ }
+
+ document.getElementById("editDashboardMessage").value=
+  u.dashboardMessage?.text||"";
+
+ document.getElementById("profileSaveStatus").textContent="";
+ document.getElementById("users").scrollIntoView({behavior:"smooth"});
 }
+
+document.getElementById("editTaskImage").addEventListener("input",()=>{
+ const value=document.getElementById("editTaskImage").value.trim();
+ const preview=document.getElementById("taskImagePreview");
+
+ if(value.startsWith("https://")){
+  preview.src=value;
+  preview.style.display="block";
+ }else{
+  preview.style.display="none";
+ }
+});
 
 document.getElementById("cancelEditBtn").onclick=()=>{
  document.getElementById("editUserCard").style.display="none";
+ selectedUser=null;
 };
 
+document.getElementById("openUserChatBtn").onclick=()=>{
+ if(!selectedUser)return;
+ openChatForUser(selectedUser.uid);
+};
+
+/* SAVE ALL USER PROFILE SETTINGS */
 document.getElementById("saveUserBtn").onclick=async()=>{
- const id=document.getElementById("saveUserBtn").dataset.id;
- if(!id)return;
+ if(!selectedUser)return;
+
+ const id=selectedUser.uid;
+ const saveButton=document.getElementById("saveUserBtn");
+ const status=document.getElementById("profileSaveStatus");
 
  const balance=Number(document.getElementById("editBalance").value);
  const profit=Number(document.getElementById("editProfit").value);
  const completedTasks=Number(document.getElementById("editCompleted").value);
+ const displayCompletedTasks=Number(document.getElementById("editDisplayCompleted").value);
+ const vipLevel=Number(document.getElementById("editVipLevel").value);
 
- if(!Number.isFinite(balance)||!Number.isFinite(profit)||!Number.isInteger(completedTasks)||balance<0||profit<0||completedTasks<0){
-  alert("Please enter valid values.");
+ const taskPriceText=document.getElementById("editTaskPrice").value.trim();
+ const taskProfitText=document.getElementById("editTaskProfit").value.trim();
+ const taskImage=document.getElementById("editTaskImage").value.trim();
+ const dashboardMessageText=document.getElementById("editDashboardMessage").value.trim();
+
+ if(
+  !validNumber(balance)||
+  !validNumber(profit)||
+  !Number.isInteger(completedTasks)||completedTasks<0||
+  !Number.isInteger(displayCompletedTasks)||displayCompletedTasks<0||
+  !Number.isInteger(vipLevel)||vipLevel<1
+ ){
+  alert("Please enter valid balance, profit, task counts and VIP level.");
   return;
  }
 
- try{
-  await updateDoc(doc(db,"users",id),{
-   balance,profit,completedTasks
-  });
+ if(taskPriceText!==""&&!validNumber(taskPriceText)){
+  alert("Please enter a valid personal task price.");
+  return;
+ }
 
-  alert("User updated successfully.");
-  document.getElementById("editUserCard").style.display="none";
+ if(taskProfitText!==""&&!validNumber(taskProfitText)){
+  alert("Please enter a valid personal task profit.");
+  return;
+ }
+
+ if(taskImage!==""&&!/^https:\/\/.+/i.test(taskImage)){
+  alert("Task image must be a valid HTTPS URL.");
+  return;
+ }
+
+ const data={
+  balance,
+  profit,
+  completedTasks,
+  displayCompletedTasks,
+  vipLevel,
+  updatedAt:serverTimestamp()
+ };
+
+ if(taskPriceText===""){
+  data.taskPriceOverride=deleteField();
+ }else{
+  data.taskPriceOverride=Number(taskPriceText);
+ }
+
+ if(taskProfitText===""){
+  data.taskProfitOverride=deleteField();
+ }else{
+  data.taskProfitOverride=Number(taskProfitText);
+ }
+
+ if(taskImage===""){
+  data.taskImageOverride=deleteField();
+ }else{
+  data.taskImageOverride=taskImage;
+ }
+
+ /* New personal dashboard message */
+ if(dashboardMessageText){
+  const existing=allUsers.find(u=>u.id===id);
+  const oldText=existing?.dashboardMessage?.text||"";
+
+  if(dashboardMessageText!==oldText){
+   data.dashboardMessage={
+    id:makeMessageId(),
+    text:dashboardMessageText,
+    createdAt:serverTimestamp()
+   };
+  }
+ }else{
+  data.dashboardMessage=deleteField();
+ }
+
+ try{
+  saveButton.disabled=true;
+  status.textContent="Saving user settings...";
+
+  await updateDoc(doc(db,"users",id),data);
+
+  status.textContent="User settings saved successfully ✓";
+  alert("User profile updated successfully.");
+
  }catch(error){
+  console.error(error);
+  status.textContent="Save failed: "+error.message;
   alert("Save failed: "+error.message);
+ }finally{
+  saveButton.disabled=false;
  }
 };
 
@@ -592,7 +835,7 @@ function renderChatUsers(latestByUser){
  list.innerHTML=entries.map(([uid,m])=>`
   <div class="item">
    <div class="userName">${safe(m.userEmail||"Customer")}</div>
-   <div class="small">${safe(m.message|| (m.imageUrl?"📷 Image":""))}</div>
+   <div class="small">${safe(m.message||(m.imageUrl?"📷 Image":""))}</div>
    <button class="gold" data-open-chat="${safe(uid)}">Open Conversation</button>
   </div>
  `).join("");
