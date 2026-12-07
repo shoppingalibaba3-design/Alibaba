@@ -3,516 +3,376 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071426">
-<title>Alibaba - Withdraw</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EliteTask Pro - Withdraw</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:Arial,sans-serif;color:white;min-height:100vh;
- padding-bottom:90px;overflow-x:hidden;
- background:radial-gradient(circle at 10% 5%,#17466b,transparent 35%),
- radial-gradient(circle at 90% 30%,#49305f,transparent 35%),
- linear-gradient(145deg,#071426,#10223b,#091426)
-}
-header{
- height:68px;padding:0 17px;display:flex;align-items:center;
- justify-content:space-between;background:#10213a;
- border-bottom:1px solid #405b79
-}
-.logo{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:1000;letter-spacing:1px}
-.logo-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
- background:linear-gradient(135deg,#ff9c55,#e94d28);font-size:23px}
-.logo span{color:#ff9c55}
-.header-icon{width:40px;height:40px;border-radius:13px;background:#263e5d;
- display:grid;place-items:center;font-size:20px}
-.container{max-width:540px;margin:auto;padding:18px 15px}
-.heading{margin:8px 0 19px}
-.heading h2{font-size:25px;margin-bottom:8px}
-.heading p{font-size:12px;line-height:1.7;color:#aabbd0}
-.balance{
- padding:21px;border-radius:20px;
- background:linear-gradient(120deg,#17466b,#1d3152,#343052);
- border:1px solid #ed945a;box-shadow:0 9px 25px #0005;
- margin-bottom:24px;overflow:hidden
-}
-.balance small{font-size:11px;color:#c1d2e3;font-weight:bold}
-.balance h1{font-size:36px;margin:15px 0 8px;overflow-wrap:anywhere}
-.balance-status{font-size:11px;color:#c2d0df}
-.step{display:flex;align-items:center;gap:12px;margin:23px 3px 15px}
-.step-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ffad65,#ef5d2c);
- display:grid;place-items:center;font-size:19px;font-weight:bold}
-.step h3{font-size:17px}
-.section{padding:16px 13px;border-radius:20px;background:#132943;
- border:1px solid #3a5574;box-shadow:0 8px 22px #0004}
-.section-title{font-size:17px;font-weight:bold;margin-bottom:8px}
-.hint{font-size:11px;color:#b7c7d9;line-height:1.7;margin-bottom:14px}
-.search{width:100%;padding:14px;border-radius:12px;background:#09182c;
- color:white;border:1px solid #4a607a;font-size:14px;outline:none}
-.search:focus,input:focus,select:focus{border-color:#ff9b58}
-.category{display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px}
-.category button{flex-shrink:0;padding:10px 15px;border-radius:25px;
- background:#263d59;border:1px solid #536b85;color:#d9e4f0;
- font-size:11px;font-weight:bold;cursor:pointer}
-.category button.active{background:linear-gradient(120deg,#ffad65,#ed5a2a);
- color:white;border-color:#ffb17b}
-.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.method{
- width:100%;min-width:0;min-height:94px;padding:12px 9px;
- display:flex;align-items:center;gap:9px;text-align:left;
- color:white;border:1px solid #ffffff40;border-radius:16px;
- cursor:pointer;position:relative;z-index:1;
- -webkit-tap-highlight-color:transparent;
- touch-action:manipulation
-}
-.method:nth-child(6n+1){background:linear-gradient(135deg,#15547a,#12304e)}
-.method:nth-child(6n+2){background:linear-gradient(135deg,#574080,#292d59)}
-.method:nth-child(6n+3){background:linear-gradient(135deg,#167065,#123b50)}
-.method:nth-child(6n+4){background:linear-gradient(135deg,#824a36,#492d46)}
-.method:nth-child(6n+5){background:linear-gradient(135deg,#356482,#263b5c)}
-.method:nth-child(6n){background:linear-gradient(135deg,#704b80,#393153)}
-.method.active{border:2px solid #ffad68;box-shadow:0 0 0 3px #ffad6830}
-.method-logo{width:45px;height:45px;min-width:45px;border-radius:13px;
- display:grid;place-items:center;background:#ffffff25;border:1px solid #ffffff55;
- font-size:14px;font-weight:1000}
-.method-info{min-width:0}
-.method-name{font-size:11px;font-weight:bold;line-height:1.4;overflow-wrap:anywhere}
-.method-type{font-size:9px;color:#d3dfed;margin-top:5px}
-.empty{grid-column:1/-1;padding:22px;text-align:center;color:#c5d3e2;
- background:#203650;border-radius:13px;font-size:12px}
-.hidden{display:none!important}
-.details{border-top:1px solid #405773;margin-top:19px;padding-top:17px}
-.details h3{font-size:17px;margin-bottom:8px}
-label{display:block;margin:13px 0 7px;font-size:12px;color:#d5e0ec}
-input,select{width:100%;padding:14px;border-radius:11px;
- background:#09182c;color:white;border:1px solid #465e79;outline:none;font-size:13px}
-select option{background:#10213a}
-.submit{width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;
- background:linear-gradient(120deg,#ffad65,#ed572a);color:white;
- font-weight:1000;font-size:13px;cursor:pointer;touch-action:manipulation}
-.submit:disabled{opacity:.6}
-.note{margin-top:14px;padding:13px;border-radius:12px;background:#263b54;
- border:1px solid #536b83;color:#d0dce9;font-size:11px;line-height:1.7}
-#message{display:none;margin-top:13px;padding:12px;background:#09182c;
- border-radius:10px;font-size:12px;line-height:1.6}
-.bottom{position:fixed;bottom:0;left:0;width:100%;z-index:20;
- display:flex;justify-content:space-around;padding:11px 3px calc(11px + env(safe-area-inset-bottom));
- background:#10213a;border-top:1px solid #405773}
-.bottom a{flex:1;text-align:center;color:#afc0d3;text-decoration:none;font-size:10px;font-weight:bold}
-.bottom a.active{color:#ff9c59}
-.bottom span{display:block;font-size:20px;margin-bottom:4px}
-@media(max-width:350px){
- .container{padding:14px 10px}
- .method{gap:6px;padding:9px 6px}
- .method-logo{width:38px;height:38px;min-width:38px}
- .method-name{font-size:10px}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f7fb;color:#172033;padding-bottom:90px}
+.topbar{height:70px;background:linear-gradient(135deg,#07152f,#1454a3);display:flex;align-items:center;justify-content:space-between;padding:0 17px;color:white}
+.back-btn{width:43px;height:43px;border-radius:50%;background:#ffffff24;display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;font-size:22px}
+.logo-area{display:flex;align-items:center;gap:9px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2d8cff,#55c8ff);display:flex;align-items:center;justify-content:center;font-weight:bold}
+.logo-text{font-size:16px;font-weight:bold}
+.container{max-width:600px;margin:auto;padding:18px 15px}
+.page-title{margin:5px 2px 18px}
+.page-title h2{font-size:22px}
+.page-title p{color:#8992a2;font-size:13px;margin-top:5px}
+.balance-card{background:linear-gradient(135deg,#081a3c,#1454a3);color:white;border-radius:22px;padding:22px;margin-bottom:16px}
+.balance-card span{font-size:12px;opacity:.8}
+.balance-card h2{font-size:30px;margin-top:7px}
+.form-card,.history-card,.empty{background:white;border-radius:18px;padding:18px;box-shadow:0 5px 20px #14285012;margin-bottom:12px}
+.form-title{font-size:16px;margin-bottom:15px;font-weight:bold}
+label{display:block;font-size:12px;color:#737e8f;margin-bottom:7px}
+select,input{width:100%;height:48px;border:1px solid #e1e6ee;border-radius:12px;padding:0 13px;outline:none;font-size:13px;background:white;margin-bottom:14px}
+select:focus,input:focus{border-color:#2588ed}
+input[readonly],select:disabled{background:#eef2f7;color:#555}
+.withdraw-btn{width:100%;height:49px;border:0;border-radius:13px;background:linear-gradient(135deg,#1478ed,#25a5ff);color:white;font-size:14px;font-weight:bold;cursor:pointer}
+.withdraw-btn:disabled{opacity:.6;cursor:not-allowed}
+.history-title{margin:22px 2px 12px;font-size:17px}
+.history-card{padding:15px}
+.history-top,.history-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.method{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
+.amount{font-size:15px;font-weight:bold;color:#e58b00;white-space:nowrap}
+.history-bottom{margin-top:8px;font-size:10px;color:#8992a2}
+.status{font-weight:bold}
+.pending{color:#e58b00}
+.approved{color:#16a05d}
+.rejected{color:#e23b3b}
+.empty{text-align:center;color:#8992a2;font-size:13px;padding:25px}
+.fixed-account{margin-top:16px;padding:13px 12px;background:#f1f6ff;border:1px solid #d7e6ff;border-radius:12px;color:#1454a3}
+.fixed-account small{display:block;font-size:11px;color:#66758b;margin-bottom:6px}
+.fixed-account strong{font-size:20px;letter-spacing:1px;overflow-wrap:anywhere}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:73px;background:white;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -5px 25px #00000019;z-index:1000}
+.nav-item{text-decoration:none;color:#8992a2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:25%;font-size:10px}
+.nav-item span{font-size:21px}
+.nav-item.active{color:#1677e8;font-weight:bold}
+.nav-center{width:55px;height:55px;margin-top:-25px;border-radius:50%;background:linear-gradient(135deg,#1478ed,#36b4ff);color:white;display:flex;align-items:center;justify-content:center;font-size:24px;border:5px solid #f4f7fb}
 </style>
 </head>
 
 <body>
-<header>
- <div class="logo"><div class="logo-icon">A</div>ALI<span>BABA</span></div>
- <div class="header-icon">↗</div>
-</header>
 
-<main class="container">
- <div class="heading">
-  <h2>Withdraw Funds</h2>
-  <p>Choose your preferred bank or wallet to receive your funds securely.</p>
- </div>
+<div class="topbar">
+<a href="dashboard.html" class="back-btn">←</a>
+<div class="logo-area">
+<div class="logo">ET</div>
+<div class="logo-text">EliteTask Pro</div>
+</div>
+</div>
 
- <div class="balance">
-  <small>AVAILABLE BALANCE · USD</small>
-  <h1 id="balance">$0.00</h1>
-  <div class="balance-status" id="balanceStatus">Connecting account...</div>
- </div>
+<div class="container">
 
- <div class="step">
-  <div class="step-icon">1</div>
-  <h3>Select Payment Method</h3>
- </div>
+<div class="page-title">
+<h2>Withdraw</h2>
+<p>Withdraw your available balance and commission.</p>
+</div>
 
- <div class="section">
-  <div class="section-title">Choose Your Destination</div>
-  <p class="hint">Tap any payment box below to select your bank or wallet.</p>
+<div class="balance-card">
+<span>Total Withdrawable Amount (Balance + Profit)</span>
+<h2 id="balance">$0.00</h2>
+</div>
 
-  <input class="search" id="search" type="search" placeholder="⌕ Search bank or wallet...">
+<div class="form-card" id="withdrawForm">
+<div class="form-title">Withdrawal Details</div>
 
-  <div class="category" id="categories">
-   <button type="button" class="active" data-cat="All">All</button>
-   <button type="button" data-cat="Crypto">Crypto</button>
-   <button type="button" data-cat="UPI">UPI India</button>
-   <button type="button" data-cat="Pakistan">Pakistan</button>
-   <button type="button" data-cat="International">International</button>
-  </div>
+<label>Payment Method</label>
+<select id="method">
+<option value="">Select payment method</option>
+<option value="EasyPaisa">EasyPaisa</option>
+<option value="JazzCash">JazzCash</option>
+<option value="Bank Account">Bank Account</option>
+<option value="USDT">USDT</option>
+</select>
 
-  <div class="methods" id="methods"></div>
+<label>Account / Wallet Number</label>
+<input type="text" id="account" value="03331714610" readonly autocomplete="off" aria-label="Fixed withdrawal account number">
 
-  <div class="details hidden" id="details">
-   <h3 id="methodTitle">Payment Details</h3>
-   <p class="hint" id="methodHint">Enter your receiving details.</p>
-   <div id="fields"></div>
-   <button class="submit" type="button" id="submitBtn">SUBMIT WITHDRAWAL REQUEST</button>
-   <div id="message"></div>
-   <div class="note">Your request will be reviewed by admin. Balance is not deducted until approval.</div>
-  </div>
- </div>
+<label>Withdrawal Amount</label>
+<input type="number" id="amount" placeholder="Enter amount" min="0.01" step="any">
 
- <div class="note">
-  <b>Security Notice</b><br>
-  Never share your password, bank PIN, OTP, crypto seed phrase or private key.
- </div>
-</main>
+<button class="withdraw-btn" id="withdrawBtn" type="button">Submit Withdrawal</button>
+</div>
 
-<nav class="bottom">
- <a href="dashboard.html"><span>⌂</span>Home</a>
- <a href="recharge.html"><span>＋</span>Recharge</a>
- <a href="orders.html"><span>▤</span>Orders</a>
- <a href="withdraw.html" class="active"><span>↗</span>Withdraw</a>
- <a href="profile.html"><span>●</span>Profile</a>
-</nav>
+<h3 class="history-title">Withdrawal History</h3>
+<div id="history">
+<div class="empty">Loading history...</div>
+</div>
 
-<script>
-(function(){
-"use strict";
+</div>
 
-const data=[
-{n:"USDT TRC20",l:"₮",t:"Crypto",k:"usdt",c:"Global"},
-{n:"USDT ERC20",l:"₮",t:"Crypto",k:"usdt",c:"Global"},
-{n:"USDT BEP20",l:"₮",t:"Crypto",k:"usdt",c:"Global"},
-{n:"Bitcoin BTC",l:"₿",t:"Crypto",k:"crypto",c:"Global"},
-{n:"Ethereum ETH",l:"Ξ",t:"Crypto",k:"crypto",c:"Global"},
-{n:"UPI",l:"UPI",t:"UPI",k:"upi",c:"India"},
-{n:"PhonePe",l:"PH",t:"UPI",k:"upi",c:"India"},
-{n:"Google Pay India",l:"G",t:"UPI",k:"upi",c:"India"},
-{n:"Paytm",l:"P",t:"UPI",k:"upi",c:"India"},
-{n:"BHIM UPI",l:"BH",t:"UPI",k:"upi",c:"India"},
-{n:"Amazon Pay India",l:"A",t:"UPI",k:"upi",c:"India"},
-{n:"Easypaisa",l:"E",t:"Pakistan",k:"phone",c:"Pakistan"},
-{n:"JazzCash",l:"J",t:"Pakistan",k:"phone",c:"Pakistan"},
-{n:"SadaPay",l:"S",t:"Pakistan",k:"phone",c:"Pakistan"},
-{n:"NayaPay",l:"N",t:"Pakistan",k:"phone",c:"Pakistan"},
-{n:"UPaisa",l:"U",t:"Pakistan",k:"phone",c:"Pakistan"},
-{n:"Raast",l:"R",t:"Pakistan",k:"raast",c:"Pakistan"},
-{n:"Meezan Bank",l:"M",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"HBL",l:"HBL",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"UBL",l:"UBL",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"MCB Bank",l:"MCB",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"Allied Bank",l:"ABL",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"Bank Alfalah",l:"BA",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"Faysal Bank",l:"FBL",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"National Bank Pakistan",l:"NBP",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"Askari Bank",l:"AB",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"Bank of Punjab",l:"BOP",t:"Pakistan",k:"bank",c:"Pakistan"},
-{n:"PayPal",l:"P",t:"International",k:"email",c:"Global"},
-{n:"Payoneer",l:"PAY",t:"International",k:"email",c:"Global"},
-{n:"Skrill",l:"S",t:"International",k:"email",c:"Global"},
-{n:"Wise",l:"W",t:"International",k:"wise",c:"Global"},
-{n:"Chase Bank",l:"C",t:"International",k:"bank",c:"USA"},
-{n:"Bank of America",l:"BA",t:"International",k:"bank",c:"USA"},
-{n:"Wells Fargo",l:"WF",t:"International",k:"bank",c:"USA"},
-{n:"Citibank",l:"CITI",t:"International",k:"bank",c:"Global"},
-{n:"HSBC",l:"HS",t:"International",k:"bank",c:"Global"},
-{n:"Barclays",l:"B",t:"International",k:"bank",c:"UK"},
-{n:"Lloyds Bank",l:"L",t:"International",k:"bank",c:"UK"},
-{n:"Standard Chartered",l:"SC",t:"International",k:"bank",c:"Global"},
-{n:"Emirates NBD",l:"EN",t:"International",k:"bank",c:"UAE"},
-{n:"Dubai Islamic Bank",l:"DIB",t:"International",k:"bank",c:"UAE"},
-{n:"Qatar National Bank",l:"QNB",t:"International",k:"bank",c:"Qatar"},
-{n:"Saudi National Bank",l:"SNB",t:"International",k:"bank",c:"Saudi Arabia"},
-{n:"Other Bank / Wallet",l:"+",t:"All",k:"other",c:"Other"}
-];
-
-const $=id=>document.getElementById(id);
-let category="All",chosen=null;
-
-function render(){
- const list=$("methods");
- list.replaceChildren();
- const term=$("search").value.toLowerCase().trim();
-
- const items=data.filter(x=>{
-  const match=category==="All"||
-   (category==="Crypto"&&x.t==="Crypto")||
-   (category==="UPI"&&x.t==="UPI")||
-   (category==="Pakistan"&&x.c==="Pakistan")||
-   (category==="International"&&x.t==="International");
-  return match&&(x.n+" "+x.t+" "+x.c).toLowerCase().includes(term);
- });
-
- if(!items.length){
-  const empty=document.createElement("div");
-  empty.className="empty";
-  empty.textContent="No matching bank or wallet found.";
-  list.appendChild(empty);
-  return;
- }
-
- items.forEach(x=>{
-  const btn=document.createElement("button");
-  btn.type="button";
-  btn.className="method"+(chosen===x?" active":"");
-  const icon=document.createElement("span");
-  icon.className="method-logo";
-  icon.textContent=x.l;
-  const info=document.createElement("span");
-  info.className="method-info";
-  const name=document.createElement("div");
-  name.className="method-name";
-  name.textContent=x.n;
-  const type=document.createElement("div");
-  type.className="method-type";
-  type.textContent=x.c+" · "+x.t;
-  info.append(name,type);
-  btn.append(icon,info);
-  btn.addEventListener("click",()=>selectMethod(x));
-  list.appendChild(btn);
- });
-}
-
-function addInput(label,id,placeholder,type="text"){
- const wrap=document.createElement("div");
- const lab=document.createElement("label");
- lab.textContent=label;
- const input=document.createElement("input");
- input.id=id;input.placeholder=placeholder;input.type=type;
- input.autocomplete="off";
- if(type==="number"){input.min="0.01";input.step="0.01"}
- wrap.append(lab,input);
- $("fields").appendChild(wrap);
-}
-
-function addSelect(label,id,options){
- const wrap=document.createElement("div");
- const lab=document.createElement("label");
- lab.textContent=label;
- const select=document.createElement("select");
- select.id=id;
- options.forEach(value=>{
-  const option=document.createElement("option");
-  option.value=value;option.textContent=value;
-  select.appendChild(option);
- });
- wrap.append(lab,select);
- $("fields").appendChild(wrap);
-}
-
-function selectMethod(x){
- chosen=x;
- render();
- $("details").classList.remove("hidden");
- $("methodTitle").textContent=x.n+" Details";
- $("methodHint").textContent="Enter your correct receiving details for "+x.n+".";
- $("fields").replaceChildren();
- $("message").style.display="none";
- addInput("Withdrawal Amount (USD)","withdrawAmount","Enter amount","number");
-
- if(x.k==="usdt"){
-  addSelect("Network","network",[x.n.replace("USDT ","")]);
-  addInput("USDT Wallet Address","walletAddress","Paste public wallet address");
- }else if(x.k==="crypto"){
-  addInput("Wallet Address","walletAddress","Paste public wallet address");
- }else if(x.k==="upi"){
-  addInput("UPI ID","upiId","example@upi");
-  addInput("Account Holder Name","holderName","Registered full name");
- }else if(x.k==="phone"){
-  addInput("Mobile Wallet Number","mobileNumber","+92 3XX XXXXXXX");
-  addInput("Account Holder Name","holderName","Registered full name");
- }else if(x.k==="raast"){
-  addInput("Raast ID / Mobile Number","raastId","Enter Raast ID or mobile");
-  addInput("Account Holder Name","holderName","Registered full name");
- }else if(x.k==="bank"){
-  addInput("Account Holder Name","holderName","Full name on bank account");
-  addInput("Account Number / IBAN","accountNumber","Enter account number or IBAN");
-  addInput("SWIFT / BIC Code","swiftCode","If required by bank");
-  addInput("Bank Country","bankCountry",x.c);
- }else if(x.k==="email"){
-  addInput("Registered Email","walletEmail","Enter account email","email");
-  addInput("Account Holder Name","holderName","Registered full name");
- }else if(x.k==="wise"){
-  addInput("Wise Email","walletEmail","Enter Wise email","email");
-  addInput("Account Holder Name","holderName","Registered full name");
-  addInput("IBAN / Account Number","accountNumber","Enter receiving details");
- }else{
-  addInput("Bank / Wallet Name","customName","Enter payment method name");
-  addInput("Account / Wallet Details","customDetails","Enter receiving details");
-  addInput("Account Holder Name","holderName","Registered full name");
- }
- $("details").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-$("search").addEventListener("input",render);
-
-document.querySelectorAll(".category button").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".category button").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  category=btn.dataset.cat;
-  render();
- });
-});
-
-window.withdrawUI={
- getChosen:()=>chosen,
- showMessage:(text,success=false)=>{
-  const msg=$("message");
-  msg.style.display="block";
-  msg.style.color=success?"#8de0a6":"#ff9999";
-  msg.textContent=text;
- }
-};
-
-render();
-})();
-</script>
+<div class="bottom-nav">
+<a href="dashboard.html" class="nav-item"><span>⌂</span>Home</a>
+<a href="orders.html" class="nav-item"><span>▣</span>Tasks</a>
+<a href="support.html" class="nav-item"><div class="nav-center">💬</div>Support</a>
+<a href="withdraw.html" class="nav-item active"><span>💳</span>Withdraw</a>
+</div>
 
 <script type="module">
 import {auth,db} from "./firebase.js";
-import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
 import {
- doc,getDoc,onSnapshot,collection,addDoc,serverTimestamp
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ doc,
+ getDoc,
+ collection,
+ query,
+ where,
+ getDocs,
+ runTransaction,
+ serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
-let currentUser=null,currentBalance=0,balanceLoaded=false;
-let submitting=false,stopBalance=null;
+
+const FIXED_WITHDRAW_ACCOUNT="03331714610";
+
+let currentUser=null;
+let currentBalance=0;
+let currentCommission=0;
+let withdrawableBalance=0;
+let submitting=false;
+
+$("account").value=FIXED_WITHDRAW_ACCOUNT;
 
 function money(value){
- return "$"+Number(value||0).toLocaleString("en-US",{
-  minimumFractionDigits:2,maximumFractionDigits:2
- });
+ const n=Number(value);
+ return "$"+(Number.isFinite(n)?n:0).toFixed(2);
 }
 
-function showMessage(text,success=false){
- window.withdrawUI.showMessage(text,success);
+function updateBalanceDisplay(){
+ withdrawableBalance=currentBalance+currentCommission;
+ $("balance").textContent=money(withdrawableBalance);
+ $("amount").max=String(Math.max(0,withdrawableBalance));
 }
 
-onAuthStateChanged(auth,user=>{
- if(stopBalance){stopBalance();stopBalance=null}
- if(!user){location.replace("login.html");return}
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  window.location.replace("login.html");
+  return;
+ }
+
  currentUser=user;
-
- stopBalance=onSnapshot(doc(db,"users",user.uid),snapshot=>{
-  if(!snapshot.exists()){
-   balanceLoaded=false;
-   $("balanceStatus").textContent="Account profile not found.";
-   return;
-  }
-  const value=Number(snapshot.data().balance||0);
-  currentBalance=Number.isFinite(value)&&value>0?value:0;
-  balanceLoaded=true;
-  $("balance").textContent=money(currentBalance);
-  $("balanceStatus").textContent="Your available account balance";
- },error=>{
-  console.error("Balance error:",error);
-  balanceLoaded=false;
-  $("balanceStatus").textContent="Could not load balance.";
- });
+ await loadUserData();
+ await loadHistory();
 });
 
-$("submitBtn").addEventListener("click",async()=>{
- if(submitting)return;
- if(!currentUser){showMessage("Please login first.");return}
- if(!balanceLoaded){showMessage("Balance is still loading. Please try again.");return}
-
- const chosen=window.withdrawUI.getChosen();
- if(!chosen){showMessage("Please select a payment method.");return}
-
- const amountInput=$("withdrawAmount");
- const amount=Number(amountInput?.value);
- if(!amountInput||!amountInput.value.trim()||!Number.isFinite(amount)||amount<=0){
-  showMessage("Enter a valid withdrawal amount.");
-  amountInput?.focus();return;
- }
- if(amount>currentBalance){
-  showMessage("Insufficient balance. Available: "+money(currentBalance));return;
- }
-
- const paymentDetails={};
- let missing=false;
- $("fields").querySelectorAll("input,select").forEach(el=>{
-  if(!el.value.trim()){
-   el.style.borderColor="#ed6666";missing=true;
-  }else if(el.id!=="withdrawAmount"){
-   el.style.borderColor="#465e79";
-   paymentDetails[el.id]=el.value.trim();
-  }
- });
- if(missing){showMessage("Please complete all payment details.");return}
-
- /*
-   FINAL TASK CHECK:
-   Check happens only after the user has filled
-   payment details and pressed Submit.
- */
- let latestData;
-
+async function loadUserData(){
  try{
-  const userSnapshot=await getDoc(doc(db,"users",currentUser.uid));
+  const userRef=doc(db,"users",currentUser.uid);
+  const snap=await getDoc(userRef);
 
-  if(!userSnapshot.exists()){
-   showMessage("User account data could not be found.");
+  if(!snap.exists()){
+   currentBalance=0;
+   currentCommission=0;
+   updateBalanceDisplay();
    return;
   }
 
-  latestData=userSnapshot.data();
+  const data=snap.data();
+
+  currentBalance=Number(data.balance)||0;
+  currentCommission=Number(data.commission)||0;
+
+  updateBalanceDisplay();
 
  }catch(error){
-  console.error("Task check error:",error);
-  showMessage("Could not verify completed tasks. Please try again.");
-  return;
+  console.error("User data error:",error);
+  $("balance").textContent="Unable to load";
+  alert("Balance load nahi ho saka. Firebase permissions check karein.");
  }
+}
 
- const completedTasks=Number(
-  latestData.completedTasks ??
-  latestData.completed ??
-  latestData.tasksCompleted ??
-  0
- );
-
- if(!Number.isFinite(completedTasks)||completedTasks<10){
-  alert("Withdrawal Restricted\n\nYou can withdraw your balance after completing 10 tasks. Please complete 10 tasks to unlock withdrawals.");
-  return;
- }
-
- if(!confirm("Submit withdrawal of "+money(amount)+" using "+chosen.n+"?"))return;
-
- submitting=true;
- $("submitBtn").disabled=true;
- $("submitBtn").textContent="SUBMITTING...";
-
+async function loadHistory(){
  try{
-  await addDoc(collection(db,"withdraws"),{
-   userId:currentUser.uid,
-   userEmail:currentUser.email||"",
-   amount:amount,
-   currency:"USD",
-   paymentMethod:chosen.n,
-   paymentCategory:chosen.t,
-   paymentDetails:paymentDetails,
-   completedTasks:completedTasks,
-   status:"pending",
-   createdAt:serverTimestamp()
+  if(!currentUser)return;
+
+  const historyQuery=query(
+   collection(db,"withdraws"),
+   where("userId","==",currentUser.uid)
+  );
+
+  const snapshot=await getDocs(historyQuery);
+
+  if(snapshot.empty){
+   $("history").innerHTML='<div class="empty">No withdrawal history yet.</div>';
+   return;
+  }
+
+  const records=snapshot.docs.map(item=>({
+   id:item.id,
+   ...item.data()
+  }));
+
+  records.sort((a,b)=>{
+   const ta=a.createdAt?.toMillis?a.createdAt.toMillis():0;
+   const tb=b.createdAt?.toMillis?b.createdAt.toMillis():0;
+   return tb-ta;
   });
 
-  showMessage("Withdrawal request submitted. Waiting for admin approval.",true);
-  $("fields").querySelectorAll("input,select").forEach(el=>el.disabled=true);
-  $("submitBtn").textContent="REQUEST SUBMITTED";
+  $("history").replaceChildren();
+
+  records.forEach(record=>{
+   const card=document.createElement("div");
+   card.className="history-card";
+
+   const top=document.createElement("div");
+   top.className="history-top";
+
+   const method=document.createElement("div");
+   method.className="method";
+   method.textContent=(record.method||"Payment")+" • "+(record.account||"");
+
+   const amount=document.createElement("div");
+   amount.className="amount";
+   amount.textContent=money(record.amount);
+
+   top.append(method,amount);
+
+   const bottom=document.createElement("div");
+   bottom.className="history-bottom";
+
+   const dateText=document.createElement("span");
+   const date=record.createdAt?.toDate?record.createdAt.toDate():null;
+   dateText.textContent=date?date.toLocaleString():"Date pending";
+
+   const status=document.createElement("span");
+   const statusValue=String(record.status||"pending").toLowerCase();
+
+   status.className="status "+(
+    statusValue==="approved"?"approved":
+    statusValue==="rejected"?"rejected":"pending"
+   );
+
+   status.textContent=statusValue.charAt(0).toUpperCase()+statusValue.slice(1);
+
+   bottom.append(dateText,status);
+   card.append(top,bottom);
+   $("history").appendChild(card);
+  });
 
  }catch(error){
-  console.error("Withdrawal submission error:",error);
-  showMessage("Request failed. Please check your Firebase Firestore rules.");
+  console.error("History error:",error);
+  $("history").innerHTML='<div class="empty">Could not load withdrawal history.</div>';
+ }
+}
+
+$("withdrawBtn").addEventListener("click",async()=>{
+ if(submitting)return;
+
+ const method=$("method").value;
+ const account=$("account").value.trim();
+ const amount=Number($("amount").value);
+
+ if(!method){
+  alert("Payment method select karo.");
+  return;
+ }
+
+ if(!account){
+  alert("Account number enter karo.");
+  return;
+ }
+
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("Valid withdrawal amount enter karo.");
+  return;
+ }
+
+ if(amount>withdrawableBalance){
+  alert("Aapka total withdrawable balance kam hai.");
+  return;
+ }
+
+ submitting=true;
+ $("withdrawBtn").disabled=true;
+ $("withdrawBtn").textContent="Submitting...";
+
+ try{
+  const userRef=doc(db,"users",currentUser.uid);
+  const withdrawRef=doc(collection(db,"withdraws"));
+
+  const result=await runTransaction(db,async transaction=>{
+   const userSnap=await transaction.get(userRef);
+
+   if(!userSnap.exists()){
+    throw new Error("User account data nahi mila.");
+   }
+
+   const data=userSnap.data();
+
+   const latestBalance=Number(data.balance)||0;
+   const latestCommission=Number(data.commission)||0;
+   const latestTotal=latestBalance+latestCommission;
+
+   if(amount>latestTotal){
+    throw new Error("Aapka total withdrawable balance kam hai. Page refresh karke dobara check karein.");
+   }
+
+   let remaining=amount;
+   let newBalance=latestBalance;
+   let newCommission=latestCommission;
+
+   // Pehle Available Balance se deduction.
+   const balanceDeduction=Math.min(newBalance,remaining);
+   newBalance-=balanceDeduction;
+   remaining-=balanceDeduction;
+
+   // Baqi amount Commission/Profit se deduction.
+   if(remaining>0){
+    newCommission-=remaining;
+    remaining=0;
+   }
+
+   transaction.update(userRef,{
+    balance:newBalance,
+    commission:newCommission
+   });
+
+   transaction.set(withdrawRef,{
+    userId:currentUser.uid,
+    email:currentUser.email||"",
+    method:method,
+    account:account,
+    amount:amount,
+    status:"pending",
+    balanceUsed:balanceDeduction,
+    commissionUsed:amount-balanceDeduction,
+    createdAt:serverTimestamp()
+   });
+
+   return {
+    balance:newBalance,
+    commission:newCommission
+   };
+  });
+
+  currentBalance=result.balance;
+  currentCommission=result.commission;
+  updateBalanceDisplay();
+
+  $("amount").value="";
+  $("notice")?.remove();
+
+  alert("Withdrawal request submit ho gayi.");
+
+  await loadHistory();
+
+ }catch(error){
+  console.error("Withdrawal error:",error);
+  alert(error.message||"Withdrawal submit nahi ho saki.");
+  await loadUserData();
+
+ }finally{
   submitting=false;
-  $("submitBtn").disabled=false;
-  $("submitBtn").textContent="SUBMIT WITHDRAWAL REQUEST";
+  $("withdrawBtn").disabled=false;
+  $("withdrawBtn").textContent="Submit Withdrawal";
  }
 });
-
-window.addEventListener("pagehide",()=>{
- if(stopBalance)stopBalance();
-});
 </script>
+
 </body>
 </html>
