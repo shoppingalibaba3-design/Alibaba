@@ -105,7 +105,7 @@ Tasks published by the administrator will appear here.
 <div class="bottom-nav">
 <a href="dashboard.html"><span>⌂</span>Home</a>
 <a href="recharge.html"><span>＋</span>Recharge</a>
-<a href="orders.html"><span>▤</span>Orders</a>
+<a href="orders.html" class="active"><span>▤</span>Orders</a>
 <a href="withdraw.html"><span>↗</span>Withdraw</a>
 <a href="profile.html"><span>♙</span>Profile</a>
 </div>
@@ -438,7 +438,7 @@ $("tasksContainer").addEventListener("click",async event=>{
  const profit=Number(task.profit)||0;
  const price=Number(task.price)||0;
 
- if(!Number.isFinite(profit)||profit<0||!Number.isFinite(price)||price<0){
+ if(!Number.isFinite(profit)||profit<0||!Number.isFinite(price)||price<=0){
   alert("Invalid task amount.");
   return;
  }
@@ -466,12 +466,23 @@ $("tasksContainer").addEventListener("click",async event=>{
 
    const userData=userSnap.data();
 
+   const oldBalance=Number(userData.balance)||0;
+
+   if(oldBalance<price){
+    const remaining=price-oldBalance;
+    throw new Error(
+     "Insufficient balance. Please add "+money(remaining)+
+     " to complete this task."
+    );
+   }
+
    const oldProfit=Number(userData.profit)||0;
    const oldLifetime=Number(userData.lifetimeProfit)||0;
    const oldTodayDate=userData.todayProfitDate||"";
    const oldToday=oldTodayDate===today
     ? Number(userData.todayProfit)||0
     : 0;
+   const oldCompleted=Number(userData.completedTasks)||0;
 
    transaction.set(orderRef,{
     userId:currentUser.uid,
@@ -490,24 +501,27 @@ $("tasksContainer").addEventListener("click",async event=>{
    });
 
    transaction.update(userRef,{
+    balance:oldBalance-price,
     profit:oldProfit+profit,
     lifetimeProfit:oldLifetime+profit,
     todayProfit:oldToday+profit,
-    todayProfitDate:today
+    todayProfitDate:today,
+    completedTasks:oldCompleted+1
    });
   });
 
   locallySubmitted.add(taskId);
   selectedRating=0;
 
-  $("notice").textContent="Task completed successfully. Your profit has been added to your earnings.";
+  $("notice").textContent=
+   "Task completed successfully. Task price has been deducted from your available balance and your profit has been added to your earnings.";
   $("notice").style.borderColor="#b88a28";
 
   renderTasks();
 
  }catch(error){
   console.error(error);
-  alert("Task complete nahi hua: "+error.message);
+  alert(error.message||"Task could not be completed. Please try again.");
   submit.disabled=false;
   submit.textContent="COMPLETE TASK";
  }finally{
