@@ -26,545 +26,102 @@ body{
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
 
-.header{
- background:#fff;
- border-bottom:1px solid var(--border);
- position:sticky;
- top:0;
- z-index:50;
-}
-.header-inner{
- max-width:1250px;
- margin:auto;
- padding:15px 18px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- flex-wrap:wrap;
-}
-.brand{
- display:flex;
- align-items:center;
- gap:9px;
-}
-.brand-symbol{
- font-size:36px;
- color:var(--orange);
- font-weight:1000;
- line-height:1;
-}
-.brand-name{
- font-size:25px;
- font-weight:1000;
- color:var(--orange);
- letter-spacing:-1px;
-}
-.brand-sub{
- display:block;
- font-size:9px;
- color:#777;
- letter-spacing:2px;
- margin-top:3px;
-}
-.search-area{
- flex:1;
- max-width:560px;
- display:flex;
- height:43px;
- border:2px solid var(--orange);
- border-radius:25px;
- overflow:hidden;
-}
-.search-area input{
- flex:1;
- min-width:0;
- border:0;
- outline:0;
- padding:0 15px;
- font-size:14px;
-}
-.search-area button{
- width:95px;
- border:0;
- background:var(--orange);
- color:white;
- font-size:14px;
- font-weight:800;
-}
-.header-actions{
- display:flex;
- align-items:center;
- gap:17px;
-}
-.header-action{
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:3px;
- font-size:11px;
- font-weight:700;
-}
+.header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.header-inner{max-width:1250px;margin:auto;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-symbol{font-size:36px;color:var(--orange);font-weight:1000;line-height:1}
+.brand-name{font-size:25px;font-weight:1000;color:var(--orange);letter-spacing:-1px}
+.brand-sub{display:block;font-size:9px;color:#777;letter-spacing:2px;margin-top:3px}
+.search-area{flex:1;max-width:560px;display:flex;height:43px;border:2px solid var(--orange);border-radius:25px;overflow:hidden}
+.search-area input{flex:1;min-width:0;border:0;outline:0;padding:0 15px;font-size:14px}
+.search-area button{width:95px;border:0;background:var(--orange);color:white;font-size:14px;font-weight:800}
+.header-actions{display:flex;align-items:center;gap:17px}
+.header-action{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700}
 .header-action b{font-size:22px}
-.profile-icon{
- width:38px;
- height:38px;
- border-radius:50%;
- background:#fff1e8;
- border:1px solid #ffd2b5;
- display:flex;
- align-items:center;
- justify-content:center;
- color:var(--orange);
- font-size:21px;
-}
-.main-nav{
- background:#fff;
- border-bottom:1px solid var(--border);
-}
-.nav-inner{
- max-width:1250px;
- margin:auto;
- padding:0 18px;
- display:flex;
- gap:27px;
- min-height:43px;
- align-items:center;
- overflow-x:auto;
- scrollbar-width:none;
-}
+.profile-icon{width:38px;height:38px;border-radius:50%;background:#fff1e8;border:1px solid #ffd2b5;display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:21px}
+.main-nav{background:#fff;border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1250px;margin:auto;padding:0 18px;display:flex;gap:27px;min-height:43px;align-items:center;overflow-x:auto;scrollbar-width:none}
 .nav-inner::-webkit-scrollbar{display:none}
-.nav-inner a{
- white-space:nowrap;
- font-size:13px;
- color:#444;
- font-weight:700;
- padding:14px 0;
-}
-.nav-inner a:first-child,
-.nav-inner a:hover{color:var(--orange)}
+.nav-inner a{white-space:nowrap;font-size:13px;color:#444;font-weight:700;padding:14px 0}
+.nav-inner a:first-child,.nav-inner a:hover{color:var(--orange)}
 
-.container{
- max-width:1250px;
- margin:auto;
- padding:20px 18px 35px;
-}
-.breadcrumb{
- color:#888;
- font-size:12px;
- margin-bottom:17px;
-}
-.welcome-banner{
- background:linear-gradient(110deg,#fff,#fff0e6);
- border:1px solid #ffd9c2;
- border-radius:12px;
- padding:23px 25px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- margin-bottom:18px;
-}
-.welcome-banner h1{
- font-size:25px;
- margin-bottom:8px;
-}
-.welcome-banner p{
- color:#777;
- font-size:13px;
- line-height:1.6;
-}
-.welcome-tag{
- background:#fff;
- color:var(--orange);
- border:1px solid #ffd0b2;
- border-radius:25px;
- padding:10px 15px;
- font-size:11px;
- font-weight:800;
- white-space:nowrap;
-}
-.balance-card{
- background:linear-gradient(115deg,#ff6a00,#ff8533);
- border-radius:14px;
- padding:25px;
- color:#fff;
- position:relative;
- overflow:hidden;
- margin-bottom:17px;
- box-shadow:0 5px 16px #ff6a0022;
-}
-.balance-card:after{
- content:"$";
- position:absolute;
- right:35px;
- top:-35px;
- font-size:175px;
- font-weight:900;
- color:#fff;
- opacity:.08;
- pointer-events:none;
-}
-.balance-label{
- font-size:13px;
- font-weight:700;
- letter-spacing:.6px;
-}
-.balance{
- font-size:38px;
- font-weight:900;
- margin:13px 0 21px;
- position:relative;
- z-index:1;
- overflow-wrap:anywhere;
-}
-.balance-actions{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- position:relative;
- z-index:2;
-}
-.balance-actions a{
- display:inline-flex;
- align-items:center;
- justify-content:center;
- min-width:125px;
- padding:12px 17px;
- border-radius:7px;
- font-size:13px;
- font-weight:800;
-}
-.recharge-btn{
- background:#fff;
- color:var(--orange);
-}
-.withdraw-btn{
- background:#e95400;
- color:#fff;
- border:1px solid #ffffff66;
-}
-.section-title{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin:23px 0 13px;
-}
+.container{max-width:1250px;margin:auto;padding:20px 18px 35px}
+.breadcrumb{color:#888;font-size:12px;margin-bottom:17px}
+.welcome-banner{background:linear-gradient(110deg,#fff,#fff0e6);border:1px solid #ffd9c2;border-radius:12px;padding:23px 25px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.welcome-banner h1{font-size:25px;margin-bottom:8px}
+.welcome-banner p{color:#777;font-size:13px;line-height:1.6}
+.welcome-tag{background:#fff;color:var(--orange);border:1px solid #ffd0b2;border-radius:25px;padding:10px 15px;font-size:11px;font-weight:800;white-space:nowrap}
+
+.balance-card{background:linear-gradient(115deg,#ff6a00,#ff8533);border-radius:14px;padding:25px;color:#fff;position:relative;overflow:hidden;margin-bottom:17px;box-shadow:0 5px 16px #ff6a0022}
+.balance-card:after{content:"$";position:absolute;right:35px;top:-35px;font-size:175px;font-weight:900;color:#fff;opacity:.08;pointer-events:none}
+.balance-label{font-size:13px;font-weight:700;letter-spacing:.6px}
+.balance{font-size:38px;font-weight:900;margin:13px 0 21px;position:relative;z-index:1;overflow-wrap:anywhere}
+.balance-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+.balance-actions a{display:inline-flex;align-items:center;justify-content:center;min-width:125px;padding:12px 17px;border-radius:7px;font-size:13px;font-weight:800}
+.recharge-btn{background:#fff;color:var(--orange)}
+.withdraw-btn{background:#e95400;color:#fff;border:1px solid #ffffff66}
+
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 13px}
 .section-title h2{font-size:18px}
-.section-title a{
- font-size:12px;
- color:var(--orange);
- font-weight:700;
-}
-.stats{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
- margin-bottom:18px;
-}
-.stat-card{
- background:#fff;
- border:1px solid var(--border);
- border-radius:10px;
- padding:18px;
- min-width:0;
-}
-.stat-top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- margin-bottom:12px;
-}
-.stat-card p{
- color:#777;
- font-size:12px;
- font-weight:600;
-}
-.stat-icon{
- width:36px;
- height:36px;
- border-radius:9px;
- background:#fff0e6;
- color:var(--orange);
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:19px;
-}
-.stat-card h3{
- font-size:24px;
- font-weight:900;
- overflow-wrap:anywhere;
-}
-.stat-card small{
- display:block;
- color:#999;
- font-size:10px;
- margin-top:8px;
-}
-.vip-card,.task-counter{
- background:#fff;
- border:1px solid var(--border);
- border-radius:10px;
- padding:20px;
- margin-bottom:18px;
-}
-.vip-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:15px;
-}
-.vip-label{
- color:#888;
- font-size:10px;
- font-weight:800;
- letter-spacing:1px;
- margin-bottom:6px;
-}
-.vip-level{
- color:var(--orange);
- font-size:22px;
- font-weight:900;
-}
-.vip-number{
- width:42px;
- height:42px;
- border-radius:50%;
- background:#fff0e6;
- color:var(--orange);
- display:flex;
- align-items:center;
- justify-content:center;
- font-weight:900;
-}
-.vip-info{
- font-size:12px;
- color:#666;
- margin-bottom:12px;
-}
-.progress-bar{
- height:10px;
- background:#eee;
- border-radius:20px;
- overflow:hidden;
-}
-.progress-fill{
- height:100%;
- width:0;
- background:linear-gradient(90deg,#ff6a00,#ff9b53);
- border-radius:20px;
- transition:width .3s;
-}
-.progress-caption{
- display:flex;
- justify-content:space-between;
- color:#999;
- font-size:10px;
- margin-top:8px;
-}
-.task-numbers{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:11px;
-}
-.task-number{
- background:#fafafa;
- border:1px solid #eee;
- border-radius:9px;
- padding:15px 5px;
- text-align:center;
-}
-.task-number h2{
- font-size:25px;
- margin-bottom:6px;
-}
-.task-number p{
- font-size:10px;
- color:#777;
- font-weight:700;
-}
+.section-title a{font-size:12px;color:var(--orange);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px;min-width:0}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.stat-card p{color:#777;font-size:12px;font-weight:600}
+.stat-icon{width:36px;height:36px;border-radius:9px;background:#fff0e6;color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:19px}
+.stat-card h3{font-size:24px;font-weight:900;overflow-wrap:anywhere}
+.stat-card small{display:block;color:#999;font-size:10px;margin-top:8px}
+
+.vip-card,.task-counter{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:18px}
+.vip-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.vip-label{color:#888;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:6px}
+.vip-level{color:var(--orange);font-size:22px;font-weight:900}
+.vip-number{width:42px;height:42px;border-radius:50%;background:#fff0e6;color:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:900}
+.vip-info{font-size:12px;color:#666;margin-bottom:12px}
+.progress-bar{height:10px;background:#eee;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ff6a00,#ff9b53);border-radius:20px;transition:width .3s}
+.progress-caption{display:flex;justify-content:space-between;color:#999;font-size:10px;margin-top:8px}
+
+.task-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.task-number{background:#fafafa;border:1px solid #eee;border-radius:9px;padding:15px 5px;text-align:center}
+.task-number h2{font-size:25px;margin-bottom:6px}
+.task-number p{font-size:10px;color:#777;font-weight:700}
 .task-number:nth-child(1) h2{color:#16883e}
 .task-number:nth-child(2) h2{color:var(--orange)}
 .task-number:nth-child(3) h2{color:#2781c7}
-.task-progress-text{
- font-size:11px;
- color:#777;
- margin-top:13px;
-}
-.task-list{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
-}
-.task-card{
- background:#fff;
- border:1px solid var(--border);
- border-radius:10px;
- overflow:hidden;
- min-width:0;
-}
-.task-image{
- height:125px;
- background:#f6f6f6;
- display:flex;
- align-items:center;
- justify-content:center;
- color:var(--orange);
- font-size:40px;
- overflow:hidden;
-}
-.task-image img{
- width:100%;
- height:100%;
- object-fit:cover;
-}
+.task-progress-text{font-size:11px;color:#777;margin-top:13px}
+
+.task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.task-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;min-width:0}
+.task-image{height:125px;background:#f6f6f6;display:flex;align-items:center;justify-content:center;color:var(--orange);font-size:40px;overflow:hidden}
+.task-image img{width:100%;height:100%;object-fit:cover}
 .task-content{padding:13px}
-.task-info h4{
- font-size:13px;
- line-height:1.5;
- margin-bottom:7px;
- overflow-wrap:anywhere;
-}
-.task-info p{
- color:#777;
- font-size:11px;
- margin-top:5px;
-}
-.task-profit{
- color:#16883e!important;
- font-weight:800;
-}
-.task-bottom{
- border-top:1px solid #eee;
- padding:10px 13px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
-}
-.task-price{
- color:var(--orange);
- font-size:14px;
- font-weight:900;
-}
-.task-badge{
- font-size:9px;
- background:#fff1e8;
- color:var(--orange);
- padding:5px 8px;
- border-radius:20px;
- font-weight:800;
-}
-.empty-tasks{
- grid-column:1/-1;
- background:#fff;
- border:1px dashed #ddd;
- border-radius:10px;
- padding:25px 15px;
- text-align:center;
- color:#888;
- font-size:12px;
- line-height:1.6;
-}
-.daily-card{
- background:#fff;
- border:1px solid var(--border);
- border-radius:10px;
- padding:16px;
- display:flex;
- align-items:center;
- gap:13px;
- margin-top:17px;
-}
-.daily-icon{
- width:43px;
- height:43px;
- border-radius:10px;
- background:#fff0e6;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:21px;
- flex-shrink:0;
-}
+.task-info h4{font-size:13px;line-height:1.5;margin-bottom:7px;overflow-wrap:anywhere}
+.task-info p{color:#777;font-size:11px;margin-top:5px}
+.task-profit{color:#16883e!important;font-weight:800}
+.task-bottom{border-top:1px solid #eee;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.task-price{color:var(--orange);font-size:14px;font-weight:900}
+.task-badge{font-size:9px;background:#fff1e8;color:var(--orange);padding:5px 8px;border-radius:20px;font-weight:800}
+.empty-tasks{grid-column:1/-1;background:#fff;border:1px dashed #ddd;border-radius:10px;padding:25px 15px;text-align:center;color:#888;font-size:12px;line-height:1.6}
+
+.daily-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;align-items:center;gap:13px;margin-top:17px}
+.daily-icon{width:43px;height:43px;border-radius:10px;background:#fff0e6;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
 .daily-info{flex:1;min-width:0}
-.daily-info h4{
- font-size:13px;
- margin-bottom:5px;
-}
-.daily-info p{
- font-size:10px;
- color:#888;
-}
-.daily-value{
- color:var(--orange);
- font-weight:900;
- font-size:15px;
-}
-.chat-btn{
- position:fixed;
- right:18px;
- bottom:87px;
- width:49px;
- height:49px;
- border-radius:50%;
- background:var(--orange);
- color:#fff;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:21px;
- box-shadow:0 4px 14px #ff6a0055;
- z-index:40;
-}
-.bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- background:#fff;
- border-top:1px solid #e8e8e8;
- display:flex;
- justify-content:space-around;
- padding:8px 3px max(9px,env(safe-area-inset-bottom));
- z-index:30;
- box-shadow:0 -3px 12px #00000008;
-}
-.bottom-nav a{
- flex:1;
- text-align:center;
- color:#777;
- font-size:10px;
- font-weight:700;
- padding:5px 1px;
-}
-.bottom-nav a span{
- display:block;
- font-size:21px;
- margin-bottom:4px;
-}
+.daily-info h4{font-size:13px;margin-bottom:5px}
+.daily-info p{font-size:10px;color:#888}
+.daily-value{color:var(--orange);font-weight:900;font-size:15px}
+.chat-btn{position:fixed;right:18px;bottom:87px;width:49px;height:49px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 4px 14px #ff6a0055;z-index:40}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#fff;border-top:1px solid #e8e8e8;display:flex;justify-content:space-around;padding:8px 3px max(9px,env(safe-area-inset-bottom));z-index:30;box-shadow:0 -3px 12px #00000008}
+.bottom-nav a{flex:1;text-align:center;color:#777;font-size:10px;font-weight:700;padding:5px 1px}
+.bottom-nav a span{display:block;font-size:21px;margin-bottom:4px}
 .bottom-nav a.active{color:var(--orange)}
-.footer-note{
- text-align:center;
- color:#aaa;
- font-size:10px;
- padding:20px 0 5px;
-}
-@media(min-width:850px){
- .task-image{height:165px}
-}
+.footer-note{text-align:center;color:#aaa;font-size:10px;padding:20px 0 5px}
+
+@media(min-width:850px){.task-image{height:165px}}
 @media(max-width:650px){
  .header-inner{padding:12px;gap:12px}
  .brand-name{font-size:22px}
- .search-area{
-  order:3;
-  flex-basis:100%;
-  max-width:none;
-  height:42px;
- }
+ .search-area{order:3;flex-basis:100%;max-width:none;height:42px}
  .header-actions{gap:12px}
  .nav-inner{gap:22px;padding:0 13px}
  .container{padding:14px 12px 28px}
@@ -591,6 +148,53 @@ button{font-family:inherit;cursor:pointer}
  .task-number h2{font-size:21px}
  .task-image{height:90px}
 }
+
+/* Admin message popup */
+.message-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:999;
+ background:#0009;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.message-overlay.show{display:flex}
+.message-popup{
+ width:100%;
+ max-width:430px;
+ background:linear-gradient(145deg,#fff,#fff0e6);
+ border:2px solid #ff9b53;
+ border-radius:18px;
+ padding:25px 20px;
+ text-align:center;
+ box-shadow:0 15px 50px #0004;
+ animation:popupIn .25s ease;
+}
+@keyframes popupIn{
+ from{transform:scale(.85);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.message-icon{
+ width:62px;height:62px;
+ margin:0 auto 13px;
+ border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ background:#ff6a00;color:white;font-size:30px;
+}
+.message-popup h2{color:#ff6a00;font-size:23px;margin-bottom:13px}
+.message-popup p{
+ color:#333;font-size:15px;line-height:1.7;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ margin-bottom:22px;
+}
+.message-popup button{
+ width:100%;border:0;border-radius:9px;
+ background:#ff6a00;color:#fff;
+ padding:14px;font-size:15px;font-weight:900;
+}
+.message-popup button:disabled{opacity:.6}
 </style>
 </head>
 
@@ -598,7 +202,6 @@ button{font-family:inherit;cursor:pointer}
 
 <header class="header">
  <div class="header-inner">
-
   <a href="./dashboard.html" class="brand">
    <div class="brand-symbol">◡</div>
    <div>
@@ -608,21 +211,16 @@ button{font-family:inherit;cursor:pointer}
   </a>
 
   <form class="search-area" id="searchForm">
-   <input type="search" id="taskSearch"
-   placeholder="Search tasks..." aria-label="Search tasks">
+   <input type="search" id="taskSearch" placeholder="Search tasks..." aria-label="Search tasks">
    <button type="submit">Search</button>
   </form>
 
   <div class="header-actions">
-   <a href="./orders.html" class="header-action">
-    <b>▤</b><span>Orders</span>
-   </a>
+   <a href="./orders.html" class="header-action"><b>▤</b><span>Orders</span></a>
    <a href="./profile.html" class="header-action">
-    <span class="profile-icon">♙</span>
-    <span>Account</span>
+    <span class="profile-icon">♙</span><span>Account</span>
    </a>
   </div>
-
  </div>
 </header>
 
@@ -639,7 +237,6 @@ button{font-family:inherit;cursor:pointer}
 </nav>
 
 <main class="container">
-
  <div class="breadcrumb">Home / Member Center / Dashboard</div>
 
  <section class="welcome-banner">
@@ -653,7 +250,6 @@ button{font-family:inherit;cursor:pointer}
  <section class="balance-card">
   <div class="balance-label">AVAILABLE BALANCE</div>
   <div class="balance" id="balance">$0.00</div>
-
   <div class="balance-actions">
    <a href="./recharge.html" class="recharge-btn">＋ Recharge</a>
    <a href="./withdraw.html" class="withdraw-btn">↗ Withdraw</a>
@@ -661,25 +257,16 @@ button{font-family:inherit;cursor:pointer}
  </section>
 
  <section class="stats">
-
   <div class="stat-card">
-   <div class="stat-top">
-    <p>Today's Earning</p>
-    <div class="stat-icon">↗</div>
-   </div>
+   <div class="stat-top"><p>Today's Earning</p><div class="stat-icon">↗</div></div>
    <h3 id="todayEarning">$0.00</h3>
    <small>Today's completed task income</small>
   </div>
-
   <div class="stat-card">
-   <div class="stat-top">
-    <p>Lifetime Earning</p>
-    <div class="stat-icon">▤</div>
-   </div>
+   <div class="stat-top"><p>Lifetime Earning</p><div class="stat-icon">▤</div></div>
    <h3 id="lifetimeEarning">$0.00</h3>
    <small>Total all-time income</small>
   </div>
-
  </section>
 
  <section class="vip-card">
@@ -690,15 +277,8 @@ button{font-family:inherit;cursor:pointer}
    </div>
    <div class="vip-number" id="vipNumber">01</div>
   </div>
-
-  <div class="vip-info" id="vipInfo">
-   Complete 10 tasks to upgrade to VIP 2
-  </div>
-
-  <div class="progress-bar">
-   <div class="progress-fill" id="vipProgress"></div>
-  </div>
-
+  <div class="vip-info" id="vipInfo">Complete 10 tasks to upgrade to VIP 2</div>
+  <div class="progress-bar"><div class="progress-fill" id="vipProgress"></div></div>
   <div class="progress-caption">
    <span>Membership progress</span>
    <span id="vipPercent">0%</span>
@@ -706,33 +286,16 @@ button{font-family:inherit;cursor:pointer}
  </section>
 
  <section class="task-counter">
-
   <div class="section-title">
    <h2>Task Overview</h2>
    <a href="./task.html">View Tasks →</a>
   </div>
-
   <div class="task-numbers">
-   <div class="task-number">
-    <h2 id="completedTasks">0</h2>
-    <p>Completed</p>
-   </div>
-
-   <div class="task-number">
-    <h2 id="totalTasks">0</h2>
-    <p>Total Tasks</p>
-   </div>
-
-   <div class="task-number">
-    <h2 id="remainingTasks">0</h2>
-    <p>Remaining</p>
-   </div>
+   <div class="task-number"><h2 id="completedTasks">0</h2><p>Completed</p></div>
+   <div class="task-number"><h2 id="totalTasks">0</h2><p>Total Tasks</p></div>
+   <div class="task-number"><h2 id="remainingTasks">0</h2><p>Remaining</p></div>
   </div>
-
-  <div class="task-progress-text" id="taskProgressText">
-   Loading task progress...
-  </div>
-
+  <div class="task-progress-text" id="taskProgressText">Loading task progress...</div>
  </section>
 
  <section>
@@ -740,7 +303,6 @@ button{font-family:inherit;cursor:pointer}
    <h2>Today's Tasks</h2>
    <a href="./task.html">View All →</a>
   </div>
-
   <div class="task-list" id="globalTaskPreview">
    <div class="empty-tasks">Connecting to tasks...</div>
   </div>
@@ -748,50 +310,42 @@ button{font-family:inherit;cursor:pointer}
 
  <section class="daily-card">
   <div class="daily-icon">🎁</div>
-
   <div class="daily-info">
    <h4>Daily Rewards</h4>
    <p>Check your daily earning progress</p>
   </div>
-
   <div class="daily-value" id="dailyReward">$0.00</div>
  </section>
 
  <div class="footer-note">Alibaba-style Member Dashboard</div>
-
 </main>
 
 <a href="./support.html" class="chat-btn" aria-label="Customer support">✉</a>
 
 <nav class="bottom-nav">
- <a href="./dashboard.html" class="active">
-  <span>⌂</span>Home
- </a>
- <a href="./recharge.html">
-  <span>＋</span>Recharge
- </a>
- <a href="./orders.html">
-  <span>▤</span>Orders
- </a>
- <a href="./withdraw.html">
-  <span>↗</span>Withdraw
- </a>
- <a href="./profile.html">
-  <span>♙</span>Profile
- </a>
+ <a href="./dashboard.html" class="active"><span>⌂</span>Home</a>
+ <a href="./recharge.html"><span>＋</span>Recharge</a>
+ <a href="./orders.html"><span>▤</span>Orders</a>
+ <a href="./withdraw.html"><span>↗</span>Withdraw</a>
+ <a href="./profile.html"><span>♙</span>Profile</a>
 </nav>
+
+<!-- Admin personal message -->
+<div class="message-overlay" id="messageOverlay">
+ <div class="message-popup" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+  <div class="message-icon">✉</div>
+  <h2 id="messageTitle">Message from Admin</h2>
+  <p id="adminMessageText"></p>
+  <button type="button" id="messageOkBtn">OK</button>
+ </div>
+</div>
 
 <script>
 document.getElementById("searchForm").addEventListener("submit",function(e){
  e.preventDefault();
-
- const value=document.getElementById("taskSearch")
- .value.trim().toLowerCase();
-
- document.querySelectorAll("#globalTaskPreview .task-card")
- .forEach(card=>{
-  card.style.display=
-   card.textContent.toLowerCase().includes(value)?"":"none";
+ const value=document.getElementById("taskSearch").value.trim().toLowerCase();
+ document.querySelectorAll("#globalTaskPreview .task-card").forEach(card=>{
+  card.style.display=card.textContent.toLowerCase().includes(value)?"":"none";
  });
 });
 </script>
@@ -799,32 +353,29 @@ document.getElementById("searchForm").addEventListener("submit",function(e){
 <script type="module">
 import {auth,db} from "./firebase.js";
 
-import {
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
- doc,onSnapshot,collection
+ doc,onSnapshot,collection,updateDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
-
-const money=value=>{
- return "$"+(Number(value)||0).toFixed(2);
-};
+const money=value=>"$"+(Number(value)||0).toFixed(2);
 
 let stopUser=null;
 let stopTasks=null;
 let currentCompleted=0;
+let displayedCompleted=0;
 let allTasks=[];
+let currentUser=null;
+let currentMessageId=null;
+let dismissingMessage=false;
 
 function showTaskError(message){
  $("globalTaskPreview").innerHTML="";
-
  const box=document.createElement("div");
  box.className="empty-tasks";
  box.textContent=message;
-
  $("globalTaskPreview").appendChild(box);
 }
 
@@ -832,13 +383,10 @@ function safeImageUrl(value){
  try{
   const u=new URL(value);
   return u.protocol==="https:"||u.protocol==="http:"?u.href:"";
- }catch{
-  return "";
- }
+ }catch{return "";}
 }
 
 function renderTasks(tasks){
-
  const container=$("globalTaskPreview");
  container.innerHTML="";
 
@@ -848,7 +396,6 @@ function renderTasks(tasks){
  }
 
  tasks.slice(0,5).forEach(task=>{
-
   const card=document.createElement("article");
   card.className="task-card";
 
@@ -857,24 +404,17 @@ function renderTasks(tasks){
   imageBox.textContent="📦";
 
   const image=safeImageUrl(task.imageUrl);
-
   if(image){
    const img=document.createElement("img");
    img.src=image;
    img.alt=task.name||"Task image";
-
-   img.onerror=()=>{
-    img.remove();
-    imageBox.textContent="📦";
-   };
-
+   img.onerror=()=>{img.remove();imageBox.textContent="📦";};
    imageBox.textContent="";
    imageBox.appendChild(img);
   }
 
   const content=document.createElement("div");
   content.className="task-content";
-
   const info=document.createElement("div");
   info.className="task-info";
 
@@ -903,30 +443,29 @@ function renderTasks(tasks){
   badge.textContent="ACTIVE";
 
   bottom.append(priceBottom,badge);
-
   card.append(imageBox,content,bottom);
   container.appendChild(card);
-
  });
 }
 
 function updateTaskCounter(){
-
  const total=allTasks.length;
-
  $("totalTasks").textContent=total;
 
- $("remainingTasks").textContent=
-  Math.max(0,total-currentCompleted);
+ // Display-only count is used only for dashboard display.
+ $("completedTasks").textContent=displayedCompleted;
+ $("remainingTasks").textContent=Math.max(0,total-displayedCompleted);
 
  $("taskProgressText").textContent=
-  "Your progress: "+currentCompleted+
-  " of "+total+" tasks completed";
+  "Your progress: "+displayedCompleted+" of "+total+" tasks completed";
 }
 
-function updateVIP(completed){
+function updateVIP(completed,data){
+ const actualLevel=Math.floor(completed/10)+1;
+ const customLevel=Number(data.vipLevel);
+ const hasCustomVIP=Number.isFinite(customLevel)&&customLevel>0;
 
- const level=Math.floor(completed/10)+1;
+ const level=hasCustomVIP?customLevel:actualLevel;
  const progress=(completed%10)*10;
  const remaining=10-(completed%10);
 
@@ -935,27 +474,69 @@ function updateVIP(completed){
  $("vipProgress").style.width=progress+"%";
  $("vipPercent").textContent=progress+"%";
 
- $("vipInfo").textContent=
-  completed>0&&progress===0
-  ?"VIP "+level+" unlocked! Complete 10 more tasks to upgrade."
-  :"Complete "+remaining+" more tasks to upgrade to VIP "+(level+1);
+ if(hasCustomVIP){
+  $("vipInfo").textContent="Your membership level has been set by Admin.";
+ }else{
+  $("vipInfo").textContent=
+   completed>0&&progress===0
+   ?"VIP "+level+" unlocked! Complete 10 more tasks to upgrade."
+   :"Complete "+remaining+" more tasks to upgrade to VIP "+(level+1);
+ }
 }
 
+function showAdminMessage(data){
+ const message=data.dashboardMessage;
+
+ if(!message||!message.id||!message.text){
+  $("messageOverlay").classList.remove("show");
+  currentMessageId=null;
+  return;
+ }
+
+ if(data.dashboardMessageDismissedId===message.id){
+  $("messageOverlay").classList.remove("show");
+  currentMessageId=null;
+  return;
+ }
+
+ if(currentMessageId===message.id&&$("messageOverlay").classList.contains("show")){
+  return;
+ }
+
+ currentMessageId=message.id;
+ $("adminMessageText").textContent=String(message.text);
+ $("messageOkBtn").disabled=false;
+ $("messageOverlay").classList.add("show");
+}
+
+$("messageOkBtn").addEventListener("click",async()=>{
+ if(!currentUser||!currentMessageId||dismissingMessage)return;
+
+ dismissingMessage=true;
+ $("messageOkBtn").disabled=true;
+
+ try{
+  await updateDoc(doc(db,"users",currentUser.uid),{
+   dashboardMessageDismissedId:currentMessageId
+  });
+
+  $("messageOverlay").classList.remove("show");
+  currentMessageId=null;
+ }catch(error){
+  console.error("Message dismiss error:",error);
+  alert("Message could not be dismissed. Please try again.");
+  $("messageOkBtn").disabled=false;
+ }finally{
+  dismissingMessage=false;
+ }
+});
+
 function stopListeners(){
-
- if(stopUser){
-  stopUser();
-  stopUser=null;
- }
-
- if(stopTasks){
-  stopTasks();
-  stopTasks=null;
- }
+ if(stopUser){stopUser();stopUser=null;}
+ if(stopTasks){stopTasks();stopTasks=null;}
 }
 
 onAuthStateChanged(auth,user=>{
-
  stopListeners();
 
  if(!user){
@@ -963,11 +544,11 @@ onAuthStateChanged(auth,user=>{
   return;
  }
 
+ currentUser=user;
+
  stopUser=onSnapshot(
   doc(db,"users",user.uid),
-
   snapshot=>{
-
    if(!snapshot.exists()){
     $("welcomeName").textContent="Welcome!";
     return;
@@ -975,9 +556,17 @@ onAuthStateChanged(auth,user=>{
 
    const data=snapshot.data();
 
-   currentCompleted=Math.max(
-    0,Number(data.completedTasks)||0
-   );
+   // Actual count remains separate and is not changed.
+   currentCompleted=Math.max(0,Number(data.completedTasks)||0);
+
+   // Admin display count only changes the dashboard display.
+   const customDisplay=Number(data.displayCompletedTasks);
+   displayedCompleted=
+    data.displayCompletedTasks!==undefined&&
+    data.displayCompletedTasks!==null&&
+    Number.isFinite(customDisplay)&&customDisplay>=0
+    ?customDisplay
+    :currentCompleted;
 
    $("welcomeName").textContent=
     "Welcome "+(data.name||user.displayName||"User")+"!";
@@ -987,59 +576,38 @@ onAuthStateChanged(auth,user=>{
    $("lifetimeEarning").textContent=money(data.profit);
    $("dailyReward").textContent=money(data.todayProfit);
 
-   $("completedTasks").textContent=currentCompleted;
-
    updateTaskCounter();
-   updateVIP(currentCompleted);
-
+   updateVIP(currentCompleted,data);
+   showAdminMessage(data);
   },
-
   error=>{
    console.error("User data error:",error);
-
-   $("taskProgressText").textContent=
-    "Account data could not load: "+error.message;
+   $("taskProgressText").textContent="Account data could not load: "+error.message;
   }
  );
 
- // Load tasks without requiring a composite Firestore index.
  stopTasks=onSnapshot(
   collection(db,"globalTasks"),
-
   snapshot=>{
-
    allTasks=snapshot.docs
     .map(d=>({id:d.id,...d.data()}))
     .filter(task=>task.active===true)
-    .sort((a,b)=>
-     (Number(a.order)||0)-(Number(b.order)||0)
-    );
+    .sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
 
    renderTasks(allTasks);
    updateTaskCounter();
-
   },
-
   error=>{
-
    console.error("Global tasks error:",error);
-
-   showTaskError(
-    "Tasks could not load. Firebase error: "+error.message
-   );
-
+   showTaskError("Tasks could not load. Firebase error: "+error.message);
    $("totalTasks").textContent="—";
    $("remainingTasks").textContent="—";
-
-   $("taskProgressText").textContent=
-    "Please check Firestore permissions for globalTasks.";
+   $("taskProgressText").textContent="Please check Firestore permissions for globalTasks.";
   }
  );
-
 });
 
 window.addEventListener("pagehide",stopListeners);
-
 </script>
 
 </body>
