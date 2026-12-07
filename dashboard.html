@@ -4,43 +4,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ff6a00">
-<title>Alibaba Dashboard</title>
+<meta name="theme-color" content="#ffffff">
+<title>Alibaba Member Dashboard</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
  --orange:#ff6a00;
- --orange-dark:#e65c00;
  --text:#222;
  --muted:#777;
  --border:#e8e8e8;
  --bg:#f5f5f5;
- --white:#fff;
- --green:#16883e;
 }
-html{scroll-behavior:smooth}
 body{
  font-family:Arial,Helvetica,sans-serif;
  background:var(--bg);
  color:var(--text);
- min-height:100vh;
  padding-bottom:90px;
  overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit}
-button{font-family:inherit}
-.top-strip{
- background:#333;
- color:#fff;
- padding:8px 4%;
- font-size:11px;
- display:flex;
- justify-content:space-between;
- gap:10px;
- flex-wrap:wrap;
-}
-.top-strip span{opacity:.9}
+button{font-family:inherit;cursor:pointer}
+
 .header{
  background:#fff;
  border-bottom:1px solid var(--border);
@@ -51,53 +36,36 @@ button{font-family:inherit}
 .header-inner{
  max-width:1250px;
  margin:auto;
- padding:13px 18px;
+ padding:15px 18px;
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:15px;
+ flex-wrap:wrap;
 }
 .brand{
  display:flex;
  align-items:center;
  gap:9px;
- min-width:145px;
 }
 .brand-symbol{
- width:39px;
- height:35px;
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
+ font-size:36px;
  color:var(--orange);
- font-size:33px;
  font-weight:1000;
+ line-height:1;
 }
-.brand-symbol:before{
- content:"";
- position:absolute;
- width:27px;
- height:17px;
- border:4px solid var(--orange);
- border-top:0;
- border-radius:0 0 18px 18px;
- bottom:3px;
-}
-.brand-symbol span{font-size:0}
 .brand-name{
- font-size:23px;
+ font-size:25px;
  font-weight:1000;
+ color:var(--orange);
  letter-spacing:-1px;
- color:#222;
 }
-.brand-name span{color:var(--orange)}
 .brand-sub{
  display:block;
  font-size:9px;
  color:#777;
  letter-spacing:2px;
- margin-top:1px;
+ margin-top:3px;
 }
 .search-area{
  flex:1;
@@ -107,7 +75,6 @@ button{font-family:inherit}
  border:2px solid var(--orange);
  border-radius:25px;
  overflow:hidden;
- background:#fff;
 }
 .search-area input{
  flex:1;
@@ -115,16 +82,15 @@ button{font-family:inherit}
  border:0;
  outline:0;
  padding:0 15px;
- font-size:13px;
+ font-size:14px;
 }
 .search-area button{
- width:92px;
+ width:95px;
  border:0;
  background:var(--orange);
- color:#fff;
- font-size:13px;
+ color:white;
+ font-size:14px;
  font-weight:800;
- cursor:pointer;
 }
 .header-actions{
  display:flex;
@@ -136,14 +102,13 @@ button{font-family:inherit}
  flex-direction:column;
  align-items:center;
  gap:3px;
- color:#333;
- font-size:10px;
+ font-size:11px;
  font-weight:700;
 }
-.header-action b{font-size:21px}
+.header-action b{font-size:22px}
 .profile-icon{
- width:37px;
- height:37px;
+ width:38px;
+ height:38px;
  border-radius:50%;
  background:#fff1e8;
  border:1px solid #ffd2b5;
@@ -151,7 +116,7 @@ button{font-family:inherit}
  align-items:center;
  justify-content:center;
  color:var(--orange);
- font-size:19px;
+ font-size:21px;
 }
 .main-nav{
  background:#fff;
@@ -162,22 +127,23 @@ button{font-family:inherit}
  margin:auto;
  padding:0 18px;
  display:flex;
- align-items:center;
  gap:27px;
  min-height:43px;
+ align-items:center;
  overflow-x:auto;
  scrollbar-width:none;
 }
 .nav-inner::-webkit-scrollbar{display:none}
 .nav-inner a{
  white-space:nowrap;
- font-size:12px;
+ font-size:13px;
  color:#444;
  font-weight:700;
  padding:14px 0;
 }
-.nav-inner a:first-child{color:var(--orange)}
+.nav-inner a:first-child,
 .nav-inner a:hover{color:var(--orange)}
+
 .container{
  max-width:1250px;
  margin:auto;
@@ -185,12 +151,12 @@ button{font-family:inherit}
 }
 .breadcrumb{
  color:#888;
- font-size:11px;
- margin-bottom:16px;
+ font-size:12px;
+ margin-bottom:17px;
 }
 .welcome-banner{
- background:linear-gradient(110deg,#fff 0%,#fff8f3 65%,#ffeadc 100%);
- border:1px solid #ffe0cb;
+ background:linear-gradient(110deg,#fff,#fff0e6);
+ border:1px solid #ffd9c2;
  border-radius:12px;
  padding:23px 25px;
  display:flex;
@@ -200,46 +166,28 @@ button{font-family:inherit}
  margin-bottom:18px;
 }
 .welcome-banner h1{
- font-size:24px;
- margin-bottom:7px;
- color:#222;
+ font-size:25px;
+ margin-bottom:8px;
 }
 .welcome-banner p{
  color:#777;
- font-size:12px;
+ font-size:13px;
  line-height:1.6;
 }
 .welcome-tag{
  background:#fff;
  color:var(--orange);
  border:1px solid #ffd0b2;
- border-radius:30px;
+ border-radius:25px;
  padding:10px 15px;
  font-size:11px;
  font-weight:800;
  white-space:nowrap;
 }
-.section-title{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin:23px 0 13px;
-}
-.section-title h2{
- font-size:17px;
- font-weight:800;
-}
-.section-title a{
- font-size:12px;
- color:var(--orange);
- font-weight:700;
- white-space:nowrap;
-}
 .balance-card{
  background:linear-gradient(115deg,#ff6a00,#ff8533);
- border-radius:13px;
- padding:23px;
+ border-radius:14px;
+ padding:25px;
  color:#fff;
  position:relative;
  overflow:hidden;
@@ -258,18 +206,17 @@ button{font-family:inherit}
  pointer-events:none;
 }
 .balance-label{
- font-size:12px;
+ font-size:13px;
  font-weight:700;
  letter-spacing:.6px;
- opacity:.95;
 }
 .balance{
- font-size:36px;
+ font-size:38px;
  font-weight:900;
- margin:12px 0 20px;
- overflow-wrap:anywhere;
+ margin:13px 0 21px;
  position:relative;
  z-index:1;
+ overflow-wrap:anywhere;
 }
 .balance-actions{
  display:flex;
@@ -283,13 +230,11 @@ button{font-family:inherit}
  align-items:center;
  justify-content:center;
  min-width:125px;
- padding:11px 17px;
- border-radius:6px;
- font-size:12px;
+ padding:12px 17px;
+ border-radius:7px;
+ font-size:13px;
  font-weight:800;
- transition:.2s;
 }
-.balance-actions a:active{transform:scale(.97)}
 .recharge-btn{
  background:#fff;
  color:var(--orange);
@@ -298,6 +243,19 @@ button{font-family:inherit}
  background:#e95400;
  color:#fff;
  border:1px solid #ffffff66;
+}
+.section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin:23px 0 13px;
+}
+.section-title h2{font-size:18px}
+.section-title a{
+ font-size:12px;
+ color:var(--orange);
+ font-weight:700;
 }
 .stats{
  display:grid;
@@ -310,7 +268,6 @@ button{font-family:inherit}
  border:1px solid var(--border);
  border-radius:10px;
  padding:18px;
- box-shadow:0 2px 8px #00000005;
  min-width:0;
 }
 .stat-top{
@@ -326,20 +283,19 @@ button{font-family:inherit}
  font-weight:600;
 }
 .stat-icon{
- width:35px;
- height:35px;
+ width:36px;
+ height:36px;
  border-radius:9px;
  background:#fff0e6;
  color:var(--orange);
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:18px;
+ font-size:19px;
 }
 .stat-card h3{
  font-size:24px;
  font-weight:900;
- color:#222;
  overflow-wrap:anywhere;
 }
 .stat-card small{
@@ -348,7 +304,7 @@ button{font-family:inherit}
  font-size:10px;
  margin-top:8px;
 }
-.vip-card{
+.vip-card,.task-counter{
  background:#fff;
  border:1px solid var(--border);
  border-radius:10px;
@@ -359,7 +315,6 @@ button{font-family:inherit}
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:12px;
  margin-bottom:15px;
 }
 .vip-label{
@@ -383,7 +338,6 @@ button{font-family:inherit}
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:14px;
  font-weight:900;
 }
 .vip-info{
@@ -399,10 +353,10 @@ button{font-family:inherit}
 }
 .progress-fill{
  height:100%;
- width:0%;
+ width:0;
  background:linear-gradient(90deg,#ff6a00,#ff9b53);
  border-radius:20px;
- transition:width .4s;
+ transition:width .3s;
 }
 .progress-caption{
  display:flex;
@@ -410,13 +364,6 @@ button{font-family:inherit}
  color:#999;
  font-size:10px;
  margin-top:8px;
-}
-.task-counter{
- background:#fff;
- border:1px solid var(--border);
- border-radius:10px;
- padding:20px;
- margin-bottom:22px;
 }
 .task-numbers{
  display:grid;
@@ -432,7 +379,6 @@ button{font-family:inherit}
 }
 .task-number h2{
  font-size:25px;
- color:#222;
  margin-bottom:6px;
 }
 .task-number p{
@@ -440,7 +386,7 @@ button{font-family:inherit}
  color:#777;
  font-weight:700;
 }
-.task-number:nth-child(1) h2{color:var(--green)}
+.task-number:nth-child(1) h2{color:#16883e}
 .task-number:nth-child(2) h2{color:var(--orange)}
 .task-number:nth-child(3) h2{color:#2781c7}
 .task-progress-text{
@@ -459,11 +405,6 @@ button{font-family:inherit}
  border-radius:10px;
  overflow:hidden;
  min-width:0;
- transition:.2s;
-}
-.task-card:hover{
- border-color:#ffb98f;
- box-shadow:0 4px 14px #ff6a0010;
 }
 .task-image{
  height:125px;
@@ -493,7 +434,7 @@ button{font-family:inherit}
  margin-top:5px;
 }
 .task-profit{
- color:var(--green)!important;
+ color:#16883e!important;
  font-weight:800;
 }
 .task-bottom{
@@ -508,7 +449,6 @@ button{font-family:inherit}
  color:var(--orange);
  font-size:14px;
  font-weight:900;
- overflow-wrap:anywhere;
 }
 .task-badge{
  font-size:9px;
@@ -517,17 +457,17 @@ button{font-family:inherit}
  padding:5px 8px;
  border-radius:20px;
  font-weight:800;
- white-space:nowrap;
 }
 .empty-tasks{
  grid-column:1/-1;
  background:#fff;
  border:1px dashed #ddd;
  border-radius:10px;
- padding:28px 15px;
+ padding:25px 15px;
  text-align:center;
  color:#888;
  font-size:12px;
+ line-height:1.6;
 }
 .daily-card{
  background:#fff;
@@ -551,8 +491,14 @@ button{font-family:inherit}
  flex-shrink:0;
 }
 .daily-info{flex:1;min-width:0}
-.daily-info h4{font-size:13px;margin-bottom:5px}
-.daily-info p{font-size:10px;color:#888;line-height:1.5}
+.daily-info h4{
+ font-size:13px;
+ margin-bottom:5px;
+}
+.daily-info p{
+ font-size:10px;
+ color:#888;
+}
 .daily-value{
  color:var(--orange);
  font-weight:900;
@@ -591,18 +537,16 @@ button{font-family:inherit}
  flex:1;
  text-align:center;
  color:#777;
- font-size:9px;
+ font-size:10px;
  font-weight:700;
  padding:5px 1px;
- border-radius:8px;
 }
 .bottom-nav a span{
  display:block;
- font-size:20px;
+ font-size:21px;
  margin-bottom:4px;
 }
 .bottom-nav a.active{color:var(--orange)}
-.bottom-nav a.active span{font-weight:900}
 .footer-note{
  text-align:center;
  color:#aaa;
@@ -610,24 +554,22 @@ button{font-family:inherit}
  padding:20px 0 5px;
 }
 @media(min-width:850px){
- .container{padding-top:25px}
- .welcome-banner{padding:30px}
- .balance-card{padding:28px}
  .task-image{height:165px}
 }
 @media(max-width:650px){
- .top-strip{padding:7px 12px}
- .header-inner{padding:11px 12px;flex-wrap:wrap}
- .brand{min-width:0}
- .brand-name{font-size:20px}
- .search-area{order:3;flex-basis:100%;max-width:none;height:40px}
- .header-actions{gap:10px}
- .header-action{font-size:9px}
- .header-action b{font-size:18px}
- .nav-inner{gap:21px;padding:0 13px}
+ .header-inner{padding:12px;gap:12px}
+ .brand-name{font-size:22px}
+ .search-area{
+  order:3;
+  flex-basis:100%;
+  max-width:none;
+  height:42px;
+ }
+ .header-actions{gap:12px}
+ .nav-inner{gap:22px;padding:0 13px}
  .container{padding:14px 12px 28px}
  .welcome-banner{padding:17px 15px}
- .welcome-banner h1{font-size:20px}
+ .welcome-banner h1{font-size:21px}
  .welcome-tag{font-size:9px;padding:8px}
  .balance-card{padding:20px}
  .balance{font-size:32px}
@@ -640,9 +582,7 @@ button{font-family:inherit}
  .task-bottom{padding:9px 10px}
 }
 @media(max-width:370px){
- .brand-name{font-size:18px}
- .brand-symbol{width:31px}
- .header-actions{gap:7px}
+ .brand-name{font-size:19px}
  .welcome-banner h1{font-size:18px}
  .welcome-tag{display:none}
  .balance{font-size:28px}
@@ -651,54 +591,50 @@ button{font-family:inherit}
  .task-number h2{font-size:21px}
  .task-image{height:90px}
 }
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important}
-}
 </style>
 </head>
 
 <body>
 
-<div class="top-strip">
- <span>Welcome to Alibaba-style Member Center</span>
- <span>Secure Account · Member Services</span>
-</div>
-
 <header class="header">
  <div class="header-inner">
-  <a href="dashboard.html" class="brand">
-   <div class="brand-symbol"><span>A</span></div>
+
+  <a href="./dashboard.html" class="brand">
+   <div class="brand-symbol">◡</div>
    <div>
-    <div class="brand-name">Alibaba<span>.com</span></div>
+    <div class="brand-name">Alibaba.com</div>
     <span class="brand-sub">MEMBER CENTER</span>
    </div>
   </a>
 
   <form class="search-area" id="searchForm">
-   <input type="search" id="taskSearch" placeholder="Search tasks..." aria-label="Search tasks">
+   <input type="search" id="taskSearch"
+   placeholder="Search tasks..." aria-label="Search tasks">
    <button type="submit">Search</button>
   </form>
 
   <div class="header-actions">
-   <a href="orders.html" class="header-action">
+   <a href="./orders.html" class="header-action">
     <b>▤</b><span>Orders</span>
    </a>
-   <a href="profile.html" class="header-action">
-    <span class="profile-icon">♙</span><span>Account</span>
+   <a href="./profile.html" class="header-action">
+    <span class="profile-icon">♙</span>
+    <span>Account</span>
    </a>
   </div>
+
  </div>
 </header>
 
 <nav class="main-nav">
  <div class="nav-inner">
-  <a href="dashboard.html">Home</a>
-  <a href="task.html">All Tasks</a>
-  <a href="orders.html">My Orders</a>
-  <a href="recharge.html">Recharge</a>
-  <a href="withdraw.html">Withdraw</a>
-  <a href="profile.html">My Profile</a>
-  <a href="support.html">Help Center</a>
+  <a href="./dashboard.html">Home</a>
+  <a href="./task.html">All Tasks</a>
+  <a href="./orders.html">My Orders</a>
+  <a href="./recharge.html">Recharge</a>
+  <a href="./withdraw.html">Withdraw</a>
+  <a href="./profile.html">My Profile</a>
+  <a href="./support.html">Help Center</a>
  </div>
 </nav>
 
@@ -708,7 +644,7 @@ button{font-family:inherit}
 
  <section class="welcome-banner">
   <div>
-   <h1 id="welcomeName">Welcome Back!</h1>
+   <h1 id="welcomeName">Welcome!</h1>
    <p>Your member dashboard is ready. Manage your balance, tasks and earnings from here.</p>
   </div>
   <div class="welcome-tag">MEMBER DASHBOARD</div>
@@ -717,13 +653,15 @@ button{font-family:inherit}
  <section class="balance-card">
   <div class="balance-label">AVAILABLE BALANCE</div>
   <div class="balance" id="balance">$0.00</div>
+
   <div class="balance-actions">
-   <a href="recharge.html" class="recharge-btn">＋ Recharge</a>
-   <a href="withdraw.html" class="withdraw-btn">↗ Withdraw</a>
+   <a href="./recharge.html" class="recharge-btn">＋ Recharge</a>
+   <a href="./withdraw.html" class="withdraw-btn">↗ Withdraw</a>
   </div>
  </section>
 
  <section class="stats">
+
   <div class="stat-card">
    <div class="stat-top">
     <p>Today's Earning</p>
@@ -741,6 +679,7 @@ button{font-family:inherit}
    <h3 id="lifetimeEarning">$0.00</h3>
    <small>Total all-time income</small>
   </div>
+
  </section>
 
  <section class="vip-card">
@@ -751,10 +690,15 @@ button{font-family:inherit}
    </div>
    <div class="vip-number" id="vipNumber">01</div>
   </div>
-  <div class="vip-info" id="vipInfo">Complete 10 tasks to upgrade to VIP 2</div>
+
+  <div class="vip-info" id="vipInfo">
+   Complete 10 tasks to upgrade to VIP 2
+  </div>
+
   <div class="progress-bar">
    <div class="progress-fill" id="vipProgress"></div>
   </div>
+
   <div class="progress-caption">
    <span>Membership progress</span>
    <span id="vipPercent">0%</span>
@@ -762,9 +706,10 @@ button{font-family:inherit}
  </section>
 
  <section class="task-counter">
+
   <div class="section-title">
    <h2>Task Overview</h2>
-   <a href="task.html">View Tasks →</a>
+   <a href="./task.html">View Tasks →</a>
   </div>
 
   <div class="task-numbers">
@@ -772,10 +717,12 @@ button{font-family:inherit}
     <h2 id="completedTasks">0</h2>
     <p>Completed</p>
    </div>
+
    <div class="task-number">
     <h2 id="totalTasks">0</h2>
     <p>Total Tasks</p>
    </div>
+
    <div class="task-number">
     <h2 id="remainingTasks">0</h2>
     <p>Remaining</p>
@@ -783,50 +730,68 @@ button{font-family:inherit}
   </div>
 
   <div class="task-progress-text" id="taskProgressText">
-   Your progress: 0 tasks completed
+   Loading task progress...
   </div>
+
  </section>
 
  <section>
   <div class="section-title">
    <h2>Today's Tasks</h2>
-   <a href="task.html">View All →</a>
+   <a href="./task.html">View All →</a>
   </div>
 
   <div class="task-list" id="globalTaskPreview">
-   <div class="empty-tasks">Loading admin tasks...</div>
+   <div class="empty-tasks">Connecting to tasks...</div>
   </div>
  </section>
 
  <section class="daily-card">
   <div class="daily-icon">🎁</div>
+
   <div class="daily-info">
    <h4>Daily Rewards</h4>
    <p>Check your daily earning progress</p>
   </div>
+
   <div class="daily-value" id="dailyReward">$0.00</div>
  </section>
 
  <div class="footer-note">Alibaba-style Member Dashboard</div>
+
 </main>
 
-<a href="support.html" class="chat-btn" aria-label="Customer support">✉</a>
+<a href="./support.html" class="chat-btn" aria-label="Customer support">✉</a>
 
 <nav class="bottom-nav">
- <a href="dashboard.html" class="active"><span>⌂</span>Home</a>
- <a href="recharge.html"><span>＋</span>Recharge</a>
- <a href="orders.html"><span>▤</span>Orders</a>
- <a href="withdraw.html"><span>↗</span>Withdraw</a>
- <a href="profile.html"><span>♙</span>Profile</a>
+ <a href="./dashboard.html" class="active">
+  <span>⌂</span>Home
+ </a>
+ <a href="./recharge.html">
+  <span>＋</span>Recharge
+ </a>
+ <a href="./orders.html">
+  <span>▤</span>Orders
+ </a>
+ <a href="./withdraw.html">
+  <span>↗</span>Withdraw
+ </a>
+ <a href="./profile.html">
+  <span>♙</span>Profile
+ </a>
 </nav>
 
 <script>
-const searchForm=document.getElementById("searchForm");
-searchForm.addEventListener("submit",function(e){
+document.getElementById("searchForm").addEventListener("submit",function(e){
  e.preventDefault();
- const search=document.getElementById("taskSearch").value.trim().toLowerCase();
- document.querySelectorAll("#globalTaskPreview .task-card").forEach(card=>{
-  card.style.display=card.textContent.toLowerCase().includes(search)?"":"none";
+
+ const value=document.getElementById("taskSearch")
+ .value.trim().toLowerCase();
+
+ document.querySelectorAll("#globalTaskPreview .task-card")
+ .forEach(card=>{
+  card.style.display=
+   card.textContent.toLowerCase().includes(value)?"":"none";
  });
 });
 </script>
@@ -834,38 +799,56 @@ searchForm.addEventListener("submit",function(e){
 <script type="module">
 import {auth,db} from "./firebase.js";
 
-import {onAuthStateChanged}
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
- doc,onSnapshot,collection,query,where,orderBy
+ doc,onSnapshot,collection
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
 
 const money=value=>{
- const amount=Number(value);
- return "$"+(Number.isFinite(amount)?amount:0).toFixed(2);
+ return "$"+(Number(value)||0).toFixed(2);
 };
+
+let stopUser=null;
+let stopTasks=null;
+let currentCompleted=0;
+let allTasks=[];
+
+function showTaskError(message){
+ $("globalTaskPreview").innerHTML="";
+
+ const box=document.createElement("div");
+ box.className="empty-tasks";
+ box.textContent=message;
+
+ $("globalTaskPreview").appendChild(box);
+}
 
 function safeImageUrl(value){
  try{
-  const url=new URL(value);
-  return ["https:","http:"].includes(url.protocol)?url.href:"";
- }catch{return "";}
+  const u=new URL(value);
+  return u.protocol==="https:"||u.protocol==="http:"?u.href:"";
+ }catch{
+  return "";
+ }
 }
 
-function renderGlobalTasks(tasks){
+function renderTasks(tasks){
+
  const container=$("globalTaskPreview");
+ container.innerHTML="";
 
  if(!tasks.length){
-  container.innerHTML='<div class="empty-tasks">No active tasks available right now.</div>';
+  showTaskError("No active tasks found. Please check the admin task list.");
   return;
  }
 
- container.replaceChildren();
-
  tasks.slice(0,5).forEach(task=>{
+
   const card=document.createElement("article");
   card.className="task-card";
 
@@ -874,14 +857,17 @@ function renderGlobalTasks(tasks){
   imageBox.textContent="📦";
 
   const image=safeImageUrl(task.imageUrl);
+
   if(image){
    const img=document.createElement("img");
    img.src=image;
    img.alt=task.name||"Task image";
+
    img.onerror=()=>{
     img.remove();
     imageBox.textContent="📦";
    };
+
    imageBox.textContent="";
    imageBox.appendChild(img);
   }
@@ -908,34 +894,40 @@ function renderGlobalTasks(tasks){
   const bottom=document.createElement("div");
   bottom.className="task-bottom";
 
-  const value=document.createElement("div");
-  value.className="task-price";
-  value.textContent=money(task.price);
+  const priceBottom=document.createElement("div");
+  priceBottom.className="task-price";
+  priceBottom.textContent=money(task.price);
 
   const badge=document.createElement("span");
   badge.className="task-badge";
   badge.textContent="ACTIVE";
 
-  bottom.append(value,badge);
+  bottom.append(priceBottom,badge);
+
   card.append(imageBox,content,bottom);
   container.appendChild(card);
+
  });
 }
 
-function updateTaskCounter(completed,tasks){
- const total=tasks.length;
- const remaining=Math.max(0,total-completed);
+function updateTaskCounter(){
+
+ const total=allTasks.length;
 
  $("totalTasks").textContent=total;
- $("remainingTasks").textContent=remaining;
+
+ $("remainingTasks").textContent=
+  Math.max(0,total-currentCompleted);
+
  $("taskProgressText").textContent=
-  "Your progress: "+completed+" of "+total+" tasks completed";
+  "Your progress: "+currentCompleted+
+  " of "+total+" tasks completed";
 }
 
 function updateVIP(completed){
+
  const level=Math.floor(completed/10)+1;
  const progress=(completed%10)*10;
- const nextLevel=level+1;
  const remaining=10-(completed%10);
 
  $("vipLevel").textContent="VIP "+level;
@@ -943,81 +935,111 @@ function updateVIP(completed){
  $("vipProgress").style.width=progress+"%";
  $("vipPercent").textContent=progress+"%";
 
- if(progress===0 && completed>0){
-  $("vipInfo").textContent="VIP "+level+" unlocked! Complete 10 tasks to upgrade to VIP "+nextLevel;
- }else{
-  $("vipInfo").textContent=
-   "Complete "+remaining+" more tasks to upgrade to VIP "+nextLevel;
+ $("vipInfo").textContent=
+  completed>0&&progress===0
+  ?"VIP "+level+" unlocked! Complete 10 more tasks to upgrade."
+  :"Complete "+remaining+" more tasks to upgrade to VIP "+(level+1);
+}
+
+function stopListeners(){
+
+ if(stopUser){
+  stopUser();
+  stopUser=null;
+ }
+
+ if(stopTasks){
+  stopTasks();
+  stopTasks=null;
  }
 }
 
-let stopUserListener=null;
-let stopTasksListener=null;
-
 onAuthStateChanged(auth,user=>{
- if(stopUserListener){
-  stopUserListener();
-  stopUserListener=null;
- }
- if(stopTasksListener){
-  stopTasksListener();
-  stopTasksListener=null;
- }
+
+ stopListeners();
 
  if(!user){
-  window.location.replace("login.html");
+  window.location.href="./login.html";
   return;
  }
 
- stopUserListener=onSnapshot(doc(db,"users",user.uid),snapshot=>{
-  if(!snapshot.exists()){
-   console.error("User profile not found.");
-   return;
+ stopUser=onSnapshot(
+  doc(db,"users",user.uid),
+
+  snapshot=>{
+
+   if(!snapshot.exists()){
+    $("welcomeName").textContent="Welcome!";
+    return;
+   }
+
+   const data=snapshot.data();
+
+   currentCompleted=Math.max(
+    0,Number(data.completedTasks)||0
+   );
+
+   $("welcomeName").textContent=
+    "Welcome "+(data.name||user.displayName||"User")+"!";
+
+   $("balance").textContent=money(data.balance);
+   $("todayEarning").textContent=money(data.todayProfit);
+   $("lifetimeEarning").textContent=money(data.profit);
+   $("dailyReward").textContent=money(data.todayProfit);
+
+   $("completedTasks").textContent=currentCompleted;
+
+   updateTaskCounter();
+   updateVIP(currentCompleted);
+
+  },
+
+  error=>{
+   console.error("User data error:",error);
+
+   $("taskProgressText").textContent=
+    "Account data could not load: "+error.message;
   }
-
-  const data=snapshot.data();
-  const name=data.name||user.displayName||"User";
-  const balance=Number(data.balance)||0;
-  const today=Number(data.todayProfit)||0;
-  const lifetime=Number(data.profit)||0;
-  const completed=Math.max(0,Number(data.completedTasks)||0);
-
-  $("welcomeName").textContent="Welcome "+name+"!";
-  $("balance").textContent=money(balance);
-  $("todayEarning").textContent=money(today);
-  $("lifetimeEarning").textContent=money(lifetime);
-  $("dailyReward").textContent=money(today);
-  $("completedTasks").textContent=completed;
-
-  updateTaskCounter(completed,window.adminGlobalTasks||[]);
-  updateVIP(completed);
-
- },error=>{
-  console.error("Dashboard user error:",error);
-  $("globalTaskPreview").innerHTML=
-   '<div class="empty-tasks">Unable to load your account. Please check your connection and Firebase permissions.</div>';
- });
-
- const tasksQuery=query(
-  collection(db,"globalTasks"),
-  where("active","==",true),
-  orderBy("order","asc")
  );
 
- stopTasksListener=onSnapshot(tasksQuery,snapshot=>{
-  const tasks=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-  window.adminGlobalTasks=tasks;
-  renderGlobalTasks(tasks);
+ // Load tasks without requiring a composite Firestore index.
+ stopTasks=onSnapshot(
+  collection(db,"globalTasks"),
 
-  const completed=Number($("completedTasks").textContent)||0;
-  updateTaskCounter(completed,tasks);
+  snapshot=>{
 
- },error=>{
-  console.error("Global tasks error:",error);
-  $("globalTaskPreview").innerHTML=
-   '<div class="empty-tasks">Admin tasks could not load. Check Firestore rules and the globalTasks query/index.</div>';
- });
+   allTasks=snapshot.docs
+    .map(d=>({id:d.id,...d.data()}))
+    .filter(task=>task.active===true)
+    .sort((a,b)=>
+     (Number(a.order)||0)-(Number(b.order)||0)
+    );
+
+   renderTasks(allTasks);
+   updateTaskCounter();
+
+  },
+
+  error=>{
+
+   console.error("Global tasks error:",error);
+
+   showTaskError(
+    "Tasks could not load. Firebase error: "+error.message
+   );
+
+   $("totalTasks").textContent="—";
+   $("remainingTasks").textContent="—";
+
+   $("taskProgressText").textContent=
+    "Please check Firestore permissions for globalTasks.";
+  }
+ );
+
 });
+
+window.addEventListener("pagehide",stopListeners);
+
 </script>
 
 </body>
