@@ -118,7 +118,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
- collection,query,where,onSnapshot,addDoc,serverTimestamp
+ collection,query,where,onSnapshot,addDoc,serverTimestamp,doc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
@@ -126,12 +126,14 @@ const $=id=>document.getElementById(id);
 let currentUser=null;
 let globalTasks=[];
 let userOrders=[];
+let userSettings={};
 let selectedRating=0;
 let currentFilter="all";
 let submitting=false;
 let locallySubmitted=new Set();
 let stopTasks=null;
 let stopOrders=null;
+let stopUser=null;
 let stopAuth=null;
 
 const money=value=>{
@@ -152,6 +154,36 @@ function imageURL(value){
  }catch{return "";}
 }
 
+/* Admin ki personal task settings */
+function applyPersonalSettings(task){
+ const result={...task};
+
+ if(userSettings.taskPriceOverride!==undefined &&
+    userSettings.taskPriceOverride!==null &&
+    userSettings.taskPriceOverride!==""){
+  const price=Number(userSettings.taskPriceOverride);
+  if(Number.isFinite(price) && price>=0){
+   result.price=price;
+  }
+ }
+
+ if(userSettings.taskProfitOverride!==undefined &&
+    userSettings.taskProfitOverride!==null &&
+    userSettings.taskProfitOverride!==""){
+  const profit=Number(userSettings.taskProfitOverride);
+  if(Number.isFinite(profit) && profit>=0){
+   result.profit=profit;
+  }
+ }
+
+ if(typeof userSettings.taskImageOverride==="string" &&
+    userSettings.taskImageOverride.trim()!==""){
+  result.imageUrl=userSettings.taskImageOverride.trim();
+ }
+
+ return result;
+}
+
 function orderForTask(taskId){
  return userOrders.find(o=>o.taskId===taskId);
 }
@@ -170,6 +202,21 @@ function availableTasks(){
 
 function completedTasks(){
  return globalTasks.filter(t=>isCompleted(t.id));
+}
+
+function taskForDisplay(task,completed=false){
+ if(completed){
+  const order=orderForTask(task.id);
+  if(order){
+   return {
+    ...applyPersonalSettings(task),
+    price:order.price??task.price,
+    profit:order.profit??task.profit,
+    imageUrl:order.imageUrl??task.imageUrl
+   };
+  }
+ }
+ return applyPersonalSettings(task);
 }
 
 function updateSummary(){
@@ -202,6 +249,8 @@ function emptyMessage(title,message){
 }
 
 function renderTaskCard(task,index,completed=false){
+ const displayTask=taskForDisplay(task,completed);
+
  const card=document.createElement("div");
  card.className="task-card";
 
@@ -212,11 +261,11 @@ function renderTaskCard(task,index,completed=false){
  icon.className="task-icon";
  icon.textContent="📦";
 
- const imgURL=imageURL(task.imageUrl);
+ const imgURL=imageURL(displayTask.imageUrl);
  if(imgURL){
   const img=document.createElement("img");
   img.src=imgURL;
-  img.alt=task.name||"Task image";
+  img.alt=displayTask.name||"Task image";
   img.onerror=()=>{img.remove();icon.textContent="📦";};
   icon.textContent="";
   icon.appendChild(img);
@@ -226,7 +275,7 @@ function renderTaskCard(task,index,completed=false){
  name.className="task-name";
 
  const h3=document.createElement("h3");
- h3.textContent=task.name||"Global Task";
+ h3.textContent=displayTask.name||"Global Task";
 
  const desc=document.createElement("p");
  desc.textContent="Admin published task";
@@ -244,7 +293,7 @@ function renderTaskCard(task,index,completed=false){
   const large=document.createElement("img");
   large.className="task-image-large";
   large.src=imgURL;
-  large.alt=task.name||"Task image";
+  large.alt=displayTask.name||"Task image";
   large.onerror=()=>large.remove();
   card.append(large);
  }
@@ -254,11 +303,11 @@ function renderTaskCard(task,index,completed=false){
 
  const priceBox=document.createElement("div");
  priceBox.className="detail";
- priceBox.innerHTML="<p>Task Price</p><h4>"+money(task.price)+"</h4>";
+ priceBox.innerHTML="<p>Task Price</p><h4>"+money(displayTask.price)+"</h4>";
 
  const profitBox=document.createElement("div");
  profitBox.className="detail";
- profitBox.innerHTML="<p>Task Profit</p><h4>"+money(task.profit)+"</h4>";
+ profitBox.innerHTML="<p>Task Profit</p><h4>"+money(displayTask.profit)+"</h4>";
 
  details.append(priceBox,profitBox);
  card.append(details);
@@ -396,9 +445,9 @@ $("tasksContainer").addEventListener("click",async event=>{
  if(!submit)return;
 
  const taskId=submit.dataset.submitTask;
- const task=globalTasks.find(t=>t.id===taskId);
+ const originalTask=globalTasks.find(t=>t.id===taskId);
 
- if(!task||submitting)return;
+ if(!originalTask||submitting)return;
 
  if(availableTasks()[0]?.id!==taskId){
   alert("Please complete tasks one by one.");
@@ -421,6 +470,9 @@ $("tasksContainer").addEventListener("click",async event=>{
   alert("This task has already been submitted.");
   return;
  }
+
+ /* Submission mein bhi admin ki personal settings apply hongi */
+ const task=applyPersonalSettings(originalTask);
 
  try{
   submitting=true;
@@ -462,6 +514,16 @@ $("tasksContainer").addEventListener("click",async event=>{
 function startDataListeners(user){
  if(stopTasks){stopTasks();stopTasks=null;}
  if(stopOrders){stopOrders();stopOrders=null;}
+ if(stopUser){stopUser();stopUser=null;}
+
+ /* User document se admin ki personal settings read hongi */
+ stopUser=onSnapshot(doc(db,"users",user.uid),snapshot=>{
+  userSettings=snapshot.exists()?snapshot.data():{};
+  renderTasks();
+ },error=>{
+  console.error("User settings error:",error);
+  $("notice").textContent="Personal task settings could not load. Please check Firebase permissions.";
+ });
 
  const tasksQuery=query(
   collection(db,"globalTasks"),
@@ -506,6 +568,7 @@ stopAuth=onAuthStateChanged(auth,user=>{
 window.addEventListener("pagehide",()=>{
  if(stopTasks)stopTasks();
  if(stopOrders)stopOrders();
+ if(stopUser)stopUser();
  if(stopAuth)stopAuth();
 });
 </script>
