@@ -4,261 +4,433 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 <title>Alibaba - Recharge</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --orange:#ff6a00;
+ --dark-orange:#e85d00;
+ --text:#222;
+ --muted:#777;
+ --border:#e8e8e8;
+ --bg:#f5f5f5;
+}
 body{
-font-family:Arial,sans-serif;
-background:#0b1020;
-color:#fff;
-padding-bottom:30px;
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ padding-bottom:35px;
 }
-.container{max-width:430px;margin:auto;padding:14px}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+
 .header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:20px;
+ background:#fff;
+ border-bottom:1px solid var(--border);
 }
-.logo{font-size:21px;font-weight:900;color:#f3cf69}
-.back{color:#f3cf69;text-decoration:none;font-size:12px}
-.heading{margin-bottom:17px}
-.heading h2{font-size:19px;margin-bottom:5px}
-.heading p{font-size:11px;color:#9ca6bd}
+.header-inner{
+ max-width:1100px;
+ margin:auto;
+ padding:15px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ font-size:26px;
+ font-weight:1000;
+ color:var(--orange);
+ letter-spacing:-1px;
+}
+.logo small{
+ display:block;
+ color:#888;
+ font-size:9px;
+ letter-spacing:2px;
+ margin-top:3px;
+}
+.back{
+ color:var(--orange);
+ font-size:13px;
+ font-weight:bold;
+}
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:20px 16px 35px;
+}
+.breadcrumb{
+ color:#888;
+ font-size:11px;
+ margin-bottom:16px;
+}
+.heading{
+ margin-bottom:18px;
+}
+.heading h2{
+ font-size:23px;
+ margin-bottom:7px;
+}
+.heading p{
+ color:#777;
+ font-size:12px;
+ line-height:1.5;
+}
 .balance-card{
-background:linear-gradient(135deg,#e8c45e,#b88a28,#f7dfa0);
-color:#171717;
-padding:15px;
-border-radius:12px;
-margin-bottom:16px;
+ background:linear-gradient(115deg,#ff6a00,#ff873b);
+ color:#fff;
+ padding:23px;
+ border-radius:12px;
+ margin-bottom:19px;
+ box-shadow:0 5px 16px #ff6a0020;
 }
-.balance-card p{font-size:11px;font-weight:bold}
-.balance-card h2{font-size:25px;margin-top:7px}
-.section{
-background:#171f33;
-border:1px solid #29334b;
-border-radius:11px;
-padding:14px;
-margin-bottom:13px;
+.balance-card p{
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:.5px;
 }
-.section h3{font-size:13px;margin-bottom:12px}
-.amount-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px;
-}
-.amount{
-background:#222c43;
-border:1px solid #3a4660;
-border-radius:8px;
-padding:12px 5px;
-text-align:center;
-font-size:13px;
-font-weight:bold;
-color:#fff;
-cursor:pointer;
-}
-.amount.active{
-background:#40351e;
-border:1px solid #e8c45e;
-color:#f3cf69;
-}
-.selected{
-font-size:11px;
-color:#f3cf69;
-margin-top:12px;
-}
-.telegram-card{
-background:#142b3b;
-border:1px solid #2679a5;
-border-radius:10px;
-padding:15px;
-text-align:center;
-}
-.telegram-icon{font-size:32px;margin-bottom:8px}
-.telegram-card h3{font-size:15px;margin-bottom:7px}
-.telegram-card p{
-font-size:11px;
-color:#b9c2d4;
-line-height:1.5;
-margin-bottom:13px;
-}
-.telegram-btn{
-display:block;
-background:#229ed9;
-color:#fff;
-padding:12px;
-border-radius:8px;
-text-decoration:none;
-font-size:13px;
-font-weight:bold;
-}
-.live-btn{
-display:block;
-margin-top:9px;
-background:#252f45;
-color:#f3cf69;
-padding:11px;
-border-radius:8px;
-text-decoration:none;
-font-size:12px;
-font-weight:bold;
-}
-.note{
-font-size:10px;
-line-height:1.6;
-color:#9ca6bd;
-margin-top:12px;
+.balance-card h2{
+ font-size:35px;
+ margin-top:10px;
+ overflow-wrap:anywhere;
 }
 .status{
-font-size:11px;
-color:#9ca6bd;
-margin-top:8px;
-line-height:1.5;
+ font-size:11px;
+ color:#fff;
+ margin-top:8px;
+ opacity:.9;
+}
+.section{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:11px;
+ padding:19px;
+ margin-bottom:16px;
+}
+.section h3{
+ font-size:16px;
+ margin-bottom:6px;
+}
+.section-subtitle{
+ color:#888;
+ font-size:11px;
+ line-height:1.5;
+ margin-bottom:16px;
+}
+.amount-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:11px;
+}
+.amount{
+ background:#fff;
+ border:1px solid #ddd;
+ border-radius:8px;
+ padding:15px 5px;
+ text-align:center;
+ font-size:15px;
+ font-weight:800;
+ color:#333;
+ cursor:pointer;
+ transition:.2s;
+}
+.amount:active{transform:scale(.97)}
+.amount.active{
+ background:#fff1e8;
+ border:2px solid var(--orange);
+ color:var(--orange);
+ padding:14px 4px;
+ box-shadow:0 3px 10px #ff6a0012;
+}
+.selected{
+ background:#fff7f1;
+ border:1px solid #ffd9c2;
+ border-radius:8px;
+ padding:13px;
+ margin-top:16px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ font-size:12px;
+ color:#555;
+}
+.selected strong{
+ color:var(--orange);
+ font-size:17px;
+}
+.payment-card{
+ background:#fff8f3;
+ border:1px solid #ffd9c2;
+ border-radius:10px;
+ padding:17px;
+ text-align:center;
+}
+.payment-icon{
+ width:55px;
+ height:55px;
+ background:#ffeadc;
+ color:var(--orange);
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:27px;
+ margin:0 auto 12px;
+}
+.payment-card h3{
+ font-size:16px;
+ margin-bottom:8px;
+}
+.payment-card p{
+ font-size:12px;
+ color:#777;
+ line-height:1.7;
+ margin-bottom:15px;
+}
+.telegram-btn{
+ display:block;
+ background:#229ed9;
+ color:#fff;
+ padding:13px;
+ border-radius:7px;
+ font-size:13px;
+ font-weight:bold;
+ text-align:center;
+}
+.live-btn{
+ display:block;
+ margin-top:10px;
+ background:#fff;
+ color:var(--orange);
+ border:1px solid #ffcfb0;
+ padding:12px;
+ border-radius:7px;
+ font-size:12px;
+ font-weight:bold;
+ text-align:center;
+}
+.note{
+ background:#f8f8f8;
+ border:1px solid #eee;
+ border-radius:8px;
+ padding:13px;
+ margin-top:15px;
+ font-size:11px;
+ color:#777;
+ line-height:1.7;
+}
+.note strong{color:#444}
+.footer{
+ text-align:center;
+ font-size:10px;
+ color:#aaa;
+ padding:20px 0;
+}
+@media(max-width:500px){
+ .container{padding:15px 12px 25px}
+ .header-inner{padding:13px}
+ .logo{font-size:23px}
+ .heading h2{font-size:21px}
+ .section{padding:15px}
+ .amount-grid{gap:8px}
+ .amount{padding:13px 3px;font-size:14px}
+ .amount.active{padding:12px 2px}
+ .balance-card{padding:20px}
+ .balance-card h2{font-size:31px}
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<div class="header">
-<div class="logo">ALIBABA</div>
-<a href="dashboard.html" class="back">← Dashboard</a>
-</div>
+<header class="header">
+ <div class="header-inner">
+  <a href="./dashboard.html">
+   <div class="logo">
+    Alibaba.com
+    <small>MEMBER CENTER</small>
+   </div>
+  </a>
+  <a href="./dashboard.html" class="back">← Dashboard</a>
+ </div>
+</header>
 
-<div class="heading">
-<h2>Recharge Account</h2>
-<p>Select an amount and contact our support team</p>
-</div>
+<main class="container">
 
-<div class="balance-card">
-<p>AVAILABLE BALANCE</p>
-<h2 id="balance">$0.00</h2>
-<div class="status" id="balanceStatus">Loading balance...</div>
-</div>
+ <div class="breadcrumb">Home / Member Center / Recharge</div>
 
-<div class="section">
-<h3>Select Recharge Amount</h3>
+ <div class="heading">
+  <h2>Recharge Account</h2>
+  <p>Select your recharge amount and contact our support team to complete payment.</p>
+ </div>
 
-<div class="amount-grid">
-<div class="amount" data-amount="10">$10</div>
-<div class="amount" data-amount="20">$20</div>
-<div class="amount" data-amount="50">$50</div>
-<div class="amount" data-amount="100">$100</div>
-<div class="amount" data-amount="200">$200</div>
-<div class="amount" data-amount="500">$500</div>
-</div>
+ <section class="balance-card">
+  <p>AVAILABLE BALANCE</p>
+  <h2 id="balance">$0.00</h2>
+  <div class="status" id="balanceStatus">Connecting to your account...</div>
+ </section>
 
-<div class="selected" id="selectedAmount">
-Selected Amount: Not selected
-</div>
-</div>
+ <section class="section">
+  <h3>Select Recharge Amount</h3>
+  <p class="section-subtitle">
+   Choose your preferred recharge amount below.
+  </p>
 
-<div class="section">
-<div class="telegram-card">
-<div class="telegram-icon">✈️</div>
-<h3>Recharge Support</h3>
-<p>For account recharge, contact our support team on Telegram. Our team will guide you through the payment process.</p>
+  <div class="amount-grid" id="amountGrid">
+   <button type="button" class="amount" data-amount="100">$100</button>
+   <button type="button" class="amount" data-amount="150">$150</button>
+   <button type="button" class="amount" data-amount="200">$200</button>
+   <button type="button" class="amount" data-amount="250">$250</button>
+   <button type="button" class="amount" data-amount="300">$300</button>
+   <button type="button" class="amount" data-amount="350">$350</button>
+   <button type="button" class="amount" data-amount="400">$400</button>
+   <button type="button" class="amount" data-amount="450">$450</button>
+   <button type="button" class="amount" data-amount="500">$500</button>
+   <button type="button" class="amount" data-amount="550">$550</button>
+   <button type="button" class="amount" data-amount="600">$600</button>
+   <button type="button" class="amount" data-amount="650">$650</button>
+   <button type="button" class="amount" data-amount="700">$700</button>
+   <button type="button" class="amount" data-amount="750">$750</button>
+   <button type="button" class="amount" data-amount="800">$800</button>
+   <button type="button" class="amount" data-amount="850">$850</button>
+   <button type="button" class="amount" data-amount="900">$900</button>
+   <button type="button" class="amount" data-amount="950">$950</button>
+   <button type="button" class="amount" data-amount="1000">$1,000</button>
+  </div>
 
-<a id="telegramBtn"
-class="telegram-btn"
-href="https://t.me/Suprt127"
-target="_blank"
-rel="noopener">
-Contact on Telegram
-</a>
+  <div class="selected">
+   <span>Selected Recharge Amount</span>
+   <strong id="selectedAmount">$0</strong>
+  </div>
+ </section>
 
-<a href="support.html" class="live-btn">
-Open Live Chat Support
-</a>
-</div>
+ <section class="section">
+  <div class="payment-card">
+   <div class="payment-icon">✈</div>
+   <h3>Recharge Support</h3>
+   <p>
+    Contact our support team on Telegram for account recharge.
+    Select an amount above first, then contact our team for payment instructions.
+   </p>
 
-<p class="note">
-Please confirm the payment amount and currency with support before sending any payment. Only genuine payments can be credited to your account.
-</p>
-</div>
+   <a id="telegramBtn"
+      class="telegram-btn"
+      href="https://t.me/Suprt127"
+      target="_blank"
+      rel="noopener">
+    Contact on Telegram
+   </a>
 
-</div>
+   <a href="./support.html" class="live-btn">
+    Open Live Chat Support
+   </a>
+  </div>
+
+  <div class="note">
+   <strong>Important:</strong>
+   Please confirm the payment amount and currency with support before sending any payment. Only genuine and verified payments can be credited to your account. Selecting an amount does not automatically add money to your balance.
+  </div>
+ </section>
+
+ <div class="footer">
+  Alibaba-style Member Center · Recharge
+ </div>
+
+</main>
 
 <script type="module">
-import { auth, db } from "./firebase.js";
+import {auth,db} from "./firebase.js";
 
 import {
-  onAuthStateChanged
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
-  doc,
-  onSnapshot
+ doc,onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-let selected = 0;
+let selected=0;
+let stopBalance=null;
 
-const items = document.querySelectorAll(".amount");
-const selectedText = document.getElementById("selectedAmount");
-const telegramBtn = document.getElementById("telegramBtn");
-const balanceElement = document.getElementById("balance");
-const balanceStatus = document.getElementById("balanceStatus");
+const items=document.querySelectorAll(".amount");
+const selectedText=document.getElementById("selectedAmount");
+const telegramBtn=document.getElementById("telegramBtn");
+const balanceElement=document.getElementById("balance");
+const balanceStatus=document.getElementById("balanceStatus");
 
-items.forEach(item => {
-  item.addEventListener("click", () => {
-    items.forEach(a => a.classList.remove("active"));
+items.forEach(item=>{
+ item.addEventListener("click",()=>{
 
-    item.classList.add("active");
-
-    selected = Number(item.dataset.amount);
-
-    selectedText.textContent = "Selected Amount: $" + selected;
-
-    telegramBtn.href =
-      "https://t.me/Suprt127?text=" +
-      encodeURIComponent(
-        "Hello, I want to recharge my Alibaba account. Selected amount: $" + selected
-      );
+  items.forEach(button=>{
+   button.classList.remove("active");
   });
+
+  item.classList.add("active");
+
+  selected=Number(item.dataset.amount);
+
+  selectedText.textContent=
+   "$"+selected.toLocaleString("en-US");
+
+  telegramBtn.href=
+   "https://t.me/Suprt127?text="+
+   encodeURIComponent(
+    "Hello, I want to recharge my Alibaba account. Selected amount: $"+
+    selected
+   );
+ });
 });
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth,user=>{
 
-  if (!user) {
-    window.location.href = "login.html";
-    return;
+ if(stopBalance){
+  stopBalance();
+  stopBalance=null;
+ }
+
+ if(!user){
+  window.location.href="./login.html";
+  return;
+ }
+
+ balanceStatus.textContent="Connecting to account...";
+
+ const userRef=doc(db,"users",user.uid);
+
+ stopBalance=onSnapshot(userRef,snapshot=>{
+
+  if(!snapshot.exists()){
+   balanceStatus.textContent="Account profile not found.";
+   return;
   }
 
-  balanceStatus.textContent = "Connecting to account...";
+  const data=snapshot.data();
+  const balance=Number(data.balance)||0;
 
-  const userRef = doc(db, "users", user.uid);
+  balanceElement.textContent=
+   "$"+balance.toLocaleString("en-US",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+   });
 
-  onSnapshot(userRef, snapshot => {
+  balanceStatus.textContent="Your account balance";
 
-    if (!snapshot.exists()) {
-      balanceStatus.textContent = "Account profile not found.";
-      return;
-    }
+ },error=>{
 
-    const data = snapshot.data();
+  console.error("Balance error:",error);
 
-    const balance = Number(data.balance || 0);
+  balanceStatus.textContent=
+   "Balance could not load. Please try again later.";
 
-    balanceElement.textContent =
-      "$" + balance.toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
+ });
 
-    balanceStatus.textContent = "Your account balance";
+});
 
-  }, error => {
-
-    console.error("Balance error:", error);
-
-    balanceStatus.textContent =
-      "Balance could not load. Please try again later.";
-
-  });
-
+window.addEventListener("pagehide",()=>{
+ if(stopBalance)stopBalance();
 });
 </script>
 
