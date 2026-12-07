@@ -118,7 +118,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
- collection,query,where,onSnapshot,addDoc,serverTimestamp,doc
+ collection,query,where,onSnapshot,serverTimestamp,doc,runTransaction
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
@@ -433,6 +433,17 @@ document.querySelectorAll("[data-filter]").forEach(button=>{
  });
 });
 
+function pakistanDate(){
+ const parts=new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Asia/Karachi",
+  year:"numeric",
+  month:"2-digit",
+  day:"2-digit"
+ }).formatToParts(new Date());
+ const get=type=>parts.find(p=>p.type===type)?.value||"";
+ return get("year")+"-"+get("month")+"-"+get("day");
+}
+
 $("tasksContainer").addEventListener("click",async event=>{
  const star=event.target.closest("[data-star]");
  if(star){
@@ -446,71 +457,108 @@ $("tasksContainer").addEventListener("click",async event=>{
 
  const taskId=submit.dataset.submitTask;
  const originalTask=globalTasks.find(t=>t.id===taskId);
-
  if(!originalTask||submitting)return;
 
  if(availableTasks()[0]?.id!==taskId){
   alert("Please complete tasks one by one.");
   return;
  }
-
  if(selectedRating<1||selectedRating>5){
   alert("Please select a star rating first.");
   return;
  }
 
  const comment=$("taskComment")?.value.trim()||"";
-
  if(comment.length>1000){
   alert("Comment is too long.");
   return;
  }
-
  if(isSubmitted(taskId)){
-  alert("This task has already been submitted.");
+  alert("This task has already been completed.");
   return;
  }
 
- /* Submission mein bhi admin ki personal settings apply hongi */
  const task=applyPersonalSettings(originalTask);
+ const price=Number(task.price)||0;
+ const profit=Number(task.profit)||0;
+ if(!Number.isFinite(price)||price<0||!Number.isFinite(profit)||profit<0){
+  alert("Invalid task amount.");
+  return;
+ }
 
  try{
   submitting=true;
   submit.disabled=true;
-  submit.textContent="SUBMITTING...";
+  submit.textContent="COMPLETING...";
 
-  await addDoc(collection(db,"orders"),{
-   userId:currentUser.uid,
-   userEmail:currentUser.email||"",
-   taskId:task.id,
-   taskName:task.name||"Global Task",
-   price:Number(task.price)||0,
-   profit:Number(task.profit)||0,
-   imageUrl:task.imageUrl||"",
-   rating:selectedRating,
-   comment,
-   status:"pending",
-   createdAt:serverTimestamp()
+  const orderRef=doc(collection(db,"orders"));
+  const userRef=doc(db,"users",currentUser.uid);
+  const today=pakistanDate();
+
+  await runTransaction(db,async transaction=>{
+   const orderSnap=await transaction.get(orderRef);
+   const userSnap=await transaction.get(userRef);
+   if(orderSnap.exists())throw new Error("This task was already processed.");
+   if(!userSnap.exists())throw new Error("User account not found.");
+
+   const userData=userSnap.data();
+   const oldBalance=Number(userData.balance)||0;
+   if(oldBalance<price){
+    throw new Error("Insufficient balance. Please add "+money(price-oldBalance)+" to complete this task.");
+   }
+
+   const oldProfit=Number(userData.profit)||0;
+   const oldLifetime=Number(userData.lifetimeProfit)||0;
+   const oldTodayDate=userData.todayProfitDate||"";
+   const oldToday=oldTodayDate===today?Number(userData.todayProfit)||0:0;
+   const oldCompleted=Number(userData.completedTasks)||0;
+
+   transaction.set(orderRef,{
+    userId:currentUser.uid,
+    userEmail:currentUser.email||"",
+    taskId:task.id,
+    taskName:task.name||"Global Task",
+    price,
+    profit,
+    imageUrl:task.imageUrl||"",
+    rating:selectedRating,
+    comment,
+    status:"completed",
+    createdAt:serverTimestamp(),
+    completedAt:serverTimestamp(),
+    completedBy:"user"
+   });
+
+   transaction.update(userRef,{
+    balance:oldBalance-price,
+    profit:oldProfit+profit,
+    lifetimeProfit:oldLifetime+profit,
+    todayProfit:oldToday+profit,
+    todayProfitDate:today,
+    completedTasks:oldCompleted+1
+   });
   });
 
   locallySubmitted.add(taskId);
+  userOrders.push({
+   id:orderRef.id,taskId:task.id,taskName:task.name||"Global Task",
+   price,profit,imageUrl:task.imageUrl||"",rating:selectedRating,
+   comment,status:"completed",completedBy:"user"
+  });
   selectedRating=0;
-
-  $("notice").textContent="Your task submission has been sent for review. The next task will appear when your submission is recorded.";
+  $("notice").textContent="Task completed successfully. Task price has been deducted from your available balance and your profit has been added to your earnings.";
   $("notice").style.borderColor="#b88a28";
-
   renderTasks();
 
  }catch(error){
   console.error(error);
-  alert("Task submit nahi hua. Firebase permissions check karein.");
+  alert(error.message||"Task could not be completed. Please try again.");
   submit.disabled=false;
-  submit.textContent="SUBMIT TASK";
+  submit.textContent="COMPLETE TASK";
  }finally{
   submitting=false;
  }
 });
-
 function startDataListeners(user){
  if(stopTasks){stopTasks();stopTasks=null;}
  if(stopOrders){stopOrders();stopOrders=null;}
