@@ -57,6 +57,29 @@ body{font-family:Arial,sans-serif;background:#0b1020;color:#fff;padding-bottom:7
 .bottom-nav a{text-decoration:none;color:#9ca6bd;font-size:9px;text-align:center;flex:1}
 .bottom-nav a span{display:block;font-size:17px;margin-bottom:3px}
 .bottom-nav a.active{color:#f3cf69}
+
+/* Order completion celebration */
+.celebration-overlay{display:none;position:fixed;inset:0;background:rgba(3,7,18,.88);z-index:1000;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+.celebration-overlay.show{display:flex}
+.celebration-card{position:relative;z-index:2;width:100%;max-width:340px;text-align:center;background:linear-gradient(145deg,#18243a,#0d1425);border:1px solid #e8c45e;border-radius:18px;padding:30px 20px;box-shadow:0 0 35px rgba(243,207,105,.3);animation:celebratePop .45s ease-out}
+.celebration-card .trophy{font-size:52px;margin-bottom:10px}
+.celebration-card h2{font-size:22px;color:#f3cf69;margin-bottom:10px}
+.celebration-card p{font-size:14px;color:#e5e9f1}
+.celebration-card .earned-amount{font-size:34px;font-weight:900;color:#ffe5a0;margin:13px 0 20px;text-shadow:0 0 16px rgba(243,207,105,.4)}
+.celebration-close{width:100%;border:0;border-radius:8px;padding:12px;background:linear-gradient(135deg,#ffe5a0,#d9a83e);font-weight:bold;color:#171717;cursor:pointer}
+.fireworks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.firework-burst{position:absolute;width:4px;height:4px;left:50%;top:40%;animation:burstFlash 1.5s ease-out infinite}
+.firework-burst:nth-child(1){left:18%;top:28%;animation-delay:0s}
+.firework-burst:nth-child(2){left:82%;top:32%;animation-delay:.45s}
+.firework-burst:nth-child(3){left:50%;top:15%;animation-delay:.9s}
+.firework-burst i{position:absolute;width:4px;height:35px;border-radius:5px;background:#f3cf69;transform-origin:50% 100%;transform:rotate(var(--angle)) translateY(-12px);animation:fireworkRay 1.5s ease-out infinite}
+.firework-burst:nth-child(2) i{background:#fff0b5}
+.firework-burst:nth-child(3) i{background:#d9a83e}
+@keyframes fireworkRay{0%{opacity:1;transform:rotate(var(--angle)) translateY(0) scaleY(.1)}65%{opacity:1}100%{opacity:0;transform:rotate(var(--angle)) translateY(-75px) scaleY(1)}}
+@keyframes burstFlash{0%,100%{opacity:0}10%{opacity:1}75%{opacity:1}}
+@keyframes celebratePop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.celebration-card,.firework-burst,.firework-burst i{animation:none}.firework-burst i{opacity:.8;transform:rotate(var(--angle)) translateY(-55px)}}
+
 </style>
 </head>
 
@@ -102,6 +125,22 @@ Tasks published by the administrator will appear here.
 
 </div>
 
+
+<div class="celebration-overlay" id="celebrationOverlay" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+ <div class="fireworks" aria-hidden="true">
+  <div class="firework-burst"><i style="--angle:0deg"></i><i style="--angle:30deg"></i><i style="--angle:60deg"></i><i style="--angle:90deg"></i><i style="--angle:120deg"></i><i style="--angle:150deg"></i><i style="--angle:180deg"></i><i style="--angle:210deg"></i><i style="--angle:240deg"></i><i style="--angle:270deg"></i><i style="--angle:300deg"></i><i style="--angle:330deg"></i></div>
+  <div class="firework-burst"><i style="--angle:0deg"></i><i style="--angle:30deg"></i><i style="--angle:60deg"></i><i style="--angle:90deg"></i><i style="--angle:120deg"></i><i style="--angle:150deg"></i><i style="--angle:180deg"></i><i style="--angle:210deg"></i><i style="--angle:240deg"></i><i style="--angle:270deg"></i><i style="--angle:300deg"></i><i style="--angle:330deg"></i></div>
+  <div class="firework-burst"><i style="--angle:0deg"></i><i style="--angle:30deg"></i><i style="--angle:60deg"></i><i style="--angle:90deg"></i><i style="--angle:120deg"></i><i style="--angle:150deg"></i><i style="--angle:180deg"></i><i style="--angle:210deg"></i><i style="--angle:240deg"></i><i style="--angle:270deg"></i><i style="--angle:300deg"></i><i style="--angle:330deg"></i></div>
+ </div>
+ <div class="celebration-card">
+  <div class="trophy">🏆</div>
+  <h2 id="celebrationTitle">Congratulations!</h2>
+  <p>You have earned</p>
+  <div class="earned-amount" id="earnedAmount">$0.00</div>
+  <button class="celebration-close" id="celebrationClose" type="button">CONTINUE</button>
+ </div>
+</div>
+
 <div class="bottom-nav">
 <a href="dashboard.html"><span>⌂</span>Home</a>
 <a href="recharge.html"><span>＋</span>Recharge</a>
@@ -139,6 +178,20 @@ const money=value=>{
  const n=Number(value);
  return "$"+(Number.isFinite(n)?n:0).toFixed(2);
 };
+
+
+function showCompletionCelebration(earnedProfit){
+ $("earnedAmount").textContent=money(earnedProfit);
+ $("celebrationOverlay").classList.add("show");
+}
+$("celebrationClose").addEventListener("click",()=>{
+ $("celebrationOverlay").classList.remove("show");
+});
+$("celebrationOverlay").addEventListener("click",event=>{
+ if(event.target.id==="celebrationOverlay"){
+  event.currentTarget.classList.remove("show");
+ }
+});
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
@@ -513,6 +566,7 @@ $("tasksContainer").addEventListener("click",async event=>{
 
   locallySubmitted.add(taskId);
   selectedRating=0;
+  showCompletionCelebration(profit);
 
   $("notice").textContent=
    "Task completed successfully. Task price has been deducted from your available balance and your profit has been added to your earnings.";
